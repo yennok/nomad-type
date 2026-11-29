@@ -83,6 +83,9 @@
     .techno-alt-demo .techno-ss04 { font-feature-settings: "ss04" 1; }
     /* Alt button on the figures tester only (Nir 11-29, like Dolomit's Alt 1 / Alt 2): switches ss04 on the whole sample */
     .techno-page .ss-buttons { display: flex; }
+    .techno-page .ss-btn .ss-short { display: none; }
+    .techno-page .ss-btn.ss-tight .ss-long { display: none; }
+    .techno-page .ss-btn.ss-tight .ss-short { display: inline; }
     .techno-page .ss-buttons .ss-btn:focus { outline: none; }
     .techno-page .ss-buttons .ss-btn:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
     .techno-page .ss-buttons .ss-btn {
@@ -1549,7 +1552,7 @@
       var section = area.closest('.type-tester'), align = section && section.querySelector('.align-buttons');
       if (!align || section.querySelector('.ss-buttons')) return;
       var group = document.createElement('div'); group.className = 'ss-buttons'; group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Alternate figures');
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'icon-btn ss-btn'; b.textContent = 'Alt'; b.title = 'ss04'; b.setAttribute('aria-pressed', 'false');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'icon-btn ss-btn'; b.innerHTML = '<span class="ss-long">Alternate Figures</span><span class="ss-short">Alt. Fig.</span>';  /* Nir 11-29 */ b.title = 'ss04'; b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', function(){
         /* first click: the fixed ss04 demo line follows the button from here on */
         area.querySelectorAll('.techno-ss04').forEach(function(el){ el.classList.remove('techno-ss04') });
@@ -1557,6 +1560,15 @@
         if (on) area.style.setProperty('font-feature-settings', '"kern" 1, "ss04" 1', 'important'); else area.style.removeProperty('font-feature-settings');
       });
       group.appendChild(b); align.insertAdjacentElement('afterend', group);
+      var row = align.parentElement;
+      function tight(){ b.classList.remove('ss-tight');
+        /* desktop: the full name may not push this tester's sliders onto a second row when the other testers keep one row */
+        var oneRow = function(sec){ var sl = sec && sec.querySelector('.sliders-wrapper'), fa = sec && sec.querySelector('.font-align-wrapper');
+          return sl && fa && Math.abs(sl.getBoundingClientRect().top - fa.getBoundingClientRect().top) < 20 };
+        var other = [...document.querySelectorAll('.type-tester')].find(function(x){ return x !== section });
+        var broke = innerWidth > 768 && other && oneRow(other) && !oneRow(section);
+        if (broke || row.scrollWidth > row.clientWidth + 1 || b.scrollWidth > b.clientWidth + 1) b.classList.add('ss-tight') }
+      tight(); addEventListener('resize', tight); if (document.fonts) document.fonts.ready.then(tight);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   })();
