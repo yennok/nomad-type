@@ -229,6 +229,13 @@
       -webkit-mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
       mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
     }
+    /* LED GLOW, sign switched off (Nir 11-30): the page is dark there, so the weights carousel on it is a lit sign
+       and glows the same way as in the lit state */
+    body.fx-off .multilingual-marquee:not(.image-marquee) .marquee-container { text-shadow: 0 0 2px #FFC08A; }
+    body.fx-off .multilingual-marquee:not(.image-marquee) .marquee-text { color: #FF8A3D !important; }
+    body.fx-off .multilingual-marquee:not(.image-marquee) {
+      filter: drop-shadow(0 0 3px rgba(255, 140, 60, .6)) drop-shadow(0 0 10px rgba(255, 100, 30, .35));
+    }
     body.page-duo .char-cell:hover { background: #000; color: #fff; }
     /* Nir 11-29: every line in the UI is the pair, never pure black */
     body.page-duo .scroll-buttons-section, body.page-duo .mobile-overlay { border-color: var(--page-fg); }
@@ -404,7 +411,8 @@
     /* first two states per version. Nir 11-28: LED starts dark page + orange sign + dark letters, then flips to orange page +
        dark sign + orange letters; LED GLOW is the reverse: first lit on an orange page, then the sign switched off */
     var alt = null;
-    var ALTS = {brown:['brownneg','brown'], led:['led','ledneg'], ledfx:['ledfxneg','ledfx'], ledglow:['ledglowneg','ledglowoff']};
+    var ALTS = {brown:['brownneg','brown'], led:['led','ledneg'], ledfx:['ledfxneg','ledfx'], ledglow:['ledglowneg','ledglowoff'],
+      ledglowrev:['ledglowoff','ledglowneg']};  /* Nir 11-30: the off sign first, the lit board is its negative */
     try { alt = new URLSearchParams(location.search).get('alt'); if (ALTS[alt]) { ORDER[0] = ALTS[alt][0]; ORDER[1] = ALTS[alt][1] } } catch(e){}
     var CON = 70;   // photo contrast: grey backgrounds sink toward the dark color
     var KEY = 'techno-page-color';
@@ -1534,6 +1542,11 @@
         var r = ct.getBoundingClientRect(), m = mk.getBoundingClientRect();
         var x = ((m.left + px(la) * LSB - r.left) % d + d) % d, y = ((m.top - r.top) % d + d) % d;
         ct.style.setProperty('--diode', d + 'px'); ct.style.setProperty('--diode-pos', x + 'px ' + y + 'px');
+        /* the sign itself (cover header) gets the same grid, so unlit diodes sit exactly where lit ones would */
+        var hd = ct.closest('.cover-header');
+        if (hd) { var hr = hd.getBoundingClientRect();
+          hd.style.setProperty('--diode', d + 'px');
+          hd.style.setProperty('--diode-bgpos', (((r.left - hr.left + x) % d) + d) % d + 'px ' + (((r.top - hr.top + y) % d) + d) % d + 'px'); }
       }
       /* the carousel: the diodes stay put and the letters slide across them, like a real sign */
       var mc = document.querySelector('.marquee-container'), mt = document.querySelector('.marquee-text');
