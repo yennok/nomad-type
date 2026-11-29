@@ -1580,11 +1580,13 @@
   </script>
   <style>
   /* unlit diodes on the dark sign (Nir 11-30 test): every diode of the board shows, the letters are the lit ones */
-  body.fx-glow:not(.fx-off) .cover-header {
+  body.fx-glow:not(.fx-off) .cover-header, body.fx-off .cover-header {
     background-image: radial-gradient(circle at center, #340710 44%, transparent 48%) !important;
     background-size: var(--diode, 3px) var(--diode, 3px) !important;
     background-position: var(--diode-bgpos, 0 0) !important; background-repeat: repeat !important;
   }
+  /* negative: the sign is the lit color, the off diodes a step darker (#D6002D) */
+  body.fx-off .cover-header { background-image: radial-gradient(circle at center, #D6002D 44%, transparent 48%) !important; }
   </style>
 </body>
 </html>
