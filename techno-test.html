@@ -1481,8 +1481,11 @@
     function px(el){ return parseFloat(getComputedStyle(el).fontSize) }
     function place(){
       var ct = document.querySelector('.cover-title'), la = document.querySelector('.cover-title > div:nth-child(2)');
+      /* phones (Nir 11-29, "make the dots denser"): the 3px diodes broke the small letters; 3 diodes per letter pixel
+         (about 2px) line up with the letters and read clean */
+      var phone = innerWidth <= 768;
       if (ct && la) {
-        var d = D;
+        var d = phone ? px(la) * MOD / 3 : D;
         var mk = la.querySelector(':scope > .led-mark');
         if (!mk) { mk = document.createElement('span'); mk.className = 'led-mark'; mk.setAttribute('aria-hidden', 'true');
           mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; la.prepend(mk) }
@@ -1492,7 +1495,7 @@
       }
       /* the carousel: the diodes stay put and the letters slide across them, like a real sign */
       var mc = document.querySelector('.marquee-container'), mt = document.querySelector('.marquee-text');
-      if (mc && mt) mc.style.setProperty('--diode', D + 'px');
+      if (mc && mt) mc.style.setProperty('--diode', (phone ? 2 : D) + 'px');
     }
     var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(place, 120) });
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ place(); setTimeout(place, 500); setTimeout(place, 1500) });
