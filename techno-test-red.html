@@ -231,10 +231,11 @@
     }
     /* LED GLOW, sign switched off (Nir 11-30): the page is dark there, so the weights carousel on it is a lit sign
        and glows the same way as in the lit state */
-    body.fx-off .multilingual-marquee:not(.image-marquee) .marquee-container { text-shadow: 0 0 2px #FC9EB1; }
-    body.fx-off .multilingual-marquee:not(.image-marquee) .marquee-text { color: #F94A6E !important; }
+    /* Nir 11-30: the glow stays, but in the page's own color so the line reads as the same color as the rest of the site
+       (the light tint of the lit sign looked too bright next to it) */
+    body.fx-off .multilingual-marquee:not(.image-marquee) .marquee-container { text-shadow: 0 0 2px var(--page-fg); }
     body.fx-off .multilingual-marquee:not(.image-marquee) {
-      filter: drop-shadow(0 0 3px rgba(249, 77, 113, .6)) drop-shadow(0 0 10px rgba(247, 15, 63, .35));
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--page-fg) 55%, transparent)) drop-shadow(0 0 10px color-mix(in srgb, var(--page-fg) 30%, transparent));
     }
     body.page-duo .char-cell:hover { background: #000; color: #fff; }
     /* Nir 11-29: every line in the UI is the pair, never pure black */
