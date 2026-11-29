@@ -205,16 +205,16 @@
     body.fx-led-neg .multilingual-marquee:not(.image-marquee) .marquee-container { text-shadow: none; }
     /* LED GLOW: brighter, fuller diodes; the glow sits on the parent, outside the dot mask, so it spreads past the dots
        like light on a real sign */
-    body.fx-glow .cover-title div:nth-child(1), body.fx-glow .cover-title div:nth-child(2) { color: #FF8A3D !important; }
+    body.fx-glow .cover-title div:nth-child(1), body.fx-glow .cover-title div:nth-child(2) { color: var(--brand-hi) !important; }  /* Nir 11-30: the site's own shade, not a light tint */
     body.fx-glow .cover-title, body.fx-glow .multilingual-marquee:not(.image-marquee) .marquee-container {
-      text-shadow: 0 0 2px #FFC08A;
+      text-shadow: 0 0 2px var(--brand-hi);
       -webkit-mask-image: radial-gradient(circle at center, #000 50%, transparent 55%);
       mask-image: radial-gradient(circle at center, #000 50%, transparent 55%);
     }
     body.fx-glow .cover-header .parallax-content, body.fx-glow:not(.fx-glow-neg) .multilingual-marquee:not(.image-marquee) {
-      filter: drop-shadow(0 0 3px rgba(255, 140, 60, .6)) drop-shadow(0 0 10px rgba(255, 100, 30, .35));  /* toned down (Nir 11-28) */
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand-hi) 55%, transparent)) drop-shadow(0 0 10px color-mix(in srgb, var(--brand-hi) 30%, transparent));  /* toned down (Nir 11-28), brand shade (11-30) */
     }
-    body.fx-glow:not(.fx-glow-neg) .multilingual-marquee:not(.image-marquee) .marquee-text { color: #FF8A3D !important; }
+    body.fx-glow:not(.fx-glow-neg) .multilingual-marquee:not(.image-marquee) .marquee-text { color: var(--brand-hi) !important; }
     body.fx-led .cover-title div:nth-child(1), body.fx-led .cover-title div:nth-child(2) { color: #FF5A1F !important; }
     /* Nir 11-28: the LED look only on the cover and the weights carousel; the type testers stay plain */
     body.fx-led .cover-title, body.fx-led .multilingual-marquee:not(.image-marquee) .marquee-container {
