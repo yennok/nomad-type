@@ -81,6 +81,20 @@
 
     /* Alternates tester: second line switches on ss04 (alternate 6 and 9) */
     .techno-alt-demo .techno-ss04 { font-feature-settings: "ss04" 1; }
+    /* Alt button on the figures tester only (Nir 11-29, like Dolomit's Alt 1 / Alt 2): switches ss04 on the whole sample */
+    .techno-page .ss-buttons { display: flex; }
+    .techno-page .ss-buttons .ss-btn:focus { outline: none; }
+    .techno-page .ss-buttons .ss-btn:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+    .techno-page .ss-buttons .ss-btn {
+      width: auto; min-width: 33px; padding: 0 10px;
+      font-family: "Safra Mono", monospace; font-size: 14px !important; line-height: 31px;
+      color: #000; background-image: none; white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .techno-page .font-align-wrapper:has(.ss-buttons) { flex-wrap: wrap; row-gap: 0.5rem; }
+      .techno-page .ss-buttons { width: 100%; }
+      .techno-page .ss-buttons .ss-btn { flex: 1; padding: 0 7px; }
+    }
 
     /* Mobile: the two-line figures sample gets a vw size (auto-fit only handles one-line testers).
        The size slider still wins (it writes an inline !important). */
@@ -147,7 +161,7 @@
        solid (the fixed bars, the open font list) get the CSS color themselves and only their insides are filtered. */
     body.page-duo .sticky-green-line { background: var(--page-bg); }
     body.page-duo .sticky-top-section > *, body.page-duo .preview-box, body.page-duo .details, body.page-duo .sliders-wrapper,
-    body.page-duo .align-buttons, body.page-duo .select-header, body.page-duo .select-option, body.page-duo .cover-buttons > .btn,
+    body.page-duo .align-buttons, body.page-duo .ss-buttons, body.page-duo .select-header, body.page-duo .select-option, body.page-duo .cover-buttons > .btn,
     body.page-duo .grid-container, body.page-duo .section-header, body.page-duo .scroll-buttons-text, body.page-duo .scroll-buttons .btn,
     body.page-duo #footer-container { filter: url(#page-duo); }
     body.page-duo .sticky-top-section > .svg-shape.center { filter: none; background: var(--page-bg); }
@@ -213,6 +227,8 @@
       mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
     }
     body.page-duo .char-cell:hover { background: #000; color: #fff; }
+    /* Nir 11-29: every line in the UI is the pair, never pure black */
+    body.page-duo .scroll-buttons-section, body.page-duo .mobile-overlay { border-color: var(--page-fg); }
     /* Photos: a two-color duotone in the page's pair (ORANGE) or its negative (HAZE). The duotone also draws only its
        dark-or-light ink; the page color in the photo is the page itself showing through. */
     body.page-duo .in-use-item { background: transparent; }
@@ -703,7 +719,7 @@
       </div>
     </div>
 
-    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="ltr" style="font-family: 'Techno Extended'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">AFTER PARTY אפטר</div>
+    <div class="type-area column-count-1 responsive-text techno-word techno-two" contenteditable="true" dir="rtl" style="font-family: 'Techno Extended'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">אפטר פארטי<br>AFTER PARTY</div>
   </section>
 
   <!-- === Section 6: proposal, art === -->
@@ -1398,12 +1414,35 @@
   body.page-duo .sticky-top-section > .svg-shape.left { -webkit-mask: url('assets/top-left.svg') center / contain no-repeat; mask: url('assets/top-left.svg') center / contain no-repeat; }
   body.page-duo .sticky-top-section > .svg-shape.right { -webkit-mask: url('assets/top-right.svg') center / contain no-repeat; mask: url('assets/top-right.svg') center / contain no-repeat; }
   </style>
+  <style>
+  /* two-line word testers (after party, Nir 11-29): script.js sizes them as if one line, so they came out tiny;
+     here the longer of the two lines fills the width, on phones and desktop. The Size slider still wins. */
+  .type-area.techno-word.techno-two[data-fit2] { font-size: var(--fit2) !important; }
+  </style>
+  <script>
+  (function(){
+    function fit2(){
+      document.querySelectorAll('.type-area.techno-two').forEach(function(a){
+        if (a.dataset.userSized) return;
+        var fs = parseFloat(getComputedStyle(a).fontSize), widest = 0;
+        a.childNodes.forEach(function(n){ if (n.nodeType === 3 && n.textContent.trim()) {
+          var r = document.createRange(); r.selectNodeContents(n); widest = Math.max(widest, r.getBoundingClientRect().width) } });
+        if (!widest) return;
+        a.style.setProperty('--fit2', Math.floor(fs * a.clientWidth / widest * 0.97) + 'px'); a.setAttribute('data-fit2', '');
+      });
+    }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ fit2(); setTimeout(fit2, 600); setTimeout(fit2, 1500) });
+    var t2; addEventListener('resize', function(){ clearTimeout(t2); t2 = setTimeout(fit2, 150) });
+    /* a new style from the menu changes the width */
+    document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('.select-option')) [60, 300].forEach(function(ms){ setTimeout(fit2, ms) }) }, true);
+  })();
+  </script>
   <script>
   (function(){
     function fit(){
       if (innerWidth > 768) return;
       document.querySelectorAll('.type-area.techno-word').forEach(function(a){
-        if (a.dataset.userSized) return;
+        if (a.dataset.userSized || a.classList.contains('techno-two')) return;
         var over = a.scrollWidth - a.clientWidth;
         if (over <= 1) return;
         var fs = parseFloat(getComputedStyle(a).fontSize);
@@ -1500,6 +1539,26 @@
     var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(place, 120) });
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ place(); setTimeout(place, 500); setTimeout(place, 1500) });
     addEventListener('load', place);
+  })();
+  </script>
+  <!-- Alt button on the figures tester (ss04 = alternate 6 and 9), same behavior as dolomit.html -->
+  <script>
+  (function(){
+    function build(){
+      var area = document.querySelector('.type-area.techno-alt-demo'); if (!area) return;
+      var section = area.closest('.type-tester'), align = section && section.querySelector('.align-buttons');
+      if (!align || section.querySelector('.ss-buttons')) return;
+      var group = document.createElement('div'); group.className = 'ss-buttons'; group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Alternate figures');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'icon-btn ss-btn'; b.textContent = 'Alt'; b.title = 'ss04'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){
+        /* first click: the fixed ss04 demo line follows the button from here on */
+        area.querySelectorAll('.techno-ss04').forEach(function(el){ el.classList.remove('techno-ss04') });
+        var on = b.classList.toggle('is-active'); b.setAttribute('aria-pressed', String(on));
+        if (on) area.style.setProperty('font-feature-settings', '"kern" 1, "ss04" 1', 'important'); else area.style.removeProperty('font-feature-settings');
+      });
+      group.appendChild(b); align.insertAdjacentElement('afterend', group);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   })();
   </script>
 </body>
