@@ -184,6 +184,9 @@
     /* Button hover (Nir 11-28): always the brand pair, like Safra's hover in its own color: the version's orange as the
        fill, its dark as the text, in every state. --brand-hi / --brand-lo are set by the color script; on BLACK and WHITE
        the site's own hover (--primary-color fill, black text) already does it, since --primary-color = --brand-hi. */
+    /* Nir 11-30: the site's .btn fades 'all 0.3s', but the color filter switches off at once on hover, so the button's
+       raw black/white showed for a moment (white text flash on Download Trial). Switch instantly instead. */
+    body.page-duo .cover-buttons > .btn, body.page-duo .scroll-buttons .btn { transition: none !important; }
     body.page-duo .cover-buttons > .btn:hover, body.page-duo .scroll-buttons .btn:hover {
       filter: none; background: var(--brand-hi) !important; color: var(--brand-lo) !important; border-color: var(--brand-lo) !important; }
     /* phone menu circle once it turns solid, and the phone menu itself (ink ground, page-color text and lines) */
