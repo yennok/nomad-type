@@ -1604,7 +1604,20 @@
     -webkit-background-clip: text; background-clip: text;
   }
   body.fx-off .cover-title, body.fx-off .cover-title div, body.fx-off .cover-title span { color: transparent !important; -webkit-text-fill-color: transparent; }
+  /* negative glow (Nir 11-30): here the red sign is the lit part, so its light spills over the edges of the dark letters
+     (an inner glow, svg filter below) and out of the sign onto the dark page, the same strength as the lit state */
+  body.fx-off .cover-title { filter: url(#neg-glow); }
+  body.fx-off .cover-header { box-shadow: 0 0 3px color-mix(in srgb, var(--brand-hi) 55%, transparent), 0 0 10px color-mix(in srgb, var(--brand-hi) 30%, transparent); }
   </style>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="neg-glow" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#F60033"/><feComposite in2="SourceAlpha" operator="out" result="lit"/>
+    <feGaussianBlur in="lit" stdDeviation="1.5" result="b1"/><feGaussianBlur in="lit" stdDeviation="5" result="b2"/>
+    <feComponentTransfer in="b1" result="g1"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+    <feComponentTransfer in="b2" result="g2"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+    <feMerge result="g"><feMergeNode in="g2"/><feMergeNode in="g1"/></feMerge>
+    <feComposite in="g" in2="SourceAlpha" operator="in" result="inner"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+  </filter></svg>
   <!-- Bad-power flicker test (Nir 11-30): from the first second, every 1.5-4.5 s, one lit letter (sometimes two side by side)
        stutters, like a diode module on a weak supply. Only on the lit sign; off for reduced motion. -->
   <style>.cover-title .fl { transition: none; }</style>
