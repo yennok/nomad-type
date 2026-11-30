@@ -747,6 +747,8 @@
     body.page-duo :is(#buyOverlay, #trialOverlay) #buy-btn:not([disabled]), body.page-duo :is(#buyOverlay, #trialOverlay) #ilSubmit:not([disabled]) { background: var(--page-fg); color: var(--page-bg); }
     /* the offer tag keeps the sale bar's yellow */
     body.page-duo :is(#buyOverlay, #trialOverlay) .nt-sale-tag { background: #E8FF3A; color: #000; }
+    /* Nir 11-30 "raise the yellow a little": baseline-aligned, the tag sat 3px below the middle of the 23px figures */
+    #buyOverlay .ssv2-price .nt-sale-tag { vertical-align: 3px; }
     /* radios (trial: Client / Student) in the pair, like the checkboxes */
     body.page-duo :is(#buyOverlay, #trialOverlay) .radio-mark,
     body.page-duo :is(#buyOverlay, #trialOverlay) .radio-label input:checked + .radio-mark { background-image: none !important; }
