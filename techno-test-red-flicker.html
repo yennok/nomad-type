@@ -1609,14 +1609,6 @@
   /* negative glow (Nir 11-30): here the red sign is the lit part, so its light spills over the edges of the dark letters
      (an inner glow, svg filter below) and out of the sign onto the dark page, the same strength as the lit state */
   body.fx-off .cover-title { filter: url(#neg-glow); }
-  /* the lit state's red page (Nir 11-30, "the carousel disappears"): the carousel letters there are the same dark
-     board patch as the negative cover, dark ground + unlit diodes, with the red glowing into their edges */
-  body.fx-glow-neg .multilingual-marquee:not(.image-marquee) .marquee-container {
-    -webkit-mask: none !important; mask: none !important; text-shadow: none !important;
-    background: radial-gradient(circle at center, #340710 44%, transparent 48%) 0 0 / var(--diode, 3px) var(--diode, 3px), #130205;
-    -webkit-background-clip: text; background-clip: text; filter: url(#neg-glow);
-  }
-  body.fx-glow-neg .multilingual-marquee:not(.image-marquee) .marquee-container * { color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none !important; }
   body.fx-off .cover-header { box-shadow: 0 0 3px color-mix(in srgb, var(--brand-hi) 55%, transparent), 0 0 10px color-mix(in srgb, var(--brand-hi) 30%, transparent); }
   </style>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="neg-glow" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
