@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FPE1JV10R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4FPE1JV10R');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Techno טכנו | Nomad Type</title>
+
+  <!-- PREVIEW: not public. noindex, not in sitemap.xml, not linked from the homepage, the store or the footer.
+       At launch: remove the robots meta, add /techno to sitemap.xml, add the homepage tile + trial-fonts checkbox,
+       and fill the TODO(techno) slots below with Ilya's text. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- SEO meta (description = Ilya's own words from mockup 003) -->
+  <meta name="description" content="Techno טכנו is a display typeface by Ilya Yasinov, designed for impact. Built for headlines, posters, album art, culture, and bold visual identity.">
+  <meta name="author" content="Ilya Yasinov">
+  <link rel="canonical" href="https://www.nomad-type.com/techno-test-red-pixel">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="shortcut icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- ====== TECHNO PAGE STYLES ======
+       styles.css is shared and untouched, so everything page-specific lives here (same as Dolomit before launch). -->
+  <style>
+    /* Font files: WOFF2 converted from Ilya's OTFs (Downloads/Techno Typeface, 6 Sep 2026).
+       One family per width/slant, weights 300/400/700, so the browser never fakes a slant. */
+    @font-face { font-family: "Techno"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Techno/Techno-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "Techno Slanted"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Techno/Techno-Slanted-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "Techno Extended"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Techno/Techno-Extended-Bold.woff2") format("woff2"); }
+    @font-face { font-family: "Techno Extended Slanted"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Techno/Techno-Extended-Slanted-Bold.woff2") format("woff2"); }
+
+    /* TODO(techno): --primary-color is now only the button hover and glyph-cell hover color (the page colors come
+       from the color button below). Placeholder: the red of Ilya's mockup 003 (#EE402D). Nir decides. */
+    body.techno-page {
+      --primary-color: #EE402D;
+      --glyph-vertical-offset: 0px;
+      --preview-vertical-offset: 0px;
+    }
+
+    /* Cover title: טכנו over TECHNO, Extended Bold, same size (as in Ilya's mockups 001/002) */
+    body.techno-page .cover-title {
+      --cover-size: min(15vw, 28vh); /* TECHNO in Bold is 5.6em wide, so 15vw fills ~85% of the width */
+      margin-bottom: 0px;
+      text-align: center;
+    }
+    body.techno-page .cover-title div:nth-child(1),
+    body.techno-page .cover-title div:nth-child(2) {
+      font-family: "Techno Extended", sans-serif;
+      font-weight: 700;
+      color: var(--page-bg, #FF3D00); /* the cover takes the page pair swapped, see PAGE COLORS */
+      font-size: var(--cover-size);
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: nowrap;
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    body.techno-page .cover-title div:nth-child(1) { direction: rtl; margin-bottom: 0.06em; }
+    /* Nir 11-08: the Latin line is Bold, not Extended */
+    body.techno-page .cover-title div:nth-child(2) { font-family: "Techno", sans-serif; }
+
+    body.techno-page .marquee-text { letter-spacing: 0; }
+
+    /* In Use: two landscape images. Specimen: eight portrait posters, four across. */
+    .techno-page .in-use-section .in-use-grid { grid-template-columns: repeat(2, 1fr); }
+    .techno-page .specimen-section .in-use-grid { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 768px) {
+      .techno-page .in-use-section .in-use-grid { grid-template-columns: 1fr; }
+      .techno-page .specimen-section .in-use-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Alternates tester: second line switches on ss04 (alternate 6 and 9) */
+    .techno-alt-demo .techno-ss04 { font-feature-settings: "ss04" 1; }
+    /* Alt button on the figures tester only (Nir 11-29, like Dolomit's Alt 1 / Alt 2): switches ss04 on the whole sample */
+    .techno-page .ss-buttons { display: flex; }
+    .techno-page .ss-btn .ss-short { display: none; }
+    .techno-page .ss-btn.ss-tight .ss-long { display: none; }
+    .techno-page .ss-btn.ss-tight .ss-short { display: inline; }
+    .techno-page .ss-buttons .ss-btn:focus { outline: none; }
+    .techno-page .ss-buttons .ss-btn:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+    .techno-page .ss-buttons .ss-btn {
+      width: auto; min-width: 33px; padding: 0 10px;
+      font-family: "Safra Mono", monospace; font-size: 14px !important; line-height: 31px;
+      color: #000; background-image: none; white-space: nowrap;
+    }
+    @media (max-width: 768px) {
+      .techno-page .font-align-wrapper:has(.ss-buttons) { flex-wrap: wrap; row-gap: 0.5rem; }
+      .techno-page .ss-buttons { width: 100%; }
+      .techno-page .ss-buttons .ss-btn { flex: 1; padding: 0 7px; }
+    }
+
+    /* Mobile: the two-line figures sample gets a vw size (auto-fit only handles one-line testers).
+       The size slider still wins (it writes an inline !important). */
+    @media (max-width: 768px) {
+      .techno-page .type-area.techno-alt-demo { font-size: 13vw !important; }
+    }
+
+    /* "Coming soon" panels behind Download Trial / Buy Now (no trial ZIP and no price yet) */
+    .techno-page .techno-soon { padding: 24px 0; font-size: 18px; line-height: 1.4; }
+
+    /* ====== PAGE COLORS (one button, Nir 11-15) ======
+       Ported from cover-monet/index-all.html, stripped to four pages. A tap on the round button in the
+       Buy Now / Download Trial bar moves to the next page: BLACK, WHITE, ORANGE, HAZE, then BLACK again.
+       The button shows the NEXT color as two halves cut on the diagonal (its background and its text color, Nir 11-27),
+       so it says what a tap will do.
+       BLACK is the site's own body.negative, WHITE is the plain page, ORANGE and HAZE use the two-color filter. */
+
+    /* styles.css body.negative hides Buy (Dear AI is not sold). Techno will be, so on BLACK the Buy buttons
+       come back and the bottom buttons stay two across. */
+    body.techno-page.negative #buyBtn,
+    body.techno-page.negative #scrollBuyBtn { display: inline-block; }
+    body.techno-page.negative .scroll-buttons { max-width: none; grid-template-columns: 1fr 1fr; }
+    @media (max-width: 768px) { body.techno-page.negative .scroll-buttons { grid-template-columns: 1fr; } }
+
+    /* Cover: the page pair, swapped. The block takes the page's text color, the title takes the page color.
+       ORANGE: haze block, orange title. HAZE: orange block, haze title. BLACK: white block. WHITE: black block. */
+    body.techno-page .cover-header { background: var(--page-fg, #181C20); }
+    /* script.js turns the cover white once it has left the screen (iOS clock bar); here it turns the page color */
+    body.techno-page .cover-header.nt-cover-gone { background: var(--page-bg, #fff) !important; }
+    /* The nav and the phone menu circle sit on the cover, so they take the cover's ink (the title color) too.
+       The circle is an SVG drawing, so it gets the same kind of ink-only filter as the page (#cover-ink, set below).
+       Once scrolled, the circle turns solid white (styles.css) and goes back to its own black. */
+    body.techno-page .sticky-nav .nav-brand, body.techno-page .sticky-nav .nav-brand a,
+    body.techno-page .sticky-nav .nav-link { color: var(--page-bg, #000); }
+    body.techno-page .mobile-hamburger-circle:not(.solid) { filter: url(#cover-ink); }
+
+    /* The button. 44px tap target; the circle is drawn inside it (30px, 36px on a phone). The negative margin keeps
+       the bar at its own height, so the Trial and Buy buttons do not stretch, and the side margin equals the inset,
+       so the gap between Buy and the drawn circle is the bar's own gap, same as Trial to Buy (Nir 11-27). */
+    /* Nir 11-28: tapping the circle fast zoomed the phone screen in. No double-tap zoom on this page (pinch zoom still works). */
+    html, .color-dots button, .cover-buttons .btn { touch-action: manipulation; }
+    .color-dots { display: flex; align-items: center; flex: none; }
+    .color-dots button { width: 44px; height: 44px; margin: -6px -7px; padding: 0; border: 0; border-radius: 50%; background: none;
+      cursor: pointer; position: relative; -webkit-tap-highlight-color: transparent; }
+    .color-dots button::before { content: ""; position: absolute; inset: 7px; box-sizing: border-box; border-radius: 50%;
+      border: 1px solid var(--dot-line, #000);
+      background: linear-gradient(135deg, var(--dot-bg) 50%, var(--dot-fg) 50%); }
+    .color-dots button:focus-visible { outline: 2px solid var(--dot-line, #000); outline-offset: 0; }
+    /* BLACK: the whole bar is inverted by styles.css, so the button is inverted back to show its true colors */
+    body.negative .color-dots { filter: invert(1); --dot-line: #fff; }
+    body.page-duo .color-dots { --dot-line: var(--page-fg); }
+    @media (max-width: 768px) {
+      .cover-buttons .btn { white-space: nowrap; }
+      .color-dots button { margin: -6px -4px; }
+      .color-dots button::before { inset: 4px; }
+    }
+
+    /* ORANGE and HAZE: text gets the color, the black-on-white parts are recolored by a two-color filter. */
+    body.page-duo { background: var(--page-bg); }
+    body.page-duo .marquee-container .marquee-text, body.page-duo .intro-content, body.page-duo .type-area { color: var(--page-fg); }
+    /* One source for the page color (Nir 11-14, phone): Safari color-corrects a filter's output, Chrome does not, so a page
+       color drawn by the filter never matches the CSS background on every screen. The filter draws only the ink (black
+       parts become the text color, white parts become see-through) and every background is plain CSS. Boxes that must stay
+       solid (the fixed bars, the open font list) get the CSS color themselves and only their insides are filtered. */
+    body.page-duo .sticky-green-line { background: var(--page-bg); }
+    body.page-duo .sticky-top-section > *, body.page-duo .preview-box, body.page-duo .details, body.page-duo .sliders-wrapper,
+    body.page-duo .align-buttons, body.page-duo .ss-buttons, body.page-duo .select-header, body.page-duo .select-option, body.page-duo .cover-buttons > .btn,
+    body.page-duo .grid-container, body.page-duo .section-header, body.page-duo .scroll-buttons-text, body.page-duo .scroll-buttons .btn,
+    body.page-duo #footer-container { filter: url(#page-duo); }
+    body.page-duo .sticky-top-section > .svg-shape.center { filter: none; background: var(--page-bg); }
+    body.page-duo .select-options { background: var(--page-bg); border-color: var(--page-fg); }
+    body.page-duo .controls { border-color: var(--page-fg); }
+    /* Two-color pages (Nir 11-28): every page of a version is two colors, so the site's own white and red parts take the
+       pair too. Page color = --page-bg, ink = --page-fg (the cover color).
+       Phone: the fixed Trial / Buy bar is the page color with an ink line on top (the buttons are already ink-filtered). */
+    @media (max-width: 768px) {
+      body.page-duo .cover-buttons { background: var(--page-bg); border-top-color: var(--page-fg); }
+    }
+    /* the round "Nomad Type" button top left (desktop and phone) and its hover menu */
+    body.page-duo .sticky-green-circle { background: var(--page-bg); border-color: var(--page-fg); color: var(--page-fg); }
+    body.page-duo .circle-hamburger { filter: url(#page-duo); }
+    body.page-duo .menu-background { background: var(--page-fg); }
+    body.page-duo .menu-item { color: var(--page-bg); }
+    /* Button hover (Nir 11-28): always the brand pair, like Safra's hover in its own color: the version's orange as the
+       fill, its dark as the text, in every state. --brand-hi / --brand-lo are set by the color script; on BLACK and WHITE
+       the site's own hover (--primary-color fill, black text) already does it, since --primary-color = --brand-hi. */
+    body.page-duo .cover-buttons > .btn:hover, body.page-duo .scroll-buttons .btn:hover {
+      filter: none; background: var(--brand-hi) !important; color: var(--brand-lo) !important; border-color: var(--brand-lo) !important; }
+    /* phone menu circle once it turns solid, and the phone menu itself (ink ground, page-color text and lines) */
+    body.page-duo .mobile-hamburger-circle.solid { background: var(--page-bg); border-color: var(--page-fg); }
+    body.page-duo .mobile-hamburger-circle.solid::before { filter: url(#page-duo); }
+    body.page-duo .mobile-overlay { background: var(--page-fg); }
+    body.page-duo .mobile-overlay-content { filter: url(#cover-ink); }
+    /* the Download Trial and Buy panels: page color ground, everything inside drawn in ink */
+    body.page-duo .overlay { background: var(--page-bg); border-left-color: var(--page-fg); }
+    body.page-duo .overlay-content { filter: url(#page-duo); }
+    /* LED+ (Nir 11-28, techno-references.html direction 2): the cover is the sign (#1A0308 on a #0B0B0C club-black page),
+       letters are lit diodes on a 6px dot grid with an orange glow; the type testers and the marquee light up the same way */
+    body.fx-led .cover-header { background: #1A0308; }
+    /* the nav and the phone menu circle sit on the sign: lit orange, not the page color */
+    body.fx-led .sticky-nav .nav-brand, body.fx-led .sticky-nav .nav-brand a, body.fx-led .sticky-nav .nav-link { color: #F60033; }
+    body.fx-led .mobile-hamburger-circle:not(.solid) { filter: url(#page-duo); }
+    /* LED+ NEGATIVE (Nir 11-28): the page turns orange, the sign (cover) stays dark and lit; on the page the letters are
+       dark diodes, so no orange glow there */
+    body.fx-led-neg .multilingual-marquee:not(.image-marquee) .marquee-container { text-shadow: none; }
+    /* LED GLOW: brighter, fuller diodes; the glow sits on the parent, outside the dot mask, so it spreads past the dots
+       like light on a real sign */
+    body.fx-glow .cover-title div:nth-child(1), body.fx-glow .cover-title div:nth-child(2) { color: var(--brand-hi) !important; }  /* Nir 11-30: the site's own shade, not a light tint */
+    body.fx-glow .cover-title, body.fx-glow .multilingual-marquee:not(.image-marquee) .marquee-container {
+      text-shadow: 0 0 2px var(--brand-hi);
+      -webkit-mask-image: radial-gradient(circle at center, #000 50%, transparent 55%);
+      mask-image: radial-gradient(circle at center, #000 50%, transparent 55%);
+    }
+    body.fx-glow .cover-header .parallax-content, body.fx-glow:not(.fx-glow-neg) .multilingual-marquee:not(.image-marquee) {
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand-hi) 55%, transparent)) drop-shadow(0 0 10px color-mix(in srgb, var(--brand-hi) 30%, transparent));  /* toned down (Nir 11-28), brand shade (11-30) */
+    }
+    body.fx-glow:not(.fx-glow-neg) .multilingual-marquee:not(.image-marquee) .marquee-text { color: var(--brand-hi) !important; }
+    body.fx-led .cover-title div:nth-child(1), body.fx-led .cover-title div:nth-child(2) { color: #F60033 !important; }
+    /* Nir 11-28: the LED look only on the cover and the weights carousel; the type testers stay plain */
+    body.fx-led .cover-title, body.fx-led .multilingual-marquee:not(.image-marquee) .marquee-container {
+      text-shadow: 0 0 12px rgba(246, 0, 51, .55);
+      /* 3 diodes per letter pixel: --diode and --diode-pos are measured by LED_JS from the letters themselves
+         (a Techno pixel is 154 units of 1500); the cover grid sits on the TECHNO baseline and the edge of its T */
+      -webkit-mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
+      mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
+    }
+    /* LED GLOW OFF: the same diode grid, unlit (dark dots on the orange sign), no glow */
+    body.fx-off .cover-title, body.fx-off .multilingual-marquee:not(.image-marquee) .marquee-container {
+      -webkit-mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
+      mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
+    }
+    /* LED GLOW, sign switched off (Nir 11-30): the page is dark there, so the weights carousel on it is a lit sign
+       and glows the same way as in the lit state */
+    /* Nir 11-30: the glow stays, but in the page's own color so the line reads as the same color as the rest of the site
+       (the light tint of the lit sign looked too bright next to it) */
+    body.fx-off .multilingual-marquee:not(.image-marquee) .marquee-container { text-shadow: 0 0 2px var(--page-fg); }
+    body.fx-off .multilingual-marquee:not(.image-marquee) {
+      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--page-fg) 55%, transparent)) drop-shadow(0 0 10px color-mix(in srgb, var(--page-fg) 30%, transparent));
+    }
+    body.page-duo .char-cell:hover { background: #000; color: #fff; }
+    /* Nir 11-29: every line in the UI is the pair, never pure black */
+    body.page-duo .scroll-buttons-section, body.page-duo .mobile-overlay { border-color: var(--page-fg); }
+    /* Photos: a two-color duotone in the page's pair (ORANGE) or its negative (HAZE). The duotone also draws only its
+       dark-or-light ink; the page color in the photo is the page itself showing through. */
+    body.page-duo .in-use-item { background: transparent; }
+    body.page-duo.img-duo .in-use-grid img, body.page-duo.img-neg .in-use-grid img { filter: url(#img-duo); }
+
+  </style>
+<!-- ============ LAUNCH OFFER (test) ============
+     One bar pinned to the bottom of the window, same mechanism as the private bar on
+     /inter-hebrew. Colour #E8FF3A. Remove this block and the SALE config to turn it off. -->
+<style>
+  .nt-sale-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 30px; z-index: 900;
+    background: #E8FF3A; overflow: hidden; pointer-events: none;
+    display: flex; align-items: center;
+  }
+  /* Seamless marquee: one track holding TWO identical halves, shifted by exactly -50%.
+     At the end of each cycle half two sits where half one started, so the loop never jumps.
+     (The earlier version animated a single span that also had padding-right, which made
+     -50% land mid-text and produced a visible skip once per cycle.) */
+  /* The track is ABSOLUTE on purpose: as a flex item it was capped at the bar's width,
+     so translateX(-50%) shifted half the BAR, not half the content, and the two halves
+     collided. Absolute positioning lets it shrink-wrap its content instead.
+     The shift is a pixel value measured after the webfont loads (see the script), never
+     a percentage, so neither the element width nor the font swap can throw it off. */
+  /* The track is ABSOLUTE on purpose: as a flex item it was capped at the bar's width,
+     so a -50% shift moved half the BAR, not half the content, and the halves collided.
+     The motion itself is driven from JS (see the script) with an exact pixel distance
+     measured after the webfont loads. CSS keyframes are not used here: a custom
+     property inside @keyframes does not reliably update when the script sets it. */
+  .nt-sale-track {
+    position: absolute; top: 0; left: 0; height: 100%;
+    display: flex; align-items: center;
+    width: max-content !important; max-width: none !important;
+  }
+  /* max-width: none is load-bearing. A site-wide rule caps spans at 100% of their
+     parent, which clamped each half to the bar width while its text stayed far wider.
+     Measuring that clamped box gave a shift shorter than the text, so the two halves
+     rode over each other. */
+  .nt-sale-bar span {
+    font-family: "Safra Mono", monospace; font-size: 14px; letter-spacing: 0;
+    color: #000; flex: none;
+    /* pre, not nowrap: nowrap still collapses runs of spaces and drops the trailing
+       ones, which glued the em dash to the next repetition. pre keeps them and
+       still never wraps, so the gap between repeats is exactly what the script writes. */
+    white-space: pre;
+    max-width: none !important; width: auto !important;
+  }
+
+  /* The bar stays visible when the cart opens; the overlay simply sits above it
+     (overlay z-index 2000 against the bar's 900). */
+
+  /* ---- Everything below reserves room for the bar. ONE number controls it. ----
+     All of it is scoped to body.nt-sale-page, so no other page on the site is
+     touched. When SALE.on is false the script removes that class and every
+     override here stops applying by itself. */
+  body.nt-sale-page { --nt-sale-h: 33px; padding-bottom: var(--nt-sale-h); }
+  .nt-sale-bar { height: var(--nt-sale-h); }
+
+  /* The cover fills the window minus the header offset. Subtract the bar too,
+     otherwise the bottom of the cover slides under it. */
+  body.nt-sale-page .cover-header {
+    height: calc(100vh - 120px - var(--nt-sale-h));
+    height: calc(var(--vh, 1vh) * 100 - 120px - var(--nt-sale-h));
+  }
+  /* Buy / Trial sit above the bar instead of on it.
+     :not(.sticky) is load-bearing. After the first fold the buttons get .sticky,
+     which pins them with `top: 29px; bottom: auto`. Without the :not, this rule
+     wins on specificity and puts `bottom` back, so the element ends up pinned top
+     AND bottom and stretches to the full height of the window. */
+  body.nt-sale-page .cover-buttons:not(.sticky) { bottom: calc(29px + var(--nt-sale-h)); }
+
+  /* ================= ROTATING BADGE (mobile only) =================
+     A yellow disc with the offer set ON its edge, turning slowly. The text wraps the
+     circle EXACTLY once: the script measures the sentence after the webfont loads and
+     derives the radius from it (r = width / 2pi), so there is no seam to line up and
+     the badge resizes itself if the copy or the type size changes.
+     Built with SVG textPath, not per-letter rotation, because rotating each glyph
+     separately throws away the font's kerning. */
+  .nt-badge {
+    position: fixed; right: 16px; z-index: 900;
+    display: none;                      /* desktop keeps the bar */
+    pointer-events: none;
+  }
+  .nt-badge svg { display: block; overflow: visible; }
+  .nt-badge .nt-badge-disc { fill: #E8FF3A; }
+  .nt-badge .nt-badge-text {
+    fill: #000; font-family: "Safra Mono", monospace; font-size: 14px; letter-spacing: 0;
+  }
+  .nt-badge-spin { transform-origin: 50% 50%; animation: ntBadgeSpin 12s linear infinite; }
+  @keyframes ntBadgeSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .nt-badge-spin { animation: none; } }
+
+  @media (max-width: 768px) {
+    /* The badge replaces the bar on phones, so there is no top bar to make room for.
+       Setting its height to 0 undoes the whole top-bar treatment in one go: the body
+       padding, the cover height and the margins on the logo, burger and nav are all
+       expressed as calculations on this variable. */
+    body.nt-sale-page { --nt-sale-h: 0px; }
+    body.nt-sale-page .nt-sale-bar { display: none; }
+    /* Nir's values, straight from the window edges. On a phone this lands the badge
+       inside the red cover: 9px in from its right edge and 10px above its bottom,
+       clear of the white button bar. */
+    body.nt-sale-page .nt-badge {
+      display: block; right: 27px;
+      /* No env(safe-area-inset-bottom) here. On an iPhone with a home indicator that
+         is about 34px, and adding it to our own value left the badge visibly floating.
+         iOS already ends the visible viewport above the toolbar, so the breathing room
+         is there without asking for it. */
+      bottom: 98px;
+    }
+    body.nt-sale-page { padding-top: 0; }
+  }
+
+  @media (max-width: 768px) {
+    /* On mobile the bar moves to the TOP of the screen. The site's own header is
+       fixed at top: 0, so it gets pushed down by exactly the bar height; everything
+       else follows from the same variable. The white button bar keeps the bottom. */
+    body.nt-sale-page .nt-sale-bar { top: 0; bottom: auto; }
+    /* Everything the site pins to the top of the screen moves down by the bar height.
+       margin-top rather than top: these elements have their own top offsets (and the
+       burger animates its transform), so a margin shifts them without touching either. */
+    body.nt-sale-page .sticky-top-section,
+    body.nt-sale-page .sticky-nav,
+    body.nt-sale-page .sticky-green-circle,
+    body.nt-sale-page .mobile-hamburger-circle { margin-top: var(--nt-sale-h); }
+    body.nt-sale-page { padding-top: var(--nt-sale-h); padding-bottom: var(--nt-buttons-h, 70px); }
+    body.nt-sale-page .cover-buttons { bottom: 0 !important; }
+    body.nt-sale-page .cover-header {
+      height: calc(100vh - 40px - var(--nt-sale-h) - var(--nt-buttons-h, 70px));
+      height: calc(var(--vh, 1vh) * 100 - 40px - var(--nt-sale-h) - var(--nt-buttons-h, 70px));
+    }
+  }
+
+  @media (max-width: 480px) {
+    body.nt-sale-page .cover-header {
+      height: calc(100vh - 20px - var(--nt-sale-h));
+      height: calc(var(--vh, 1vh) * 100 - 106px - var(--nt-sale-h));
+    }
+  }
+
+  /* The offer tag that sits next to the live price in the buy overlay. */
+  .nt-sale-tag {
+    font-family: "Safra Mono", monospace; font-size: 11px; letter-spacing: 0.04em;
+    background: #E8FF3A; color: #000; padding: 2px 6px; margin-left: 8px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body class="techno-page nt-sale-page">
+  <!-- ====== PAGE COLORS: filters + script (ported from cover-monet/index-all.html) ======
+       Placed first in <body> so the page color is set before anything paints. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="page-duo" color-interpolation-filters="sRGB"><feColorMatrix id="duoM" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="img-duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR id="imgCurve" type="table" tableValues="0 1"/></feComponentTransfer><feColorMatrix id="imgM" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 1 0"/></filter><filter id="cover-ink" color-interpolation-filters="sRGB"><feColorMatrix id="inkM" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 1 0"/></filter></svg>
+  <script>
+  (function(){
+    /* [background, text, name] */
+    var PAGES = {black:['#000000','#FFFFFF','BLACK'], white:['#FFFFFF','#000000','WHITE'],
+      orange:['#FF3D00','#181C20','ORANGE'], haze:['#181C20','#FF3D00','HAZE'],
+      /* 11-28 tries for the second slot (Nir): BROWN from his reference image (brown ground, orange ink),
+         LED = the LED-sign colors of techno-references.html direction 2, LED+ = the same sign with diode dots and glow */
+      brown:['#33261E','#FF4F2E','BROWN'], led:['#1A0308','#F60033','LED'], ledfx:['#0B0B0C','#F60033','LED+'],
+      /* their negatives (Nir 11-28), the way ORANGE is the negative of HAZE */
+      brownneg:['#FF4F2E','#33261E','BROWN NEGATIVE'], ledneg:['#F60033','#1A0308','LED NEGATIVE'],
+      ledfxneg:['#F60033','#1A0308','LED+ NEGATIVE'],
+      /* LED GLOW (Nir 11-28): LED+ with brighter diodes and a real glow around them */
+      ledglow:['#0B0B0C','#F8315B','LED GLOW'], ledglowneg:['#F60033','#1A0308','LED GLOW NEGATIVE'],
+      /* LED GLOW switched off (Nir 11-28): orange sign, dark unlit diodes, dark page */
+      ledglowoff:['#1A0308','#F60033','LED GLOW OFF']};
+    var ORDER = ['orange','haze','black','white'];  // Nir 11-27: orange, gray+orange, black, white, again
+    /* ?alt=brown|led|ledfx puts that version in the gray (HAZE) slot, for comparing */
+    /* first two states per version. Nir 11-28: LED starts dark page + orange sign + dark letters, then flips to orange page +
+       dark sign + orange letters; LED GLOW is the reverse: first lit on an orange page, then the sign switched off */
+    var alt = null;
+    var ALTS = {brown:['brownneg','brown'], led:['led','ledneg'], ledfx:['ledfxneg','ledfx'], ledglow:['ledglowneg','ledglowoff'],
+      ledglowrev:['ledglowoff','ledglowneg']};  /* Nir 11-30: the off sign first, the lit board is its negative */
+    try { alt = new URLSearchParams(location.search).get('alt'); if (ALTS[alt]) { ORDER[0] = ALTS[alt][0]; ORDER[1] = ALTS[alt][1] } } catch(e){}
+    var CON = 70;   // photo contrast: grey backgrounds sink toward the dark color
+    var KEY = 'techno-page-color';
+    /* ?color=orange|haze|black|white forces a color (for checking and screenshots) and is not remembered.
+       Otherwise the viewer's last pick, otherwise ORANGE. */
+    var forced = null; try { forced = new URLSearchParams(location.search).get('color') } catch(e){}
+    var saved = null; try { saved = localStorage.getItem(KEY) } catch(e){}
+    /* an ?alt= link always opens on its first state (Nir 11-28: the order must start right); the plain page remembers */
+    var page = PAGES[forced] ? forced : (!ALTS[alt] && ORDER.indexOf(saved) > -1) ? saved : ORDER[0];
+    /* HAZE shows the photos as a negative duotone, ORANGE as a duotone; BLACK and WHITE keep the photos as they are */
+    function imgFor(k){ return ['orange','brownneg','ledneg','ledfxneg','ledglowneg'].indexOf(k) > -1 ? 'duo' : 'neg' }  /* dark grounds show the photos as a negative */
+    function el(id){ return document.getElementById(id) }
+
+    /* On a wide-gamut screen (Mac, iPhone) the filter's output reaches the screen without color correction, so it looks more
+       vivid than plain CSS #FF3D00. Nir prefers that vivid look (11-14), so the page background and text use the same numbers
+       as Display P3 colors: one vivid orange everywhere. Other screens get the plain colors. */
+    var VIVID = window.CSS && CSS.supports('color', 'color(display-p3 1 0 0)');
+    function hexv(h, i){ return (parseInt(h.slice(1 + 2*i, 3 + 2*i), 16)/255).toFixed(4) }
+    function css(h){ return VIVID ? 'color(display-p3 ' + [0,1,2].map(function(i){ return hexv(h, i) }).join(' ') + ')' : h }
+    function curve(cn){ var k = cn/100, lo = 0.3*k, hi = 1 - 0.1*k, g = 1 + 0.9*k, a = [];
+      for (var i = 0; i <= 16; i++){ var t = Math.max(0, Math.min(1, (i/16 - lo)/(hi - lo))); a.push(Math.pow(t, g).toFixed(4)) } return a.join(' ') }
+
+    function setPage(k){ page = k; var c = PAGES[k], b = document.body, img = imgFor(k), duo = k !== 'black' && k !== 'white';
+      b.classList.toggle('negative', k === 'black'); b.classList.toggle('page-duo', duo); var gl = k === 'ledglow' || k === 'ledglowneg'; b.classList.toggle('fx-led', k === 'ledfx' || k === 'ledfxneg' || gl); b.classList.toggle('fx-led-neg', k === 'ledfxneg' || k === 'ledglowneg'); b.classList.toggle('fx-glow', gl); b.classList.toggle('fx-glow-neg', k === 'ledglowneg'); b.classList.toggle('fx-off', k === 'ledglowoff');
+      b.style.setProperty('--page-bg', css(c[0])); b.style.setProperty('--page-fg', css(c[1]));
+      /* the brand pair of this version (its first state's two colors, light one first): button hovers */
+      var c0 = PAGES[ORDER[0]], Lb = function(h){ return 0.2126*hexv(h,0) + 0.7152*hexv(h,1) + 0.0722*hexv(h,2) }, hi = Lb(c0[0]) > Lb(c0[1]) ? c0[0] : c0[1], lo = hi === c0[0] ? c0[1] : c0[0];
+      b.style.setProperty('--brand-hi', css(hi)); b.style.setProperty('--brand-lo', css(lo)); b.style.setProperty('--primary-color', css(hi));
+      /* photo duotone: shadows take the darker of the pair, highlights the lighter; the negative swaps them */
+      var L = function(h){ return 0.2126*hexv(h,0) + 0.7152*hexv(h,1) + 0.0722*hexv(h,2) }, dk = L(c[0]) < L(c[1]) ? c[0] : c[1], lt = dk === c[0] ? c[1] : c[0];
+      if (img === 'neg'){ var t = dk; dk = lt; lt = t }
+      /* only the non-page color is drawn: where the photo should be the page color it is see-through */
+      var ink = c[1], A = ink === dk ? '-1 0 0 1 0' : '1 0 0 0 0';
+      el('imgM').setAttribute('values', [0,1,2].map(function(i){ return '0 0 0 0 ' + hexv(ink, i) }).join('  ') + '  ' + A);
+      el('imgCurve').setAttribute('tableValues', curve(CON));
+      ['duo','neg'].forEach(function(m){ b.classList.toggle('img-' + m, duo && img === m) });
+      el('duoM').setAttribute('values', [0,1,2].map(function(i){ return '0 0 0 0 ' + hexv(c[1], i) }).join('  ') + '  -0.2126 -0.7152 -0.0722 1 0');  // black -> text color, white -> see-through
+      el('inkM').setAttribute('values', [0,1,2].map(function(i){ return '0 0 0 0 ' + hexv(c[0], i) }).join('  ') + '  -0.2126 -0.7152 -0.0722 1 0');  // on the cover: black -> page color
+      markDot() }
+
+    /* the round button in the fixed Buy Now / Download Trial bar */
+    var dotsEl = document.createElement('div'); dotsEl.className = 'color-dots';
+    var dotB = document.createElement('button'); dotB.type = 'button'; dotsEl.appendChild(dotB);
+    function nextPage(){ return ORDER[(ORDER.indexOf(page) + 1) % ORDER.length] }
+    /* Nir 11-28 (picked screen by screen, circle-test/): the circle is the screen you are on. Top half = the cover's color
+       (the rounded rectangle), bottom half = the page's color (and its text). The LED sign states have a #1A0308 cover. */
+    function dotPair(k){ var c = PAGES[k], sign = ['ledfx','ledfxneg','ledglow','ledglowneg'].indexOf(k) > -1;
+      return [sign ? '#1A0308' : c[1], c[0]] }
+    function markDot(){ var k = nextPage(), d = dotPair(page); dotB.style.setProperty('--dot-bg', css(d[0])); dotB.style.setProperty('--dot-fg', css(d[1]));
+      dotB.setAttribute('aria-label', 'Page color: ' + PAGES[page][2] + '. Next: ' + PAGES[k][2]); dotB.title = PAGES[k][2] }
+    dotB.onclick = function(){ var k = nextPage(); setPage(k); try { localStorage.setItem(KEY, k) } catch(e){} };
+    /* header.js builds the bar on DOMContentLoaded; wait for it */
+    (function put(n){ var bar = document.querySelector('.cover-buttons'); if (bar) bar.appendChild(dotsEl); else if (n < 100) setTimeout(function(){ put(n + 1) }, 100) })(0);
+
+    setPage(page);
+  })();
+  </script>
+
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style>
+  <h1 class="sr-only">Techno טכנו, a Hebrew and Latin display typeface in Bold, with Slanted and Extended styles, designed by Ilya Yasinov and published by Nomad Type</h1>
+
+  <!-- Header Container (will be populated by JavaScript) -->
+  <div id="header-container"></div>
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="content-wrapper">
+
+  <!-- ====== FONT INTRO SECTION ====== -->
+  <section class="font-intro">
+    <div class="intro-content">
+      <div class="intro-grid">
+        <div class="intro-text-column">
+          <!-- TODO(techno): Ilya's own words from mockup 003, verbatim. The site's other pages carry ~80-100 words here;
+               a longer text from Ilya (per guest-font-brief.md, section 3) replaces this. -->
+          <p>Techno is a display typeface designed for impact. Built for headlines, posters, album art, culture, and bold visual identity.</p>
+        </div>
+
+        <div class="technical-specs-column">
+          <div class="specs-list">
+            <div class="spec-line">Typeface: Techno</div>
+            <!-- TODO(techno): link to Ilya's site or Instagram once he names one -->
+            <div class="spec-line">Designed by: Ilya Yasinov</div>
+            <div class="spec-line">Year: 2026</div>
+            <div class="spec-line">Languages: Hebrew, Latin</div>
+            <div class="spec-line">Formats: OTF, WOFF2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="multilingual-marquee">
+        <div class="marquee-container">
+          <div class="marquee-content">
+            <span class="marquee-text techno-m" style="font-family: 'Techno'; font-weight: 700;">BOLD</span>
+            <span class="marquee-text techno-m" style="font-family: 'Techno Slanted'; font-weight: 700;">BOLD SLANTED</span>
+            <span class="marquee-text techno-m" style="font-family: 'Techno Extended'; font-weight: 700;">EXTENDED BOLD</span>
+            <span class="marquee-text techno-m" style="font-family: 'Techno Extended Slanted'; font-weight: 700;">EXTENDED BOLD SLANTED</span>
+            <span class="marquee-text techno-m" style="font-family: 'Techno'; font-weight: 700;">BOLD</span>
+            <span class="marquee-text techno-m" style="font-family: 'Techno Slanted'; font-weight: 700;">BOLD SLANTED</span>
+            <span class="marquee-text techno-m" style="font-family: 'Techno Extended'; font-weight: 700;">EXTENDED BOLD</span>
+            <span class="marquee-text techno-m" style="font-family: 'Techno Extended Slanted'; font-weight: 700;">EXTENDED BOLD SLANTED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Section 1: name pair, mockups 001/002 === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-1">Size</label>
+        <input class="size" id="size-1" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-1">Leading</label>
+        <input class="leading" id="leading-1" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-1">Letter Spacing</label>
+        <input class="spacing" id="spacing-1" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="1">
+            <div class="select-header">
+              <span class="select-value">Techno Extended Bold</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold">Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold" selected>Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="rtl" style="font-family: 'Techno Extended'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">טכנו TECHNO</div>
+  </section>
+
+  <!-- === Section 2: proposal, club === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-2">Size</label>
+        <input class="size" id="size-2" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-2">Leading</label>
+        <input class="leading" id="leading-2" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-2">Letter Spacing</label>
+        <input class="spacing" id="spacing-2" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="2">
+            <div class="select-header">
+              <span class="select-value">Techno Bold Slanted</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold">Techno Bold</option>
+            <option value="Techno Bold Slanted" selected>Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="ltr" style="font-family: 'Techno Slanted'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">RAVE רייב</div>
+  </section>
+
+  <!-- === Section 3: proposal, club === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-3">Size</label>
+        <input class="size" id="size-3" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-3">Leading</label>
+        <input class="leading" id="leading-3" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-3">Letter Spacing</label>
+        <input class="spacing" id="spacing-3" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="3">
+            <div class="select-header">
+              <span class="select-value">Techno Bold</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold" selected>Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="rtl" style="font-family: 'Techno'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">מועדון CLUB</div>
+  </section>
+
+  <!-- === Section 4: proposal, club cities === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-4">Size</label>
+        <input class="size" id="size-4" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-4">Leading</label>
+        <input class="leading" id="leading-4" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-4">Letter Spacing</label>
+        <input class="spacing" id="spacing-4" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="4">
+            <div class="select-header">
+              <span class="select-value">Techno Extended Bold Slanted</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold">Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted" selected>Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="rtl" style="font-family: 'Techno Extended Slanted'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">תל אביב BERLIN</div>
+  </section>
+
+  <!-- === Section 5: proposal, club === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-5">Size</label>
+        <input class="size" id="size-5" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-5">Leading</label>
+        <input class="leading" id="leading-5" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-5">Letter Spacing</label>
+        <input class="spacing" id="spacing-5" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="5">
+            <div class="select-header">
+              <span class="select-value">Techno Extended Bold</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold">Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold" selected>Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word techno-two" contenteditable="true" dir="rtl" style="font-family: 'Techno Extended'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">אפטר פארטי<br>AFTER PARTY</div>
+  </section>
+
+  <!-- === Section 6: proposal, art === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-6">Size</label>
+        <input class="size" id="size-6" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-6">Leading</label>
+        <input class="leading" id="leading-6" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-6">Letter Spacing</label>
+        <input class="spacing" id="spacing-6" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="6">
+            <div class="select-header">
+              <span class="select-value">Techno Bold Slanted</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold">Techno Bold</option>
+            <option value="Techno Bold Slanted" selected>Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="rtl" style="font-family: 'Techno Slanted'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">גלריה GALLERY</div>
+  </section>
+
+  <!-- === Section 7: proposal, club === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-7">Size</label>
+        <input class="size" id="size-7" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-7">Leading</label>
+        <input class="leading" id="leading-7" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-7">Letter Spacing</label>
+        <input class="spacing" id="spacing-7" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="7">
+            <div class="select-header">
+              <span class="select-value">Techno Bold</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold" selected>Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="ltr" style="font-family: 'Techno'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">LINE UP ליינאפ</div>
+  </section>
+
+  <!-- === Section 8: proposal, music === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-8">Size</label>
+        <input class="size" id="size-8" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-8">Leading</label>
+        <input class="leading" id="leading-8" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-8">Letter Spacing</label>
+        <input class="spacing" id="spacing-8" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="8">
+            <div class="select-header">
+              <span class="select-value">Techno Extended Bold Slanted</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold">Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted" selected>Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="rtl" style="font-family: 'Techno Extended Slanted'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">ויניל VINYL</div>
+  </section>
+
+  <!-- === Section 9: proposal, club (figures) === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-9">Size</label>
+        <input class="size" id="size-9" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-9">Leading</label>
+        <input class="leading" id="leading-9" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-9">Letter Spacing</label>
+        <input class="spacing" id="spacing-9" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="9">
+            <div class="select-header">
+              <span class="select-value">Techno Extended Bold</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold">Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold" selected>Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="ltr" style="font-family: 'Techno Extended'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">128 BPM</div>
+  </section>
+
+  <!-- === Section 10: proposal, art === -->
+  <section class="type-tester responsive-section">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-10">Size</label>
+        <input class="size" id="size-10" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-10">Leading</label>
+        <input class="leading" id="leading-10" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-10">Letter Spacing</label>
+        <input class="spacing" id="spacing-10" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="10">
+            <div class="select-header">
+              <span class="select-value">Techno Bold Slanted</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold">Techno Bold</option>
+            <option value="Techno Bold Slanted" selected>Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 responsive-text techno-word" contenteditable="true" dir="rtl" style="font-family: 'Techno Slanted'; font-weight: 700; font-size: 240px; line-height: 1; letter-spacing: 0em; white-space: nowrap; text-align: center;">תערוכה EXHIBITION</div>
+  </section>
+
+  <!-- === Section 11: alternate figures: line 2 has ss04 on (only 6 and 9 change in this font) === -->
+  <section class="type-tester">
+    <div class="controls">
+      <div class="sliders-wrapper">
+        <label class="label-custom" for="size-11">Size</label>
+        <input class="size" id="size-11" type="range" min="16" max="512" />
+        <label class="label-custom" for="leading-11">Leading</label>
+        <input class="leading" id="leading-11" type="range" min="0.5" max="2" step="0.05" />
+        <label class="label-custom" for="spacing-11">Letter Spacing</label>
+        <input class="spacing" id="spacing-11" type="range" min="-0.1" max="0.1" step="0.01" />
+      </div>
+      <div class="font-align-wrapper">
+        <div class="font-wrapper">
+          <div class="custom-select font-select-custom" data-section="11">
+            <div class="select-header">
+              <span class="select-value">Techno Bold</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <select class="font-select" aria-label="Font and weight" style="display: none;">
+            <option value="Techno Bold" selected>Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+        <div class="align-buttons" role="group" aria-label="Align">
+          <button class="icon-btn align-left"   type="button" data-align="left" aria-label="Align left"></button>
+          <button class="icon-btn align-center is-active" type="button" data-align="center" aria-label="Align center"></button>
+          <button class="icon-btn align-right"  type="button" data-align="right" aria-label="Align right"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-area column-count-1 techno-alt-demo" contenteditable="true" dir="ltr" style="font-family: 'Techno'; font-weight: 700; font-size: 120px; line-height: 1.1; letter-spacing: 0em; text-align: center;">0123456789<br><span class="techno-ss04">0123456789</span></div>
+  </section>
+
+
+  <!-- ===== GLYPH GRID VIEWER ===== -->
+  <div class="wrapper" id="fontWrapper">
+    <div class="left-panel">
+      <div class="preview-box" id="preview" style="font-family: 'Techno'; font-weight: 700;" data-preview="א"></div>
+      <div class="controls-lite">
+        <div class="font-wrapper">
+          <div class="custom-select" id="weight-select">
+            <div class="select-header">
+              <span class="select-value">Techno Bold</span>
+              <span class="select-arrow"></span>
+            </div>
+            <div class="select-options">
+              <div class="select-option" data-value="Techno Bold">Techno Bold</div>
+              <div class="select-option" data-value="Techno Bold Slanted">Techno Bold Slanted</div>
+              <div class="select-option" data-value="Techno Extended Bold">Techno Extended Bold</div>
+              <div class="select-option" data-value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</div>
+            </div>
+          </div>
+          <!-- Hidden original select for functionality -->
+          <select id="weight" style="display: none;">
+            <option value="Techno Bold" selected>Techno Bold</option>
+            <option value="Techno Bold Slanted">Techno Bold Slanted</option>
+            <option value="Techno Extended Bold">Techno Extended Bold</option>
+            <option value="Techno Extended Bold Slanted">Techno Extended Bold Slanted</option>
+          </select>
+        </div>
+      </div>
+      <div class="details" id="details">Unicode decimal: 1488<br>Unicode hex: 05D0<br>HTML entity: &amp;#x5D0;</div>
+    </div>
+    <div class="grid-container">
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== IN USE SECTION ===== (Ilya's mockups 010 and 011) -->
+  <section class="in-use-section">
+    <div class="section-header">
+      <h2>Techno in Use</h2>
+    </div>
+    <div class="in-use-grid">
+      <div class="in-use-item">
+        <img src="photos/techno/in-use/1.jpg" alt="Techno in use, large white figures and letters on a black wall behind a row of people working at a long table" loading="lazy" />
+      </div>
+      <div class="in-use-item">
+        <img src="photos/techno/in-use/2.jpg" alt="Techno in use, huge white letters on red behind a microscope image of a tardigrade" loading="lazy" />
+      </div>
+    </div>
+    <!-- TODO(techno): image credits, if Ilya wants any (and confirm the photos inside the mockups are cleared for use) -->
+  </section>
+
+  <!-- ===== SPECIMEN SECTION ===== (Ilya's mockups 001-008) -->
+  <section id="specimen" class="specimen-section">
+    <div class="section-header">
+      <h2>Specimen</h2>
+    </div>
+    <div class="in-use-grid">
+      <div class="in-use-item">
+        <img src="photos/techno/specimen/1.jpg" alt="Techno poster: TECHNO/טכנו over a stepped mountain line, with the styles and weights listed in Latin and Hebrew" loading="lazy" />
+      </div>
+      <div class="in-use-item">
+        <img src="photos/techno/specimen/2.jpg" alt="Techno poster in pink on black: large A1K, the Hebrew and Latin alphabet in Bold, Regular and Light" loading="lazy" />
+      </div>
+      <div class="in-use-item">
+        <img src="photos/techno/specimen/3.jpg" alt="Techno poster: TECHNO DISPLAY FONT, a red block of text and Hebrew lines in Slanted" loading="lazy" />
+      </div>
+      <div class="in-use-item">
+        <img src="photos/techno/specimen/4.jpg" alt="Techno poster in yellow: large Hebrew letters and a Hebrew paragraph over a photo of people jumping off a pier" loading="lazy" />
+      </div>
+      <div class="in-use-item">
+        <img src="photos/techno/specimen/5.jpg" alt="Techno specimen sheet: TECHNO / DISPLAY FONT, Hebrew and Latin pangrams, Bold, Regular and Light" loading="lazy" />
+      </div>
+      <div class="in-use-item">
+        <img src="photos/techno/specimen/6.jpg" alt="Techno poster: a large red 1984 in Bold over a photo of a street camera" loading="lazy" />
+      </div>
+      <div class="in-use-item">
+        <img src="photos/techno/specimen/7.jpg" alt="Techno poster in green: TECHNO set vertically, a pixel vegetable drawing and lists of fruit and vegetable names" loading="lazy" />
+      </div>
+      <div class="in-use-item">
+        <img src="photos/techno/specimen/8.jpg" alt="Techno poster in black with a red border: a large 404" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATA MAPS ===== -->
+  <script type="application/json" id="fontMap">{
+    "Techno Bold": { "family": "Techno", "weight": 700 },
+    "Techno Bold Slanted": { "family": "Techno Slanted", "weight": 700 },
+    "Techno Extended Bold": { "family": "Techno Extended", "weight": 700 },
+    "Techno Extended Bold Slanted": { "family": "Techno Extended Slanted", "weight": 700 }
+  }</script>
+
+  <!-- script.js (initGlyphGrid) reads glyphMap key "Safra2", falling back to "default".
+       Every encoded character in Techno-Regular.otf except space and the standalone niqqud marks. -->
+  <script type="application/json" id="glyphMap">{
+    "default": "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`{|}~¢£¥©«®¯°±»×÷־אבגדהוזחטיךכלםמןנסעףפץצקרשת׳״‐‑‒–—―‘’“”†‡•…‾⁻₋₪€№™←↑→↓↔−≠≤≥⎯⏤─━⸺⸻﹘﹣－＿",
+    "Safra2": "!\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`{|}~¢£¥©«®¯°±»×÷־אבגדהוזחטיךכלםמןנסעףפץצקרשת׳״‐‑‒–—―‘’“”†‡•…‾⁻₋₪€№™←↑→↓↔−≠≤≥⎯⏤─━⸺⸻﹘﹣－＿"
+  }</script>
+
+  <!-- ===== SCRIPT ===== -->
+  <script src="gsap-public/minified/gsap.min.js"></script>
+  <script src="gsap-public/minified/ScrollTrigger.min.js"></script>
+  <script src="gsap-public/minified/Draggable.min.js"></script>
+  <script src="gsap-public/minified/InertiaPlugin.min.js"></script>
+
+  <!-- Load Header Component First -->
+  <script src="header.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof loadHeader === 'function') {
+        loadHeader(`
+          <div style="transform: translateY(0px);">טכנו</div>
+          <div style="transform: translateY(0px);">TECHNO</div>
+        `);
+      }
+    });
+  </script>
+
+  <script src="script.js"></script>
+
+  </main>
+
+<!-- ====== OVERLAYS ======
+     Preview only: no trial ZIP and no price yet, so both buttons open a plain "Coming soon".
+     No form, so nothing reaches EmailJS or the trial dispatcher from this page.
+     The empty form + hidden spans exist only so script.js's close handlers find the ids they reset. -->
+<div class="overlay" id="trialOverlay" data-font="Techno">
+  <div class="overlay-content">
+    <div class="form-header">
+      <h2>Download Techno</h2>
+      <button class="close-btn" id="closeTrial"></button>
+    </div>
+    <p class="techno-soon">Coming soon.</p>
+    <form id="trialFormContent" style="display:none;"></form>
+    <span id="trialSuccessMessage" style="display:none;"></span>
+  </div>
+</div>
+
+<div class="overlay" id="buyOverlay" data-font="Techno">
+  <div class="overlay-content">
+    <div class="form-header">
+      <h2>Buy Techno</h2>
+      <button class="close-btn" id="closeBuy"></button>
+    </div>
+    <!-- TODO(techno): price tier (EUR 70 / 85 / 100) still open between Nir and Ilya. No Stripe links. -->
+    <p class="techno-soon">Coming soon.</p>
+    <form id="buyFormContent" style="display:none;"></form>
+    <span id="buyIntroText" style="display:none;"></span>
+    <span id="buySuccessMessage" style="display:none;"></span>
+  </div>
+</div>
+
+  <section class="scroll-buttons-section">
+    <div class="scroll-buttons-content">
+      <div class="scroll-buttons-text">
+        <!-- TODO(techno): tagline + one or two sentences from Ilya (guest-font-brief.md, section 5). Ilya's mockup words for now. -->
+        <h2 class="scroll-buttons-title">Techno: a display typeface designed for impact</h2>
+        <p class="scroll-buttons-description">
+          Bold, Bold Slanted, Extended Bold and Extended Bold Slanted. Hebrew and Latin caps.
+        </p>
+      </div>
+
+      <div class="scroll-buttons">
+        <button class="btn btn-primary scroll-btn" id="scrollTrialBtn">Download Trial</button>
+        <button class="btn btn-secondary scroll-btn" id="scrollBuyBtn">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Container (will be populated by JavaScript) -->
+  <div id="footer-container"></div>
+
+  <!-- Animated Favicon Script -->
+  <script>
+    setTimeout(() => {
+      let favicon_video_image_counter = 0;
+      let favicon_video_icon_tag = document.querySelector("link[rel='icon']");
+      let favicon_video_images = [
+  "https://favicongenerator.s3.amazonaws.com/3129f51d17a5c.png","https://favicongenerator.s3.amazonaws.com/cd721e3e8a586.png","https://favicongenerator.s3.amazonaws.com/4af6e76d5ae4a.png","https://favicongenerator.s3.amazonaws.com/e76f98c1d6448.png","https://favicongenerator.s3.amazonaws.com/bc435c23b4eaf.png","https://favicongenerator.s3.amazonaws.com/c806c3265454f.png","https://favicongenerator.s3.amazonaws.com/e95b673a3d845.png","https://favicongenerator.s3.amazonaws.com/230b1204ad4d1.png","https://favicongenerator.s3.amazonaws.com/7fd4916b0902e.png","https://favicongenerator.s3.amazonaws.com/c9dddf2a04e46.png","https://favicongenerator.s3.amazonaws.com/a13c002e6a2ab.png","https://favicongenerator.s3.amazonaws.com/e8eddb001860b.png","https://favicongenerator.s3.amazonaws.com/13f85eb453429.png","https://favicongenerator.s3.amazonaws.com/ce45ac6aa0a8a.png","https://favicongenerator.s3.amazonaws.com/fb54d04dd298f.png","https://favicongenerator.s3.amazonaws.com/4c8400f32accc.png","https://favicongenerator.s3.amazonaws.com/a792f02084f6c.png","https://favicongenerator.s3.amazonaws.com/f30e5a3031be8.png","https://favicongenerator.s3.amazonaws.com/9249f78daaefd.png","https://favicongenerator.s3.amazonaws.com/8b5a05d43b31d.png","https://favicongenerator.s3.amazonaws.com/eab8ede756262.png","https://favicongenerator.s3.amazonaws.com/2ba370948350d.png","https://favicongenerator.s3.amazonaws.com/16b955af4550b.png","https://favicongenerator.s3.amazonaws.com/cb303dec540cb.png","https://favicongenerator.s3.amazonaws.com/f071825bf109d.png","https://favicongenerator.s3.amazonaws.com/3e83da0b84f04.png","https://favicongenerator.s3.amazonaws.com/435d711b5e9c7.png","https://favicongenerator.s3.amazonaws.com/7d8c3600a547d.png","https://favicongenerator.s3.amazonaws.com/076628736ee03.png","https://favicongenerator.s3.amazonaws.com/6674b4393d2e7.png","https://favicongenerator.s3.amazonaws.com/8c6eabdaf80e.png","https://favicongenerator.s3.amazonaws.com/93129cf211ec7.png","https://favicongenerator.s3.amazonaws.com/50ab769fae9c5.png","https://favicongenerator.s3.amazonaws.com/dbd67430dfff2.png","https://favicongenerator.s3.amazonaws.com/6306b1d0f7ede.png","https://favicongenerator.s3.amazonaws.com/c80c22e1b976e.png","https://favicongenerator.s3.amazonaws.com/c0ba6ed76150a.png","https://favicongenerator.s3.amazonaws.com/e15281d3c9931.png","https://favicongenerator.s3.amazonaws.com/274f3c0d4f878.png","https://favicongenerator.s3.amazonaws.com/78a9057d69b74.png","https://favicongenerator.s3.amazonaws.com/d6db49127abf1.png","https://favicongenerator.s3.amazonaws.com/ee5bae80536bc.png","https://favicongenerator.s3.amazonaws.com/2a7e9e25fccb9.png","https://favicongenerator.s3.amazonaws.com/dc7fbe30b5d91.png","https://favicongenerator.s3.amazonaws.com/7b936d1b246c7.png","https://favicongenerator.s3.amazonaws.com/2b1c4719e18fb.png","https://favicongenerator.s3.amazonaws.com/072fa8af4155c.png","https://favicongenerator.s3.amazonaws.com/3e7bca2490671.png","https://favicongenerator.s3.amazonaws.com/f75d559c12576.png","https://favicongenerator.s3.amazonaws.com/c2dccc17f46e.png","https://favicongenerator.s3.amazonaws.com/62ff58aefdb7a.png","https://favicongenerator.s3.amazonaws.com/12342f642fd7a.png","https://favicongenerator.s3.amazonaws.com/2ce950b8443e2.png","https://favicongenerator.s3.amazonaws.com/3676501156615.png","https://favicongenerator.s3.amazonaws.com/52ac9290673ef.png","https://favicongenerator.s3.amazonaws.com/c401b341b6877.png","https://favicongenerator.s3.amazonaws.com/5408ed854b0e6.png","https://favicongenerator.s3.amazonaws.com/c9417ab290d8c.png","https://favicongenerator.s3.amazonaws.com/605db5fa28d8b.png","https://favicongenerator.s3.amazonaws.com/dbcadae5ac827.png","https://favicongenerator.s3.amazonaws.com/89497c65bc9d.png","https://favicongenerator.s3.amazonaws.com/cba217324331a.png","https://favicongenerator.s3.amazonaws.com/04989a8ce7a13.png","https://favicongenerator.s3.amazonaws.com/9f6ff1daefbc2.png","https://favicongenerator.s3.amazonaws.com/35af62beb2069.png","https://favicongenerator.s3.amazonaws.com/03dcf5523866b.png","https://favicongenerator.s3.amazonaws.com/b598d707d6b7a.png","https://favicongenerator.s3.amazonaws.com/796a5d9e5c498.png","https://favicongenerator.s3.amazonaws.com/35c427f26d961.png","https://favicongenerator.s3.amazonaws.com/0177ba9bb3cd5.png","https://favicongenerator.s3.amazonaws.com/dda651d22badc.png","https://favicongenerator.s3.amazonaws.com/ab5e3aef1f7ff.png","https://favicongenerator.s3.amazonaws.com/1922e4dfb5696.png","https://favicongenerator.s3.amazonaws.com/c95b12f64f2bf.png","https://favicongenerator.s3.amazonaws.com/a59614ebdf159.png","https://favicongenerator.s3.amazonaws.com/dfdd396620126.png","https://favicongenerator.s3.amazonaws.com/af9153abb4866.png","https://favicongenerator.s3.amazonaws.com/21d342a33e20c.png","https://favicongenerator.s3.amazonaws.com/259e6557b866e.png","https://favicongenerator.s3.amazonaws.com/586c3cb84232c.png","https://favicongenerator.s3.amazonaws.com/26ea4ab6305b6.png","https://favicongenerator.s3.amazonaws.com/80f1a5fcefd97.png","https://favicongenerator.s3.amazonaws.com/aa8010193758f.png","https://favicongenerator.s3.amazonaws.com/c62ddfd8b8fe5.png","https://favicongenerator.s3.amazonaws.com/35d778b2f5022.png","https://favicongenerator.s3.amazonaws.com/629d6922cf6f7.png","https://favicongenerator.s3.amazonaws.com/35e86ac544a1d.png","https://favicongenerator.s3.amazonaws.com/77825641eefc2.png","https://favicongenerator.s3.amazonaws.com/0472d28c319e4.png","https://favicongenerator.s3.amazonaws.com/ca2bdb73b6cc8.png","https://favicongenerator.s3.amazonaws.com/8d4ac4862754c.png","https://favicongenerator.s3.amazonaws.com/e7d5b141691a4.png","https://favicongenerator.s3.amazonaws.com/a53ffd9f417a5.png","https://favicongenerator.s3.amazonaws.com/14aa02ac80de5.png","https://favicongenerator.s3.amazonaws.com/e21f4aa715dab.png","https://favicongenerator.s3.amazonaws.com/e393c22a4de28.png","https://favicongenerator.s3.amazonaws.com/69bff0d066f14.png","https://favicongenerator.s3.amazonaws.com/43db7d93ee14c.png","https://favicongenerator.s3.amazonaws.com/86859d59c20a7.png","https://favicongenerator.s3.amazonaws.com/059f6f8183db8.png","https://favicongenerator.s3.amazonaws.com/2016a34618202.png","https://favicongenerator.s3.amazonaws.com/91ee3568cfd6c.png","https://favicongenerator.s3.amazonaws.com/fd9d0e98cb80d.png"];
+      async function favicon_video_to_data_url(url, callback) {
+        let xhr = new XMLHttpRequest();
+        xhr.onload = function () {
+          let reader = new FileReader();
+          reader.onloadend = function () {
+            callback(reader.result);
+          };
+          reader.readAsDataURL(xhr.response);
+        };
+        xhr.open("GET", url);
+        xhr.responseType = "blob";
+        xhr.send();
+      }
+    
+      let favicon_video_loaded_images = [];
+    
+      favicon_video_images.map((url, idx) => {
+        favicon_video_to_data_url(url, function (dataUrl) {
+          favicon_video_loaded_images[idx] = dataUrl;
+        });
+      });
+    
+      setInterval(function () {
+        if(favicon_video_loaded_images[favicon_video_image_counter]) {
+          favicon_video_icon_tag.href = favicon_video_loaded_images[
+            favicon_video_image_counter
+          ].replace("application/octet-stream", "image/png");
+        }
+        if (
+          favicon_video_image_counter ==
+          favicon_video_loaded_images.length - 1
+        )
+          favicon_video_image_counter = 0;
+        else favicon_video_image_counter++;
+      }, 50);
+    }, 1500);
+  </script>
+
+  <!-- Footer Component Script -->
+  <script src="footer.js"></script>
+  <script>
+    // Load footer when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof loadFooter === 'function') {
+        loadFooter('Techno'); // Change this for different pages
+      }
+
+      // Navigation links - force navigation
+      const navLinks = document.querySelectorAll('.nav-link, .menu-item');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (this.href) {
+            window.location.href = this.href;
+          }
+        });
+      });
+
+      // Trial buttons - open overlays (handled by initScrollButtonClicks in script.js)
+      // Only handle sticky-trial-btn navigation, scroll buttons open overlays
+      const stickyTrialBtn = document.querySelector('.sticky-trial-btn');
+      if (stickyTrialBtn) {
+        stickyTrialBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          window.location.href = 'trial-fonts.html';
+        });
+      }
+    });
+  </script>
+
+<!-- ROTATING BADGE. Same SALE config as the bar; shown instead of it on phones. -->
+<div class="nt-badge" id="ntBadge" aria-hidden="true">
+  <svg id="ntBadgeSvg" xmlns="http://www.w3.org/2000/svg">
+    <circle class="nt-badge-disc" id="ntBadgeDisc" />
+    <g class="nt-badge-spin">
+      <path id="ntBadgePath" fill="none" />
+      <text class="nt-badge-text" xml:space="preserve"><textPath id="ntBadgeTextPath" href="#ntBadgePath" startOffset="0"></textPath></text>
+    </g>
+  </svg>
+</div>
+
+<!-- LAUNCH OFFER bar. A direct child of <body> on purpose: nested inside the buy
+     overlay it inherited that overlay's stacking context and painted over the cart. -->
+<div class="nt-sale-bar" id="ntSaleBar" aria-hidden="true">
+  <div class="nt-sale-track"><span id="ntSaleText"></span><span id="ntSaleText2"></span></div>
+</div>
+<!-- SALE switch (same block as dolomit.html). Flip on:false to hide the bar and the badge. -->
+<script>
+(function () {
+    const IL = (function () {
+      try {
+        const q = new URLSearchParams(window.location.search).get('il');
+        if (q === '1') return true;
+        if (q === '0') return false;
+        return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Jerusalem';
+      } catch (e) { return false; }
+    })();
+
+    const SALE = { on: true, percent: 50, label: 'NEW!', barLabel: 'Techno Launch Offer', badgeText: 'NEW! Techno 50% off ', endsOn: '', gap: 10, promoCode: '', ilLive: false };
+
+    // The offer is only announced to people who can actually get it. Outside Israel that
+    // means a live Stripe promotion code; inside Israel it means the checkout worker is
+    // discounting too. Otherwise the bar and the badge would promise what checkout won't do.
+    // Techno test page: no checkout exists yet, so there is no promo code or Israeli checkout to wait for.
+    // The bar shows whenever SALE.on is true, in Israel too. At launch, put back Dolomit's line:
+    // const SALE_VISIBLE = SALE.on && (IL ? !!SALE.ilLive : !!SALE.promoCode);
+    const SALE_VISIBLE = SALE.on;
+
+    const salePrice = (n) => Math.round(n * (100 - SALE.percent) / 100);
+
+    // The bar markup is the last thing in <body>, after this script, so wait for the
+    // parser to finish before looking for it.
+    (function whenReady(fn) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+      else fn();
+    })(function paintSaleBar() {
+      const a = document.getElementById('ntSaleText'), b = document.getElementById('ntSaleText2');
+      if (!a || !b) return;
+      if (!SALE_VISIBLE) {
+        const bar = document.getElementById('ntSaleBar'); if (bar) bar.remove();
+        document.body.classList.remove('nt-sale-page');
+        const badge = document.getElementById('ntBadge'); if (badge) badge.remove();
+        return;
+      }
+      // One sentence, spaced normally inside: "Dolomit Launch Offer \u2013 20% off".
+      // SALE.gap is the air BETWEEN repeats, not inside the sentence.
+      let sentence = SALE.barLabel + ' \u2013 ' + SALE.percent + '% off';
+      if (SALE.endsOn) sentence += ' \u2013 ' + SALE.endsOn;
+      // Between repeats: just air, twice the gap. Nir's call: the wide space does the
+      // separating on its own, no dash needed. The en dash inside the sentence stays.
+      const air = ' '.repeat(SALE.gap || 8);
+      const unit = sentence + air + air;
+
+      // Measure only once the webfont is in. Measuring against the fallback gives a
+      // different width, and the swap then knocks the two halves out of register.
+      function build() {
+        a.textContent = unit;
+        let guard = 0;
+        while (a.scrollWidth < window.innerWidth && guard++ < 60) {
+          a.textContent += unit;
+        }
+        b.textContent = a.textContent;
+        // scrollWidth, not the box: it is the real text width even if something clamps the box.
+        const half = a.scrollWidth;
+        const track = a.parentElement;
+
+        // Move by EXACTLY one half, in pixels, forever. When the animation reaches
+        // -half, half two sits precisely where half one began, so the loop has no seam.
+        // Speed is constant at 60 px per second on any screen width.
+        if (track._ntAnim) track._ntAnim.cancel();
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        track._ntAnim = track.animate(
+          [{ transform: 'translateX(0px)' }, { transform: 'translateX(' + (-half) + 'px)' }],
+          { duration: (half / 60) * 1000, iterations: Infinity, easing: 'linear' }
+        );
+      }
+
+      // Height of the mobile button bar, so the yellow bar can sit exactly on top of it.
+      function measureButtons() {
+        const cb = document.querySelector('.cover-buttons');
+        const h = (cb && window.matchMedia('(max-width: 768px)').matches)
+          ? Math.round(cb.getBoundingClientRect().height) : 0;
+        document.body.style.setProperty('--nt-buttons-h', h + 'px');
+      }
+
+      // ---- the rotating badge -------------------------------------------------
+      // Wrap the sentence ONCE around a circle. Measure the real text, then solve for
+      // the radius: circumference = text width  =>  r = width / 2pi.
+      function buildBadge() {
+        const box = document.getElementById('ntBadge');
+        if (!box) return;
+        const svg = document.getElementById('ntBadgeSvg');
+        const disc = document.getElementById('ntBadgeDisc');
+        const path = document.getElementById('ntBadgePath');
+        const tp = document.getElementById('ntBadgeTextPath');
+
+        const words = SALE.badgeText || sentence;
+        tp.textContent = words;
+
+        // Measure the real text, off-screen, in the badge's own type.
+        const ruler = document.createElement('span');
+        ruler.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;' +
+          'font-family:"Safra Mono",monospace;font-size:14px;letter-spacing:0;';
+        ruler.textContent = words;
+        document.body.appendChild(ruler);
+        const textWidth = ruler.getBoundingClientRect().width;
+        ruler.remove();
+
+        const rText = textWidth / (2 * Math.PI);   // the baseline circle: one lap, exactly
+        const PAD = 5;                             // gap between the glyphs and the disc edge
+
+        function draw(R) {
+          const size = Math.ceil(2 * R);
+          const c = size / 2;
+          svg.setAttribute('width', size);
+          svg.setAttribute('height', size);
+          svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+          disc.setAttribute('cx', c); disc.setAttribute('cy', c); disc.setAttribute('r', R);
+          // One full circle, starting at the top, clockwise, so the words read left to right.
+          path.setAttribute('d',
+            'M ' + c + ' ' + (c - rText) +
+            ' a ' + rText + ' ' + rText + ' 0 1 1 -0.01 0');
+          return c;
+        }
+
+        // Two passes: draw once to find how far the glyphs actually reach past the
+        // baseline circle, then size the disc to that plus the padding. Measuring beats
+        // guessing at ascender height, and it stays right if the type size changes.
+        let c = draw(rText + 14 + PAD);
+        const textEl = tp.parentNode;
+        let reach = 14;                            // fallback if getBBox is unavailable
+        try {
+          const bb = textEl.getBBox();             // the ring the glyphs occupy
+          reach = Math.max(
+            c - bb.x,
+            (bb.x + bb.width) - c,
+            c - bb.y,
+            (bb.y + bb.height) - c
+          ) - rText;
+        } catch (e) {}
+        draw(rText + Math.max(reach, 2) + PAD);
+
+      }
+
+      (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+        measureButtons();
+        build();
+        buildBadge();
+        let t;
+        window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { measureButtons(); build(); buildBadge(); }, 200); });
+      });
+    });
+})();
+</script>
+  <!-- Phones: script.js stops shrinking a one-line tester at 40px, so the long Extended lines ran past both edges
+       (Nir 11-27, "the lines are cut"). Dolomit fixes its two long lines with vw sizes; here every Techno line that is
+       wider than its box is shrunk to fit, on load and on rotate. Moving the Size slider still wins. -->
+  <style>@media (max-width: 768px) {
+    .type-area.techno-word[data-fit] { font-size: var(--fit) !important; }
+    /* font menu (Nir 11-27): full size, one line; on phones the longest name reads "Techno Ext. Bold Slanted" (script below) */
+    .techno-page .select-value, .techno-page .select-option { white-space: nowrap; overflow: hidden; min-width: 0; }
+    .techno-page .select-value { flex: 1 1 auto; margin-right: 4px; }
+    .techno-page .custom-select .select-header { padding-left: 8px; padding-right: 8px; }
+  }
+  /* desktop: this page's menu is wider than the site's 220px so "Techno Extended Bold Slanted" fits whole */
+  @media (min-width: 769px) {
+    .techno-page .custom-select .select-header { min-width: 290px; }
+  }
+  /* the top frame (corner curves + band) that content scrolls under: the color filter turns their white see-through,
+     so here they are painted in the page color through the same svg shapes, like the white frame on every other page */
+  body.page-duo .sticky-top-section > .svg-shape.left,
+  body.page-duo .sticky-top-section > .svg-shape.right { filter: none; background: var(--page-bg); }
+  body.page-duo .sticky-top-section > .svg-shape.left { -webkit-mask: url('assets/top-left.svg') center / contain no-repeat; mask: url('assets/top-left.svg') center / contain no-repeat; }
+  body.page-duo .sticky-top-section > .svg-shape.right { -webkit-mask: url('assets/top-right.svg') center / contain no-repeat; mask: url('assets/top-right.svg') center / contain no-repeat; }
+  </style>
+  <style>
+  /* two-line word testers (after party, Nir 11-29): script.js sizes them as if one line, so they came out tiny;
+     here the longer of the two lines fills the width, on phones and desktop. The Size slider still wins. */
+  .type-area.techno-word.techno-two[data-fit2] { font-size: var(--fit2) !important; }
+  </style>
+  <script>
+  (function(){
+    function fit2(){
+      document.querySelectorAll('.type-area.techno-two').forEach(function(a){
+        if (a.dataset.userSized) return;
+        var fs = parseFloat(getComputedStyle(a).fontSize), widest = 0;
+        a.childNodes.forEach(function(n){ if (n.nodeType === 3 && n.textContent.trim()) {
+          var r = document.createRange(); r.selectNodeContents(n); widest = Math.max(widest, r.getBoundingClientRect().width) } });
+        if (!widest) return;
+        a.style.setProperty('--fit2', Math.floor(fs * a.clientWidth / widest * 0.97) + 'px'); a.setAttribute('data-fit2', '');
+      });
+    }
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ fit2(); setTimeout(fit2, 600); setTimeout(fit2, 1500) });
+    var t2; addEventListener('resize', function(){ clearTimeout(t2); t2 = setTimeout(fit2, 150) });
+    /* a new style from the menu changes the width */
+    document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('.select-option')) [60, 300].forEach(function(ms){ setTimeout(fit2, ms) }) }, true);
+  })();
+  </script>
+  <script>
+  (function(){
+    function fit(){
+      if (innerWidth > 768) return;
+      document.querySelectorAll('.type-area.techno-word').forEach(function(a){
+        if (a.dataset.userSized || a.classList.contains('techno-two')) return;
+        var over = a.scrollWidth - a.clientWidth;
+        if (over <= 1) return;
+        var fs = parseFloat(getComputedStyle(a).fontSize);
+        /* a CSS custom property + a stylesheet !important rule (below), the way Dolomit's vw sizes work:
+           script.js keeps writing its 40px inline, which this rule outranks; the Size slider's inline !important outranks both */
+        a.style.setProperty('--fit', Math.floor(fs * a.clientWidth / a.scrollWidth * 0.97) + 'px');
+        a.setAttribute('data-fit', '');
+      });
+    }
+    document.addEventListener('input', function(e){
+      if (e.target && e.target.classList && e.target.classList.contains('size')) {
+        var sec = e.target.closest('section'); var a = sec && sec.querySelector('.type-area.techno-word'); if (a) a.dataset.userSized = '1';
+      }
+    }, true);
+    var LONG = 'Techno Extended Bold Slanted', SHORT = 'Techno Ext. Bold Slanted';
+    function fitMenus(){
+      var phone = innerWidth <= 768;
+      document.querySelectorAll('.techno-page .select-option[data-value="' + LONG + '"]').forEach(function(o){ o.textContent = phone ? SHORT : LONG; });
+      document.querySelectorAll('.techno-page .select-value').forEach(function(v){
+        if (v.textContent === LONG || v.textContent === SHORT) v.textContent = phone ? SHORT : LONG;
+      });
+    }
+    /* the menu header changes when a style is picked */
+    document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('.select-option')) setTimeout(fitMenus, 50); });
+    fitMenus(); window.addEventListener('load', function(){ setTimeout(fit, 300); setTimeout(fit, 1200); fitMenus(); });
+    var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(function(){ fit(); fitMenus(); }, 250); });
+  })();
+  </script>
+  <!-- ====== PAINTING BACKGROUNDS (Nir 11-28, test only): ?bg=<name> puts a cover-monet still behind the cover title.
+       Every painting cell is exactly 1/8 of a Techno letter pixel on desktop and 1/4 on phones (Nir 11-14 / 11-28), and the
+       grid is locked to the TECHNO baseline and the left edge of its T, like the live cover: a letter edge always falls on
+       a cell line. The images hold one pixel per cell (assets/techno-bg/*-cells.png) and are drawn pixelated, centered. -->
+  <style>
+    body.bg-painting .cover-header { background-color: #000 !important; background-repeat: no-repeat !important; image-rendering: pixelated; }
+    body.bg-painting .cover-title div:nth-child(1), body.bg-painting .cover-title div:nth-child(2) { color: #FF3D00 !important; }
+    body.bg-painting .sticky-nav .nav-brand, body.bg-painting .sticky-nav .nav-brand a, body.bg-painting .sticky-nav .nav-link { color: #FF3D00; }
+  </style>
+  <script>
+  (function(){
+    var NAMES = ['impression-pink','impression-blue','impression-bright','impression-soft','starry-pink','starry-pink-nored',
+                 'starry-pink-tone','starry-blue','starry-bright','starry-soft'];
+    var k = null; try { k = new URLSearchParams(location.search).get('bg') } catch(e){}
+    if (NAMES.indexOf(k) < 0) return;
+    document.body.classList.add('bg-painting');
+    var MOD = 154/1500, LSB = 162/1500;       /* Techno: a letter pixel is 154 units of 1500; the T starts 162 units in */
+    var imgs = {};
+    function load(dev){ if (!imgs[dev]) { var i = new Image(); i.onload = place; i.src = 'assets/techno-bg/' + k + '-' + dev + '-cells.png'; imgs[dev] = i } return imgs[dev] }
+    function place(){
+      var h = document.querySelector('.cover-header'), la = document.querySelector('.cover-title > div:nth-child(2)');
+      if (!h || !la) return;
+      var dev = innerWidth >= 1024 ? 'desktop' : 'phone', img = load(dev);
+      if (!img.complete || !img.naturalWidth) return;
+      var fs = parseFloat(getComputedStyle(la).fontSize), c = fs * MOD / (dev === 'desktop' ? 8 : 4);
+      var mk = la.querySelector(':scope > .bg-mark');
+      if (!mk) { mk = document.createElement('span'); mk.className = 'bg-mark'; mk.setAttribute('aria-hidden', 'true');
+        mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; la.prepend(mk) }
+      var hr = h.getBoundingClientRect(), m = mk.getBoundingClientRect();
+      var x0 = m.left + fs * LSB - hr.left, y0 = m.top - hr.top;      /* a grid point: left edge of T, on the baseline */
+      var w = img.naturalWidth * c, hh = img.naturalHeight * c;
+      var left = x0 + Math.round(((hr.width - w) / 2 - x0) / c) * c, top = y0 + Math.round(((hr.height - hh) / 2 - y0) / c) * c;
+      h.style.setProperty('background-image', "url('" + img.src + "')", 'important');
+      h.style.setProperty('background-size', w + 'px ' + hh + 'px', 'important');
+      h.style.setProperty('background-position', left + 'px ' + top + 'px', 'important');
+    }
+    var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(place, 120) });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ place(); setTimeout(place, 400); setTimeout(place, 1500) });
+    addEventListener('load', place);
+  })();
+  </script>
+  <!-- LED versions: diode size and grid measured from the real letters (3 diodes per Techno pixel). -->
+  <script>
+  (function(){
+    var MOD = 154/1500, LSB = 162/1500;
+    var D = 3;   /* Nir 11-28: the small 3px diodes (the first version) look better than 3 per letter pixel */
+    function px(el){ return parseFloat(getComputedStyle(el).fontSize) }
+    function place(){
+      var ct = document.querySelector('.cover-title'), la = document.querySelector('.cover-title > div:nth-child(2)');
+      /* phones (Nir 11-29, "make the dots denser"): the 3px diodes broke the small letters; 3 diodes per letter pixel
+         (about 2px) line up with the letters and read clean */
+      var phone = innerWidth <= 768;
+      if (ct && la) {
+        var d = phone ? px(la) * MOD / 3 : D;
+        var mk = la.querySelector(':scope > .led-mark');
+        if (!mk) { mk = document.createElement('span'); mk.className = 'led-mark'; mk.setAttribute('aria-hidden', 'true');
+          mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; la.prepend(mk) }
+        var r = ct.getBoundingClientRect(), m = mk.getBoundingClientRect();
+        var x = ((m.left + px(la) * LSB - r.left) % d + d) % d, y = ((m.top - r.top) % d + d) % d;
+        ct.style.setProperty('--diode', d + 'px'); ct.style.setProperty('--diode-pos', x + 'px ' + y + 'px');
+        /* the sign itself (cover header) gets the same grid, so unlit diodes sit exactly where lit ones would */
+        var hd = ct.closest('.cover-header');
+        if (hd) { var hr = hd.getBoundingClientRect();
+          hd.style.setProperty('--diode', d + 'px');
+          hd.style.setProperty('--diode-bgpos', (((r.left - hr.left + x) % d) + d) % d + 'px ' + (((r.top - hr.top + y) % d) + d) % d + 'px'); }
+      }
+      /* the carousel: the diodes stay put and the letters slide across them, like a real sign */
+      var mc = document.querySelector('.marquee-container'), mt = document.querySelector('.marquee-text');
+      if (mc && mt) mc.style.setProperty('--diode', (phone ? 2 : D) + 'px');
+    }
+    var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(place, 120) });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ place(); setTimeout(place, 500); setTimeout(place, 1500) });
+    addEventListener('load', place);
+  })();
+  </script>
+  <!-- Alt button on the figures tester (ss04 = alternate 6 and 9), same behavior as dolomit.html -->
+  <script>
+  (function(){
+    function build(){
+      var area = document.querySelector('.type-area.techno-alt-demo'); if (!area) return;
+      var section = area.closest('.type-tester'), align = section && section.querySelector('.align-buttons');
+      if (!align || section.querySelector('.ss-buttons')) return;
+      var group = document.createElement('div'); group.className = 'ss-buttons'; group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Alternate figures');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'icon-btn ss-btn'; b.innerHTML = '<span class="ss-long">Alternate Figures</span><span class="ss-short">Alt. Fig.</span>';  /* Nir 11-29 */ b.title = 'ss04'; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function(){
+        /* first click: the fixed ss04 demo line follows the button from here on */
+        area.querySelectorAll('.techno-ss04').forEach(function(el){ el.classList.remove('techno-ss04') });
+        var on = b.classList.toggle('is-active'); b.setAttribute('aria-pressed', String(on));
+        if (on) area.style.setProperty('font-feature-settings', '"kern" 1, "ss04" 1', 'important'); else area.style.removeProperty('font-feature-settings');
+      });
+      group.appendChild(b); align.insertAdjacentElement('afterend', group);
+      var row = align.parentElement;
+      function tight(){ b.classList.remove('ss-tight');
+        /* desktop: the full name may not push this tester's sliders onto a second row when the other testers keep one row */
+        var oneRow = function(sec){ var sl = sec && sec.querySelector('.sliders-wrapper'), fa = sec && sec.querySelector('.font-align-wrapper');
+          return sl && fa && Math.abs(sl.getBoundingClientRect().top - fa.getBoundingClientRect().top) < 20 };
+        var other = [...document.querySelectorAll('.type-tester')].find(function(x){ return x !== section });
+        var broke = innerWidth > 768 && other && oneRow(other) && !oneRow(section);
+        if (broke || row.scrollWidth > row.clientWidth + 1 || b.scrollWidth > b.clientWidth + 1) b.classList.add('ss-tight') }
+      tight(); addEventListener('resize', tight); if (document.fonts) document.fonts.ready.then(tight);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  })();
+  </script>
+  <style>
+  /* unlit diodes on the dark sign (Nir 11-30 test): every diode of the board shows, the letters are the lit ones */
+  body.fx-glow:not(.fx-off) .cover-header, body.fx-off .cover-header {
+    background-image: radial-gradient(circle at center, #340710 44%, transparent 48%) !important;
+    background-size: var(--diode, 3px) var(--diode, 3px) !important;
+    background-position: var(--diode-bgpos, 0 0) !important; background-repeat: repeat !important;
+  }
+  /* negative: the sign is the lit color, the off diodes a step darker (#D6002D) */
+  body.fx-off .cover-header { background-image: radial-gradient(circle at center, #D6002D 44%, transparent 48%) !important; }
+  </style>
+  <!-- Bad-power flicker test (Nir 11-30): from the first second, every 1.5-4.5 s, one lit letter (sometimes two side by side)
+       stutters, like a diode module on a weak supply. Only on the lit sign; off for reduced motion. -->
+  <style>.cover-title .fl { transition: none; }</style>
+  <script>
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* each letter in its own span (the LED grid mask stays on the title, so the diodes do not move); header.js builds
+       the title after this script, so this runs at the first stutter */
+    function wrap(ct){ ct.querySelectorAll(':scope > div').forEach(function(line){
+      [].slice.call(line.childNodes).forEach(function(n){
+        if (n.nodeType !== 3) return;
+        var f = document.createDocumentFragment();
+        [].forEach.call(n.textContent, function(ch){
+          if (ch.trim()) { var s = document.createElement('span'); s.className = 'fl'; s.textContent = ch; f.appendChild(s) }
+          else f.appendChild(document.createTextNode(ch));
+        });
+        line.replaceChild(f, n);
+      });
+    }) }
+    function lit(){ var b = document.body.classList; return b.contains('fx-glow') && !b.contains('fx-off') }
+    /* v2 (Nir 11-30: "start right away, more noticeable, sometimes two letters next to each other"):
+       a burst of 3-6 random dips, sometimes a dead moment before it sputters back; 1 letter, or 2 neighbours */
+    function burst(){
+      var st = [], n = 3 + Math.floor(Math.random() * 4), dead = Math.random() < 0.35;
+      for (var i = 0; i < n; i++) {
+        st.push([Math.random() * 0.12, 40 + Math.random() * 90]);
+        st.push([0.55 + Math.random() * 0.45, 50 + Math.random() * 110]);
+      }
+      if (dead) st.splice(2, 0, [0.04, 350 + Math.random() * 450]);
+      st.push([1, 0]); return st;
+    }
+    function play(els){
+      var steps = burst(), i = 0;
+      (function next(){ var x = steps[i++]; if (!x) return; els.forEach(function(e){ e.style.opacity = x[0] }); if (x[1]) setTimeout(next, x[1]) })();
+    }
+    var PIXELS = true, OFFC = '#340710';
+    /* pixel mode (Nir 11-30): sometimes only one pixel of a letter (or 2-3 touching ones) stutters. The letter is drawn
+       on a canvas in the same font to find which of its pixels are lit; a patch in the unlit-diode color sits on that
+       pixel inside the title, so the title's diode mask turns the patch into unlit diodes. */
+    function cells(span){
+      var cs = getComputedStyle(span.parentNode), fs = parseFloat(cs.fontSize), P = fs * 154 / 1500;
+      var W = Math.ceil(fs * 2.5), H = Math.ceil(fs * 2), ox = fs * 0.5, by = fs * 1.5;
+      var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+      x.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.textBaseline = 'alphabetic'; x.fillText(span.textContent, ox, by);
+      var d = x.getImageData(0, 0, W, H).data, l = W, r = -1, t = H, b = -1;
+      for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) if (d[(yy * W + xx) * 4 + 3] > 128) { if (xx < l) l = xx; if (xx > r) r = xx; if (yy < t) t = yy; if (yy > b) b = yy }
+      var out = []; if (r < 0) return out;
+      for (var gy = b + 1 - P; gy >= t - 1; gy -= P) for (var gx = l; gx + P <= r + 2; gx += P) {
+        var cx = Math.round(gx + P / 2), cy = Math.round(gy + P / 2);
+        if (cx < W && cy < H && cy >= 0 && d[(cy * W + cx) * 4 + 3] > 128) out.push({ x: gx - ox, y: gy - by, s: P });
+      }
+      return out;
+    }
+    function baseline(line){
+      var m = line.querySelector(':scope > .fl-mark');
+      if (!m) { m = document.createElement('span'); m.className = 'fl-mark'; m.setAttribute('aria-hidden', 'true');
+        m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; line.appendChild(m) }
+      return m.getBoundingClientRect().top;
+    }
+    function playPixels(ct, span){
+      var cl = cells(span); if (!cl.length) return false;
+      if (getComputedStyle(ct).position === 'static') ct.style.position = 'relative';
+      var k = Math.floor(Math.random() * cl.length), pick = [cl[k]], want = Math.random() < 0.5 ? 1 : 2 + Math.floor(Math.random() * 2);
+      cl.forEach(function(c){ if (pick.length < want && c !== cl[k] && pick.some(function(p){ return Math.abs(p.x - c.x) + Math.abs(p.y - c.y) < c.s * 1.2 })) pick.push(c) });
+      var tr = ct.getBoundingClientRect(), sr = span.getBoundingClientRect(), base = baseline(span.parentNode);
+      var els = pick.map(function(c){
+        var e = document.createElement('div'); e.className = 'fl-px';
+        e.style.cssText = 'position:absolute;pointer-events:none;opacity:0;background:' + OFFC + ';left:' + (sr.left - tr.left + c.x) + 'px;top:' + (base - tr.top + c.y) + 'px;width:' + c.s + 'px;height:' + c.s + 'px';
+        ct.appendChild(e); return e;
+      });
+      var steps = burst(), i = 0;
+      (function next(){ var x = steps[i++]; if (!x) { els.forEach(function(e){ e.remove() }); return }
+        els.forEach(function(e){ e.style.opacity = 1 - x[0] }); setTimeout(next, x[1] || 30) })();
+      return true;
+    }
+    function stutter(){
+      var ct = document.querySelector('.cover-title'), letters = [];
+      if (ct) { if (!ct.querySelector('.fl')) wrap(ct); letters = [].slice.call(ct.querySelectorAll('.fl')) }
+      if (lit() && letters.length && !document.hidden) {
+        var k = Math.floor(Math.random() * letters.length), els = [letters[k]];
+        if (PIXELS && Math.random() < 0.5 && playPixels(ct, letters[k])) { setTimeout(stutter, 1500 + Math.random() * 3000); return }
+        if (Math.random() < 0.4) {  /* a neighbour on the same line */
+          var nb = letters[k + 1] && letters[k + 1].parentNode === letters[k].parentNode ? letters[k + 1]
+                 : letters[k - 1] && letters[k - 1].parentNode === letters[k].parentNode ? letters[k - 1] : null;
+          if (nb) els.push(nb);
+        }
+        play(els);
+      }
+      setTimeout(stutter, letters.length ? 1500 + Math.random() * 3000 : 100);  /* poll until header.js has built the title */
+    }
+    stutter();
+  })();
+  </script>
+</body>
+</html>

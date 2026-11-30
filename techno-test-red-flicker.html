@@ -1632,11 +1632,52 @@
       var steps = burst(), i = 0;
       (function next(){ var x = steps[i++]; if (!x) return; els.forEach(function(e){ e.style.opacity = x[0] }); if (x[1]) setTimeout(next, x[1]) })();
     }
+    var PIXELS = false, OFFC = '#340710';
+    /* pixel mode (Nir 11-30): sometimes only one pixel of a letter (or 2-3 touching ones) stutters. The letter is drawn
+       on a canvas in the same font to find which of its pixels are lit; a patch in the unlit-diode color sits on that
+       pixel inside the title, so the title's diode mask turns the patch into unlit diodes. */
+    function cells(span){
+      var cs = getComputedStyle(span.parentNode), fs = parseFloat(cs.fontSize), P = fs * 154 / 1500;
+      var W = Math.ceil(fs * 2.5), H = Math.ceil(fs * 2), ox = fs * 0.5, by = fs * 1.5;
+      var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+      x.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.textBaseline = 'alphabetic'; x.fillText(span.textContent, ox, by);
+      var d = x.getImageData(0, 0, W, H).data, l = W, r = -1, t = H, b = -1;
+      for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) if (d[(yy * W + xx) * 4 + 3] > 128) { if (xx < l) l = xx; if (xx > r) r = xx; if (yy < t) t = yy; if (yy > b) b = yy }
+      var out = []; if (r < 0) return out;
+      for (var gy = b + 1 - P; gy >= t - 1; gy -= P) for (var gx = l; gx + P <= r + 2; gx += P) {
+        var cx = Math.round(gx + P / 2), cy = Math.round(gy + P / 2);
+        if (cx < W && cy < H && cy >= 0 && d[(cy * W + cx) * 4 + 3] > 128) out.push({ x: gx - ox, y: gy - by, s: P });
+      }
+      return out;
+    }
+    function baseline(line){
+      var m = line.querySelector(':scope > .fl-mark');
+      if (!m) { m = document.createElement('span'); m.className = 'fl-mark'; m.setAttribute('aria-hidden', 'true');
+        m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; line.appendChild(m) }
+      return m.getBoundingClientRect().top;
+    }
+    function playPixels(ct, span){
+      var cl = cells(span); if (!cl.length) return false;
+      if (getComputedStyle(ct).position === 'static') ct.style.position = 'relative';
+      var k = Math.floor(Math.random() * cl.length), pick = [cl[k]], want = Math.random() < 0.5 ? 1 : 2 + Math.floor(Math.random() * 2);
+      cl.forEach(function(c){ if (pick.length < want && c !== cl[k] && pick.some(function(p){ return Math.abs(p.x - c.x) + Math.abs(p.y - c.y) < c.s * 1.2 })) pick.push(c) });
+      var tr = ct.getBoundingClientRect(), sr = span.getBoundingClientRect(), base = baseline(span.parentNode);
+      var els = pick.map(function(c){
+        var e = document.createElement('div'); e.className = 'fl-px';
+        e.style.cssText = 'position:absolute;pointer-events:none;opacity:0;background:' + OFFC + ';left:' + (sr.left - tr.left + c.x) + 'px;top:' + (base - tr.top + c.y) + 'px;width:' + c.s + 'px;height:' + c.s + 'px';
+        ct.appendChild(e); return e;
+      });
+      var steps = burst(), i = 0;
+      (function next(){ var x = steps[i++]; if (!x) { els.forEach(function(e){ e.remove() }); return }
+        els.forEach(function(e){ e.style.opacity = 1 - x[0] }); setTimeout(next, x[1] || 30) })();
+      return true;
+    }
     function stutter(){
       var ct = document.querySelector('.cover-title'), letters = [];
       if (ct) { if (!ct.querySelector('.fl')) wrap(ct); letters = [].slice.call(ct.querySelectorAll('.fl')) }
       if (lit() && letters.length && !document.hidden) {
         var k = Math.floor(Math.random() * letters.length), els = [letters[k]];
+        if (PIXELS && Math.random() < 0.5 && playPixels(ct, letters[k])) { setTimeout(stutter, 1500 + Math.random() * 3000); return }
         if (Math.random() < 0.4) {  /* a neighbour on the same line */
           var nb = letters[k + 1] && letters[k + 1].parentNode === letters[k].parentNode ? letters[k + 1]
                  : letters[k - 1] && letters[k - 1].parentNode === letters[k].parentNode ? letters[k - 1] : null;
