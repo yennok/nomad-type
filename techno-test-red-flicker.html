@@ -1596,6 +1596,14 @@
   }
   /* negative: the sign is the lit color, the off diodes a step darker (#CD002B) */
   body.fx-off .cover-header { background-image: radial-gradient(circle at center, #CD002B 44%, transparent 48%) !important; }
+  /* negative letters (Nir 11-30, "a ground under the dots so the word is darker"): the word is a patch of the dark board,
+     dark ground with unlit diodes on it, the same texture as the lit board around its letters */
+  body.fx-off .cover-title {
+    -webkit-mask: none !important; mask: none !important;
+    background: radial-gradient(circle at center, #340710 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 3px) var(--diode, 3px), #130205;
+    -webkit-background-clip: text; background-clip: text;
+  }
+  body.fx-off .cover-title, body.fx-off .cover-title div, body.fx-off .cover-title span { color: transparent !important; -webkit-text-fill-color: transparent; }
   </style>
   <!-- Bad-power flicker test (Nir 11-30): from the first second, every 1.5-4.5 s, one lit letter (sometimes two side by side)
        stutters, like a diode module on a weak supply. Only on the lit sign; off for reduced motion. -->
