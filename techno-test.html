@@ -734,12 +734,14 @@
     body.page-duo #buyOverlay .checkmark::before { content: ""; position: absolute; left: 9%; top: 7.5%; width: 86%; height: 86%;
       box-sizing: border-box; border: 1.1px solid var(--page-fg); }
     body.page-duo #buyOverlay .ssv2-form input:checked + .checkmark::after { background: var(--page-fg); }
-    /* WHITE = the Full Family */
-    body.page-duo #buyOverlay .checkbox-label.ssv2-family input:checked + .checkmark::after { background: #fff; }
+    /* YELLOW (the sale bar's #E8FF3A) = the bundles when selected + the asterisks (Nir 11-30: was white, then "make them yellow like the sale bar") */
+    body.page-duo #buyOverlay { --nt-sale-yellow: #E8FF3A; }
+    body.page-duo #buyOverlay .required, body.page-duo #buyOverlay .asterisk { color: var(--nt-sale-yellow); }
+    body.page-duo #buyOverlay .checkbox-label.ssv2-family input:checked + .checkmark::after { background: var(--nt-sale-yellow); }
     body.page-duo #buyOverlay .checkbox-label.ssv2-family input:checked ~ .ssv2-family-tag,
-    body.page-duo #buyOverlay .checkbox-label.ssv2-family input:checked ~ .ssv2-family-tag * { color: #fff; opacity: 1; }
-    /* ...and the Desktop + Web bundle once both uses are picked (Nir 11-30: same white when selected) */
-    body.page-duo #buyOverlay .ssv2-usebundle-tag.lit { color: #fff; opacity: 1; }
+    body.page-duo #buyOverlay .checkbox-label.ssv2-family input:checked ~ .ssv2-family-tag * { color: var(--nt-sale-yellow); opacity: 1; }
+    /* ...and the Desktop + Web bundle once both uses are picked (Nir 11-30: same color when selected) */
+    body.page-duo #buyOverlay .ssv2-usebundle-tag.lit { color: var(--nt-sale-yellow); opacity: 1; }
     /* Buy button: disabled = a faint step of the dark; live = dark ground, page-color text */
     body.page-duo #buyOverlay #buy-btn[disabled] { background: color-mix(in srgb, var(--page-fg) 8%, transparent); color: var(--page-fg); opacity: .45; }
     body.page-duo #buyOverlay #buy-btn:not([disabled]), body.page-duo #buyOverlay #ilSubmit:not([disabled]) { background: var(--page-fg); color: var(--page-bg); }
