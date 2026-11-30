@@ -145,7 +145,7 @@
     .color-dots button::before { content: ""; position: absolute; inset: 7px; box-sizing: border-box; border-radius: 50%;
       border: 1px solid var(--dot-line, #000);
       background: linear-gradient(135deg, var(--dot-bg) 50%, var(--dot-fg) 50%); }
-    .color-dots button:focus-visible { outline: 2px solid var(--dot-line, #000); outline-offset: 0; }
+    .color-dots button:focus, .color-dots button:focus-visible { outline: none; }  /* Nir 11-30: no focus ring around the color circle */
     /* BLACK: the whole bar is inverted by styles.css, so the button is inverted back to show its true colors */
     body.negative .color-dots { filter: invert(1); --dot-line: #fff; }
     body.page-duo .color-dots { --dot-line: var(--page-fg); }
@@ -1551,6 +1551,7 @@
         var r = ct.getBoundingClientRect(), m = mk.getBoundingClientRect();
         var x = ((m.left + px(la) * LSB - r.left) % d + d) % d, y = ((m.top - r.top) % d + d) % d;
         ct.style.setProperty('--diode', d + 'px'); ct.style.setProperty('--diode-pos', x + 'px ' + y + 'px');
+        [].forEach.call(ct.children, function(ln){ ln.style.setProperty('--line-pos', (((x - ln.offsetLeft) % d) + d) % d + 'px ' + (((y - ln.offsetTop) % d) + d) % d + 'px') });
         /* the sign itself (cover header) gets the same grid, so unlit diodes sit exactly where lit ones would */
         var hd = ct.closest('.cover-header');
         if (hd) { var hr = hd.getBoundingClientRect();
@@ -1631,9 +1632,11 @@
   body.fx-off .cover-header { background-image: radial-gradient(circle at center, #CD002B 44%, transparent 48%) !important; }
   /* negative letters (Nir 11-30, "a ground under the dots so the word is darker"): the word is a patch of the dark board,
      dark ground with unlit diodes on it, the same texture as the lit board around its letters */
-  body.fx-off .cover-title {
-    -webkit-mask: none !important; mask: none !important;
-    background: radial-gradient(circle at center, #340710 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 3px) var(--diode, 3px), #130205;
+  /* per line, not on the title: script.js moves each line on its own (parallax), and a text clip on the parent stays
+     where the letters were (Nir 11-30: "the letters don't move with the parallax"). --line-pos keeps the grid on the board's */
+  body.fx-off .cover-title { -webkit-mask: none !important; mask: none !important; }
+  body.fx-off .cover-title > div {
+    background: radial-gradient(circle at center, #340710 44%, transparent 48%) var(--line-pos, 0 0) / var(--diode, 3px) var(--diode, 3px), #130205;
     -webkit-background-clip: text; background-clip: text;
   }
   body.fx-off .cover-title, body.fx-off .cover-title div, body.fx-off .cover-title span { color: transparent !important; -webkit-text-fill-color: transparent; }

@@ -145,7 +145,7 @@
     .color-dots button::before { content: ""; position: absolute; inset: 7px; box-sizing: border-box; border-radius: 50%;
       border: 1px solid var(--dot-line, #000);
       background: linear-gradient(135deg, var(--dot-bg) 50%, var(--dot-fg) 50%); }
-    .color-dots button:focus-visible { outline: 2px solid var(--dot-line, #000); outline-offset: 0; }
+    .color-dots button:focus, .color-dots button:focus-visible { outline: none; }  /* Nir 11-30: no focus ring around the color circle */
     /* BLACK: the whole bar is inverted by styles.css, so the button is inverted back to show its true colors */
     body.negative .color-dots { filter: invert(1); --dot-line: #fff; }
     body.page-duo .color-dots { --dot-line: var(--page-fg); }
@@ -1551,6 +1551,7 @@
         var r = ct.getBoundingClientRect(), m = mk.getBoundingClientRect();
         var x = ((m.left + px(la) * LSB - r.left) % d + d) % d, y = ((m.top - r.top) % d + d) % d;
         ct.style.setProperty('--diode', d + 'px'); ct.style.setProperty('--diode-pos', x + 'px ' + y + 'px');
+        [].forEach.call(ct.children, function(ln){ ln.style.setProperty('--line-pos', (((x - ln.offsetLeft) % d) + d) % d + 'px ' + (((y - ln.offsetTop) % d) + d) % d + 'px') });
         /* the sign itself (cover header) gets the same grid, so unlit diodes sit exactly where lit ones would */
         var hd = ct.closest('.cover-header');
         if (hd) { var hr = hd.getBoundingClientRect();
