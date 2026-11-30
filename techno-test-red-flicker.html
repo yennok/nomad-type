@@ -242,6 +242,9 @@
     body.fx-off .multilingual-marquee:not(.image-marquee) {
       filter: drop-shadow(0 0 3px color-mix(in srgb, var(--page-fg) 55%, transparent)) drop-shadow(0 0 10px color-mix(in srgb, var(--page-fg) 30%, transparent));
     }
+    /* Nir 11-30: in the lit state the top of the letters got cut; the diode mask only paints inside the title's own box,
+       so the box gets room above and below (padding) and gives it back (negative margin): nothing moves */
+    .techno-page .cover-title { padding-top: .35em; padding-bottom: .35em; margin-top: -.35em; margin-bottom: -.35em; }
     body.page-duo .char-cell:hover { background: #000; color: #fff; }
     /* Nir 11-29: every line in the UI is the pair, never pure black */
     body.page-duo .scroll-buttons-section, body.page-duo .mobile-overlay { border-color: var(--page-fg); }
@@ -1592,6 +1595,31 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   })();
   </script>
+  <!-- Nir 11-30: the weights carousel sits at the same distance from the text above and the tester below.
+       Nothing is resized; the carousel is only moved (translateY), measured from its letters (caps = 0.5 em above the baseline). -->
+  <script>
+  (function(){
+    function center(){
+      var mq = document.querySelector('.multilingual-marquee:not(.image-marquee)'), mt = mq && mq.querySelector('.marquee-text');
+      if (!mq || !mt) return;
+      mq.style.transform = '';
+      var mr = mq.getBoundingClientRect(), above = -1e9, below = 1e9;
+      document.querySelectorAll('body *').forEach(function(e){
+        if (e.children.length || !e.textContent.trim() || mq.contains(e) || e.closest('.sticky-top-section, .nt-sale-bar, .cover-header, .cover-buttons, .scroll-buttons-section, .nt-sale-badge')) return;
+        var r = e.getBoundingClientRect(); if (r.height && r.bottom <= mr.top + 5) above = Math.max(above, r.bottom);
+      });
+      document.querySelectorAll('.type-tester .controls').forEach(function(c){ var t = c.getBoundingClientRect().top; if (t > mr.bottom - 5) below = Math.min(below, t) });
+      if (above < -1e8 || below > 1e8) return;
+      var mk = document.createElement('span'); mk.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; mt.prepend(mk);
+      var base = mk.getBoundingClientRect().top; mk.remove();
+      var fs = parseFloat(getComputedStyle(mt).fontSize), top = base - 0.5 * fs;
+      var shift = ((below - base) - (top - above)) / 2;
+      mq.style.transform = 'translateY(' + shift.toFixed(1) + 'px)';
+    }
+    var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(center, 150) });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ center(); setTimeout(center, 600); setTimeout(center, 1500) });
+  })();
+  </script>
   <style>
   /* unlit diodes on the dark sign (Nir 11-30 test): every diode of the board shows, the letters are the lit ones */
   body.fx-glow:not(.fx-off) .cover-header, body.fx-off .cover-header {
@@ -1654,9 +1682,13 @@
       if (dead) st.splice(2, 0, [0.04, 350 + Math.random() * 450]);
       st.push([1, 0]); return st;
     }
+    /* v3 (Nir 11-30): two letters flicker each in their own way, the second starting a beat later */
     function play(els){
-      var steps = burst(), i = 0;
-      (function next(){ var x = steps[i++]; if (!x) return; els.forEach(function(e){ e.style.opacity = x[0] }); if (x[1]) setTimeout(next, x[1]) })();
+      els.forEach(function(el, n){
+        var steps = burst(), i = 0;
+        setTimeout(function next(){ var x = steps[i++]; if (!x) return; el.style.opacity = x[0]; if (x[1]) setTimeout(next, x[1]) },
+                   n ? 60 + Math.random() * 220 : 0);
+      });
     }
     var PIXELS = false, OFFC = '#340710';
     /* pixel mode (Nir 11-30): sometimes only one pixel of a letter (or 2-3 touching ones) stutters. The letter is drawn
