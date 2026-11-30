@@ -1597,8 +1597,8 @@
   /* negative: the sign is the lit color, the off diodes a step darker (#D6002D) */
   body.fx-off .cover-header { background-image: radial-gradient(circle at center, #D6002D 44%, transparent 48%) !important; }
   </style>
-  <!-- Bad-power flicker test (Nir 11-30): every 4-9 s, at random, one lit letter of the sign stutters (two short dips,
-       under half a second), like a diode module on a weak supply. Only on the lit sign; off for reduced motion. -->
+  <!-- Bad-power flicker test (Nir 11-30): from the first second, every 1.5-4.5 s, one lit letter (sometimes two side by side)
+       stutters, like a diode module on a weak supply. Only on the lit sign; off for reduced motion. -->
   <style>.cover-title .fl { transition: none; }</style>
   <script>
   (function(){
@@ -1617,18 +1617,36 @@
       });
     }) }
     function lit(){ var b = document.body.classList; return b.contains('fx-glow') && !b.contains('fx-off') }
+    /* v2 (Nir 11-30: "start right away, more noticeable, sometimes two letters next to each other"):
+       a burst of 3-6 random dips, sometimes a dead moment before it sputters back; 1 letter, or 2 neighbours */
+    function burst(){
+      var st = [], n = 3 + Math.floor(Math.random() * 4), dead = Math.random() < 0.35;
+      for (var i = 0; i < n; i++) {
+        st.push([Math.random() * 0.12, 40 + Math.random() * 90]);
+        st.push([0.55 + Math.random() * 0.45, 50 + Math.random() * 110]);
+      }
+      if (dead) st.splice(2, 0, [0.04, 350 + Math.random() * 450]);
+      st.push([1, 0]); return st;
+    }
+    function play(els){
+      var steps = burst(), i = 0;
+      (function next(){ var x = steps[i++]; if (!x) return; els.forEach(function(e){ e.style.opacity = x[0] }); if (x[1]) setTimeout(next, x[1]) })();
+    }
     function stutter(){
       var ct = document.querySelector('.cover-title'), letters = [];
-      if (ct) { if (!ct.querySelector('.fl')) wrap(ct); letters = ct.querySelectorAll('.fl') }
+      if (ct) { if (!ct.querySelector('.fl')) wrap(ct); letters = [].slice.call(ct.querySelectorAll('.fl')) }
       if (lit() && letters.length && !document.hidden) {
-        var el = letters[Math.floor(Math.random() * letters.length)];
-        /* [opacity, ms]: two dips, the second one shorter, then back on */
-        var steps = [[0.12, 90], [1, 140], [0.3, 60], [0.85, 70], [1, 0]], i = 0;
-        (function next(){ var st = steps[i++]; if (!st) return; el.style.opacity = st[0]; if (st[1]) setTimeout(next, st[1]) })();
+        var k = Math.floor(Math.random() * letters.length), els = [letters[k]];
+        if (Math.random() < 0.4) {  /* a neighbour on the same line */
+          var nb = letters[k + 1] && letters[k + 1].parentNode === letters[k].parentNode ? letters[k + 1]
+                 : letters[k - 1] && letters[k - 1].parentNode === letters[k].parentNode ? letters[k - 1] : null;
+          if (nb) els.push(nb);
+        }
+        play(els);
       }
-      setTimeout(stutter, 4000 + Math.random() * 5000);
+      setTimeout(stutter, letters.length ? 1500 + Math.random() * 3000 : 100);  /* poll until header.js has built the title */
     }
-    setTimeout(stutter, 2500);
+    stutter();
   })();
   </script>
 </body>
