@@ -2365,6 +2365,45 @@ the end of the page. -->
     }
 
     render();
+
+
+    // Offer tag stays yellow on the duo pages (see build-techno-clean.py, TAG_TWIN_JS).
+    (function () {
+      const ov = $('buyOverlay');
+      if (!ov) return;
+      const twin = document.createElement('span');
+      twin.className = 'nt-sale-tag';
+      twin.setAttribute('aria-hidden', 'true');
+      twin.style.cssText = 'position:absolute;margin:0;box-sizing:border-box;pointer-events:none;z-index:5;display:none;';
+      ov.appendChild(twin);
+      function place() {
+        const t = ov.querySelector('.overlay-content .nt-sale-tag');
+        const duo = document.body.classList.contains('page-duo');
+        if (!t || !duo || !ov.classList.contains('active') || form.hidden) {
+          twin.style.display = 'none';
+          if (t) t.style.visibility = '';
+          return;
+        }
+        const a = t.getBoundingClientRect(), o = ov.getBoundingClientRect(), c = getComputedStyle(t);
+        twin.textContent = t.textContent;
+        twin.style.display = 'block';
+        twin.style.left = (a.left - o.left - ov.clientLeft + ov.scrollLeft) + 'px';
+        twin.style.top = (a.top - o.top - ov.clientTop + ov.scrollTop) + 'px';
+        twin.style.width = a.width + 'px';
+        twin.style.height = a.height + 'px';
+        twin.style.lineHeight = c.lineHeight;
+        t.style.visibility = 'hidden';
+      }
+      let raf = 0;
+      const soon = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(place); };
+      new MutationObserver(soon).observe($('ssv2Price'), { childList: true, subtree: true, characterData: true });
+      new MutationObserver(soon).observe(ov, { attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(soon).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      ov.addEventListener('transitionend', soon);
+      ov.addEventListener('scroll', soon, true);
+      window.addEventListener('resize', soon);
+      if (document.fonts) document.fonts.ready.then(soon);
+    })();
 })();
 </script>
   <!-- Phones: script.js stops shrinking a one-line tester at 40px, so the long Extended lines ran past both edges
