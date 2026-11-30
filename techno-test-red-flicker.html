@@ -222,7 +222,7 @@
     body.fx-led .cover-title, body.fx-led .multilingual-marquee:not(.image-marquee) .marquee-container {
       text-shadow: 0 0 12px color-mix(in srgb, var(--brand-hi) 55%, transparent);
       /* 3 diodes per letter pixel: --diode and --diode-pos are measured by LED_JS from the letters themselves
-         (a Techno pixel is 154 units of 1500); the cover grid sits on the TECHNO baseline and the edge of its T */
+         (a Techno pixel is 150 units of 1500 since the 11-30 fonts; 154 before); the cover grid sits on the TECHNO baseline and the edge of its T */
       -webkit-mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
       mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
     }
@@ -1501,7 +1501,7 @@
     var k = null; try { k = new URLSearchParams(location.search).get('bg') } catch(e){}
     if (NAMES.indexOf(k) < 0) return;
     document.body.classList.add('bg-painting');
-    var MOD = 154/1500, LSB = 162/1500;       /* Techno: a letter pixel is 154 units of 1500; the T starts 162 units in */
+    var MOD = 150/1500, LSB = 165/1500;       /* Techno (Ilya 11-30 fonts): a letter pixel is 150 units of 1500; the T starts 165 units in */
     var imgs = {};
     function load(dev){ if (!imgs[dev]) { var i = new Image(); i.onload = place; i.src = 'assets/techno-bg/' + k + '-' + dev + '-cells.png'; imgs[dev] = i } return imgs[dev] }
     function place(){
@@ -1529,7 +1529,7 @@
   <!-- LED versions: diode size and grid measured from the real letters (3 diodes per Techno pixel). -->
   <script>
   (function(){
-    var MOD = 154/1500, LSB = 162/1500;
+    var MOD = 150/1500, LSB = 165/1500;   /* Ilya 11-30 fonts */
     var D = 3;   /* Nir 11-28: the small 3px diodes (the first version) look better than 3 per letter pixel */
     function px(el){ return parseFloat(getComputedStyle(el).fontSize) }
     function place(){
@@ -1660,7 +1660,7 @@
        on a canvas in the same font to find which of its pixels are lit; a patch in the unlit-diode color sits on that
        pixel inside the title, so the title's diode mask turns the patch into unlit diodes. */
     function cells(span){
-      var cs = getComputedStyle(span.parentNode), fs = parseFloat(cs.fontSize), P = fs * 154 / 1500;
+      var cs = getComputedStyle(span.parentNode), fs = parseFloat(cs.fontSize), P = fs * 150 / 1500;
       var W = Math.ceil(fs * 2.5), H = Math.ceil(fs * 2), ox = fs * 0.5, by = fs * 1.5;
       var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
       x.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.textBaseline = 'alphabetic'; x.fillText(span.textContent, ox, by);
