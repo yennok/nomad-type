@@ -215,10 +215,12 @@
       filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand-hi) 55%, transparent)) drop-shadow(0 0 10px color-mix(in srgb, var(--brand-hi) 30%, transparent));  /* toned down (Nir 11-28), brand shade (11-30) */
     }
     body.fx-glow:not(.fx-glow-neg) .multilingual-marquee:not(.image-marquee) .marquee-text { color: var(--brand-hi) !important; }
-    body.fx-led .cover-title div:nth-child(1), body.fx-led .cover-title div:nth-child(2) { color: #FF5A1F !important; }
+    /* Nir 11-30: the brand color variable (drawn in Display P3 like the rest of the page), not a fixed sRGB hex,
+       which looked paler than the carousel on P3 screens */
+    body.fx-led .cover-title div:nth-child(1), body.fx-led .cover-title div:nth-child(2) { color: var(--brand-hi) !important; }
     /* Nir 11-28: the LED look only on the cover and the weights carousel; the type testers stay plain */
     body.fx-led .cover-title, body.fx-led .multilingual-marquee:not(.image-marquee) .marquee-container {
-      text-shadow: 0 0 12px rgba(255, 90, 31, .55);
+      text-shadow: 0 0 12px color-mix(in srgb, var(--brand-hi) 55%, transparent);
       /* 3 diodes per letter pixel: --diode and --diode-pos are measured by LED_JS from the letters themselves
          (a Techno pixel is 154 units of 1500); the cover grid sits on the TECHNO baseline and the edge of its T */
       -webkit-mask: radial-gradient(circle at center, #000 44%, transparent 48%) var(--diode-pos, 0 0) / var(--diode, 4px) var(--diode, 4px);
