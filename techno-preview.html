@@ -395,6 +395,333 @@
     white-space: nowrap;
   }
 </style>
+  <!-- Buy overlay (configurator) styles, lifted from dolomit.html at build time -->
+<style>
+  /* Make the overlay body a column so the price+Buy block can pin to bottom
+     and the middle can scroll independently on small screens. */
+  #buyOverlay .overlay-content { padding-bottom: 0; }
+  .ssv2-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+  .ssv2-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    margin-right: -0.25rem;
+    padding-right: 0.25rem;
+  }
+
+  /* Full Family row: same black checkbox as the others; only the "bundle price" tag keeps the accent. */
+  .checkbox-label.ssv2-family {
+    color: #000;
+    font-weight: 400;
+  }
+  .ssv2-family-tag {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    color: #000;
+    opacity: 0.55;
+    margin-left: auto;
+    padding-left: 0.5rem;
+    white-space: nowrap;
+  }
+  /* "bundle price" lights up in the accent only when Full Family is selected. */
+  .checkbox-label.ssv2-family input:checked ~ .ssv2-family-tag {
+    color: var(--primary-color);
+    opacity: 1;
+  }
+
+  /* LICENSE TIER — single-select (radios) wearing the site's checkbox look. */
+  .ssv2-tier .checkbox-label input[type="radio"] { display: none; }
+  .ssv2-tier .checkmark {
+    width: 16px; height: 16px; position: relative; flex-shrink: 0;
+    background-image: url('assets/checkbox.svg');
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+  }
+  .ssv2-tier .checkbox-label input[type="radio"]:checked + .checkmark {
+    background-image: url('assets/checkbox-checked.svg');
+  }
+  .ssv2-tier .tier-sub {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    color: #000;
+    opacity: 0.55;
+    margin-left: auto;
+    padding-left: 0.5rem;
+    white-space: nowrap;
+  }
+  .ssv2-tier-note {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #000;
+    opacity: 0.55;
+    margin: 0.5rem 0 0.9rem;
+  }
+
+  /* Collapsibles inside the configurator open by default; give them room. */
+  #buyOverlay .collapsible-content.active { max-height: 640px; }
+
+  /* LIVE SUMMARY + PRICE (pinned above the Buy button) */
+  .ssv2-foot {
+    flex: 0 0 auto;
+    border-top: 1px solid #000;
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    background: #fff;
+  }
+  .ssv2-sum-head {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    opacity: 0.55;
+    margin: 0 0 0.6rem;
+  }
+  .ssv2-sum-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: "Safra Mono", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 1px 0;
+  }
+  .ssv2-sum-row .k { opacity: 0.55; }
+  .ssv2-sum-row .v { text-align: right; }
+  .ssv2-includes {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.75;
+    margin: 0.6rem 0 0.8rem;
+  }
+  .ssv2-includes .inc-tag { color: var(--primary-color); opacity: 1; }
+
+  .ssv2-price {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 0.9rem;
+  }
+  .ssv2-price .amount {
+    font-family: "Safra Sans", serif;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+    color: #000;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0px;
+  }
+  .ssv2-price .amount.is-quote { font-size: 26px; }
+  .ssv2-price .amount-label { font-family: "Safra Mono", monospace; font-size: 12px; opacity: 0.55; }
+  .ssv2-price .amount .ssv2-was {
+    text-decoration: line-through;
+    color: #000;
+    opacity: 0.4;
+    font-size: 0.62em;
+    margin-right: 7px;
+    font-weight: 400;
+  }
+
+  /* Note under the Full Family row: the family also carries the variable font. */
+  .ssv2-variable-note {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    margin: -4px 0 10px 32px;
+    opacity: 0.7;
+  }
+
+  .ssv2-subnote {
+    font-family: "Safra Sans", sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+    opacity: 0.6;
+    margin: 0.4rem 0 1rem;
+  }
+  .ssv2-subnote a { color: #000; }
+
+  /* "Coming soon" note + disabled Buy state for combos with no live checkout. */
+  .ssv2-unavailable {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--primary-color);
+    margin: 0.5rem 0 0;
+  }
+  #buy-btn[disabled] {
+    background: #ececec;
+    color: #a0a0a0;
+    opacity: 1;
+    border: none;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* ===== ISRAEL CHECKOUT: customer details step (only used in Israel mode) ===== */
+  #buyOverlay [hidden] { display: none !important; }
+  .ssv2-price .amount .il-vat { font-size: 0.62em; margin-left: 4px; }
+  .il-back {
+    all: unset;
+    cursor: pointer;
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    color: #000;
+    opacity: 0.55;
+    margin: 0 0 0.6rem;
+  }
+  .il-back:hover { opacity: 1; color: var(--primary-color); }
+  .il-details .il-head {
+    font-family: "Safra Mono", monospace;
+    font-size: 14px;
+    font-weight: 400;
+    color: #000;
+    margin: 0;
+    padding: 0.9rem 0 0.3rem;
+    border-top: 1px solid #000;
+  }
+  .il-details .form-group.is-invalid input { border-bottom-color: var(--primary-color); }
+  .il-err {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--primary-color);
+    margin: 0.35rem 0 0;
+  }
+  .il-details .checkbox-label.consent { margin: 1.4rem 0 1rem; flex-wrap: nowrap; }
+  .il-details .consent-text a { color: #000; text-decoration: underline; }
+  .il-details .consent-text a:hover { color: var(--primary-color); }
+  .il-order {
+    font-family: "Safra Mono", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 0.6rem;
+    overflow-wrap: anywhere;
+  }
+  .il-order-note {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    opacity: 0.55;
+    margin: -0.3rem 0 0.8rem;
+  }
+  #ilSubmit[disabled] {
+    background: #ececec;
+    color: #a0a0a0;
+    opacity: 1;
+    border: 1px solid #ececec;
+    cursor: not-allowed;
+  }
+
+  /* Buy overlay: accent (orange) selection + asterisks for single fonts / use / Users; black for the Full Family bundle. */
+  #buyOverlay .required, #buyOverlay .asterisk { color: var(--primary-color); }
+  #buyOverlay .ssv2-form .checkmark { position: relative; }
+  #buyOverlay .ssv2-form input:checked + .checkmark {
+    background-image: url('assets/checkbox.svg') !important;
+  }
+  #buyOverlay .ssv2-form input:checked + .checkmark::after {
+    content: ""; position: absolute; top: 29%; left: 29%; right: 29%; bottom: 29%;
+    background: var(--primary-color);
+  }
+  #buyOverlay .checkbox-label.ssv2-family input:checked + .checkmark::after {
+    background: #000;
+  }
+  #buyOverlay .ssv2-includes { display: none; }
+
+  /* "bundle price" tag on the Desktop row: grey by default, accent when Desktop+Web (bundle) is active. */
+  .ssv2-usebundle-tag {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    color: #000; opacity: 0.55;
+    margin-left: auto; padding-left: 0.5rem; white-space: nowrap;
+  }
+  .ssv2-usebundle-tag.lit { color: var(--primary-color); opacity: 1; }
+  /* Early access: short label + "?" with a hover/tap tooltip (no wall of text). */
+  .ssv2-ea {
+    font-family: "Safra Mono", monospace;
+    font-size: 12px;
+    color: #000; opacity: 0.75;
+    display: inline-flex; align-items: center; gap: 6px;
+    margin: 0.5rem 0 0; position: relative;
+  }
+  .ssv2-ea-q {
+    all: unset; cursor: help; box-sizing: border-box;
+    width: 15px; height: 15px; line-height: 13px; text-align: center;
+    border: 1px solid currentColor; border-radius: 50%;
+    font-size: 10px;
+  }
+  .ssv2-ea-pop {
+    display: none; position: absolute; left: 0; top: calc(100% + 6px); z-index: 5;
+    width: 235px; max-width: 80vw; background: #000; color: #fff;
+    font-family: "Safra Sans", sans-serif; font-size: 11px; line-height: 1.45;
+    padding: 8px 10px; border-radius: 6px;
+  }
+  .ssv2-ea-q:hover + .ssv2-ea-pop,
+  .ssv2-ea-q:focus + .ssv2-ea-pop { display: block; }
+
+  /* MOBILE OVERFLOW CONTAINMENT — the page's own .overlay rules already make
+     the drawer full-width and own the slide-in (`right`), so we DON'T set width
+     or right here. We only clamp overflow so the GSAP transforms on .cover-title
+     can't push a horizontal scrollbar, and let flex rows wrap when cramped. */
+  @media (max-width: 768px) {
+    #buyOverlay {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      left: auto;
+      overflow-x: hidden;
+      box-sizing: border-box;
+    }
+    #buyOverlay.active { right: 0 !important; }
+    #buyOverlay .overlay-content {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+    #buyOverlay .overlay-content * { max-width: 100%; box-sizing: border-box; min-width: 0; }
+    .ssv2-price .amount { font-size: 23px; }
+    /* Mobile: hide the "Your licence" recap (Fonts/Use/Users). It just repeats the
+       choices above and eats the screen; the live price + Buy button stay. */
+    #buyOverlay .ssv2-sum-head,
+    #buyOverlay .ssv2-sum-row { display: none; }
+    /* Mobile: hide the intro paragraph too; the fields are self-explanatory and it eats space. */
+    #buyOverlay .intro-text { display: none; }
+  }
+
+  /* Let flex rows wrap so long labels/pills/values never overflow horizontally. */
+  #buyOverlay * { box-sizing: border-box; }
+  #buyOverlay .checkbox-label {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .ssv2-family-tag,
+  .ssv2-tier .tier-sub {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: right;
+    max-width: 100%;
+  }
+  .ssv2-sum-row { flex-wrap: wrap; }
+  .ssv2-sum-row .k { flex: 0 0 auto; }
+  .ssv2-sum-row .v {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .ssv2-price { flex-wrap: wrap; }
+  .ssv2-price .amount { min-width: 0; overflow-wrap: anywhere; }
+
+  /* Belt-and-braces: never let the drawer or its contents cause page overflow */
+  #buyOverlay { overflow-x: hidden; }
+  #buyOverlay, #buyOverlay * { max-width: 100%; }
+</style>
 </head>
 <body class="techno-page nt-sale-page">
   <!-- ====== PAGE COLORS: filters + script (ported from cover-monet/index-all.html) ======
@@ -1144,11 +1471,205 @@
       <h2>Buy Techno</h2>
       <button class="close-btn" id="closeBuy"></button>
     </div>
-    <!-- TODO(techno): price tier (EUR 70 / 85 / 100) still open between Nir and Ilya. No Stripe links. -->
-    <p class="techno-soon">Coming soon.</p>
-    <form id="buyFormContent" style="display:none;"></form>
+    <!-- Hidden stubs so script.js's overlay close-handlers (which still call
+         getElementById('buyIntroText'/'buySuccessMessage') and reset the form)
+         never throw. They are not shown; the live intro is inside the form. -->
     <span id="buyIntroText" style="display:none;"></span>
     <span id="buySuccessMessage" style="display:none;"></span>
+
+    <!-- ===== SAFRA STORE V2 CONFIGURATOR (guts swapped in) =====
+         NOTE: this form intentionally has id="buyFormContent" (so the page's
+         close-handlers can .reset() it harmlessly) but NOT class "buy-form"
+         (so script.js's lead-form submit + checkbox logic skip it entirely).
+         All configurator behaviour lives in the scoped script before 
+the end of the page. -->
+    <p class="intro-text">Configure your licence: pick the fonts, how you'll use them and users. The price updates live.</p>
+
+    <form class="ssv2-form" id="buyFormContent" novalidate>
+
+      <!-- Everything above the price scrolls; price + Buy stay pinned. -->
+      <div class="ssv2-scroll">
+
+        <!-- ===== SELECT FONTS (existing checkbox markup) ===== -->
+        <div class="form-section collapsible">
+          <h3 class="collapsible-header active">
+            <span>Select Fonts<span class="required">*</span></span>
+            <span class="dropdown-icon"></span>
+          </h3>
+          <div class="collapsible-content active">
+            <div class="checkbox-group" id="ssv2Fonts">
+              <label class="checkbox-label ssv2-family">
+                <input type="checkbox" name="family" value="entire">
+                <span class="checkmark"></span>
+                Full Family (4)
+                <span class="ssv2-family-tag">Bundle<span class="ssv2-tag-full"> Price</span></span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="family" value="bold" checked>
+                <span class="checkmark"></span>
+                Techno Bold
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="family" value="slanted-bold">
+                <span class="checkmark"></span>
+                Techno Bold Slanted
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="family" value="extended-bold">
+                <span class="checkmark"></span>
+                Techno Extended Bold
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="family" value="extended-slanted-bold">
+                <span class="checkmark"></span>
+                Techno Extended Bold Slanted
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== INTENDED USE (existing checkboxes, multi-select) ===== -->
+        <div class="form-section collapsible">
+          <h3 class="collapsible-header">
+            <span>Intended Use<span class="required">*</span></span>
+            <span class="dropdown-icon"></span>
+          </h3>
+          <div class="collapsible-content">
+            <div class="checkbox-group" id="ssv2Use">
+              <label class="checkbox-label">
+                <input type="checkbox" name="use" value="Desktop" checked>
+                <span class="checkmark"></span>
+                Desktop
+                <span class="ssv2-usebundle-tag" id="ssv2BundleTag">Desktop + Web bundle</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="use" value="Web">
+                <span class="checkmark"></span>
+                Web
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="use" value="App">
+                <span class="checkmark"></span>
+                App
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== LICENSE TIER (single-select, checkbox look) ===== -->
+        <div class="form-section collapsible ssv2-tier">
+          <h3 class="collapsible-header">
+            <span>Users<span class="required">*</span></span>
+            <span class="dropdown-icon"></span>
+          </h3>
+          <div class="collapsible-content">
+            <div class="checkbox-group" id="ssv2Tier">
+              <label class="checkbox-label">
+                <input type="radio" name="tier" value="individual" checked>
+                <span class="checkmark"></span>
+                Individual
+                <span class="tier-sub">1 user</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="radio" name="tier" value="studio">
+                <span class="checkmark"></span>
+                Studio
+                <span class="tier-sub">≤ 5 users</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="radio" name="tier" value="company">
+                <span class="checkmark"></span>
+                Company
+                <span class="tier-sub">≤ 20 users</span>
+              </label>
+            </div>
+            <p class="ssv2-tier-note" id="ssv2TierNote"></p>
+          </div>
+        </div>
+
+      </div><!-- /.ssv2-scroll -->
+
+      <!-- ===== PINNED: SUMMARY + PRICE + BUY ===== -->
+      <div class="ssv2-foot" aria-live="polite">
+        <p class="ssv2-sum-head">Your licence</p>
+        <div class="ssv2-sum-row"><span class="k">Fonts</span><span class="v" id="ssv2SumFonts">Techno Bold</span></div>
+        <div class="ssv2-sum-row"><span class="k">Use</span><span class="v" id="ssv2SumUse">Desktop</span></div>
+        <div class="ssv2-sum-row"><span class="k">Users</span><span class="v" id="ssv2SumTier">Individual · 1 user</span></div>
+        <p class="ssv2-includes" id="ssv2Includes"></p>
+
+        <div class="ssv2-price">
+          <!-- Techno: €100 anchor shown at the sale price. No Stripe links / Israeli checkout yet: Buy reads "Coming soon". -->
+          <span class="amount" id="ssv2Price">—</span>
+          <span class="amount-label">EUR</span>
+        </div>
+
+        <!-- Buy button = site's .submit-btn look, replaces "Send Request" -->
+        <button type="button" class="submit-btn" id="buy-btn"
+                data-config="bold|Desktop|individual" data-price="" disabled aria-disabled="true">Coming soon</button>
+
+        <!-- Shown only when the current combo has no Lemon Squeezy checkout yet -->
+        <p class="ssv2-unavailable" id="ssv2Unavailable">This licence isn't available for purchase yet.</p>
+
+        <!-- pricing subnote removed -->
+
+      </div>
+    </form>
+
+    <!-- ===== ISRAEL CHECKOUT: CUSTOMER DETAILS (Israel mode only) =====
+         Shown after Buy, before payment (required by the card processor).
+         Not class "buy-form", so script.js leaves it alone. -->
+    <form class="ssv2-form il-details" id="ilDetails" novalidate hidden>
+      <div class="ssv2-scroll">
+        <button type="button" class="il-back" id="ilBack">&larr; Back</button>
+        <h3 class="il-head">Customer details</h3>
+
+        <div class="form-group" data-field="name">
+          <input type="text" id="ilName" name="name" placeholder=" " autocomplete="name" required>
+          <div class="placeholder-text">Full Name<span class="asterisk">*</span></div>
+        </div>
+        <p class="il-err" id="ilNameErr" hidden>Please enter your full name.</p>
+
+        <div class="form-group" data-field="email">
+          <input type="email" id="ilEmail" name="email" placeholder=" " autocomplete="email" inputmode="email" required>
+          <div class="placeholder-text">Email<span class="asterisk">*</span></div>
+        </div>
+        <p class="il-err" id="ilEmailErr" hidden>Please enter a valid email.</p>
+
+        <div class="form-group" data-field="phone">
+          <input type="tel" id="ilPhone" name="phone" placeholder=" " autocomplete="tel" inputmode="tel" required>
+          <div class="placeholder-text">Phone<span class="asterisk">*</span></div>
+        </div>
+        <p class="il-err" id="ilPhoneErr" hidden>Please enter a valid phone number.</p>
+
+        <div class="form-group">
+          <input type="text" id="ilCompany" name="company" placeholder=" " autocomplete="organization">
+          <div class="placeholder-text">Company Name</div>
+        </div>
+
+        <div class="form-group" data-field="taxid">
+          <input type="text" id="ilTaxId" name="taxid" placeholder=" " inputmode="numeric">
+          <div class="placeholder-text">Business ID / VAT Number</div>
+        </div>
+        <p class="il-err" id="ilTaxIdErr" hidden>That business number doesn't look right. Nine digits, or leave it empty.</p>
+
+        <label class="checkbox-label consent">
+          <input type="checkbox" id="ilTerms" name="terms">
+          <span class="checkmark"></span>
+          <span class="consent-text">I have read and agree to the <a href="/terms#israel" target="_blank" rel="noopener">Terms</a><span class="asterisk">*</span></span>
+        </label>
+      </div><!-- /.ssv2-scroll -->
+
+      <div class="ssv2-foot" aria-live="polite">
+        <p class="ssv2-sum-head">Your order</p>
+        <p class="il-order" id="ilOrderDesc">Techno Bold · Desktop · Individual</p>
+        <p class="il-order-note" id="ilOrderNote" hidden>App use is quoted separately by email.</p>
+        <div class="ssv2-price">
+          <span class="amount" id="ilOrderPrice">₪350<span class="il-vat"> + VAT</span></span>
+          <span class="amount-label">ILS</span>
+        </div>
+        <button type="submit" class="submit-btn" id="ilSubmit" disabled>Continue to payment</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -1265,7 +1786,7 @@
 <div class="nt-sale-bar" id="ntSaleBar" aria-hidden="true">
   <div class="nt-sale-track"><span id="ntSaleText"></span><span id="ntSaleText2"></span></div>
 </div>
-<!-- SALE switch (same block as dolomit.html). Flip on:false to hide the bar and the badge. -->
+<!-- SALE switch + buy panel (same block as dolomit.html). Flip on:false to hide the bar, the badge and the offer price. -->
 <script>
 (function () {
     const IL = (function () {
@@ -1411,6 +1932,439 @@
         window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { measureButtons(); build(); buildBadge(); }, 200); });
       });
     });
+
+    // Techno ILS, before VAT: Safra's table in font-store prices-ils.json (€100 -> ₪350), until Techno has its own.
+    const PRICES_ILS = {
+      single: {
+        desktop: { individual: 350, studio: 560, company: 1400 },
+        web:     { individual: 520, studio: 840, company: 2100 },
+        bundle:  { individual: 700, studio: 1120, company: 2800 }
+      },
+      family: {
+        desktop: { individual: 980, studio: 1540, company: 3920 },
+        web:     { individual: 1470, studio: 2310, company: 5880 },
+        bundle:  { individual: 1960, studio: 3080, company: 7840 }
+      }
+    };
+    const IL_CHECKOUT = '';   // Techno: no Israeli checkout yet (not in prices-ils.json / the worker)
+
+    // Techno EUR, €100 anchor (generate-store-links.py "techno"; same tables as Safra, also 4 styles).
+    const PRICES = {
+      single: {
+        desktop: { individual: 100, studio: 160, company: 400 },
+        web:     { individual: 150, studio: 240, company: 600 },
+        bundle:  { individual: 200, studio: 320, company: 800 }
+      },
+      family: {
+        desktop: { individual: 280, studio: 440, company: 1120 },
+        web:     { individual: 420, studio: 660, company: 1680 },
+        bundle:  { individual: 560, studio: 880, company: 2240 }
+      }
+    };
+
+    // =====================================================================
+    //  LEMON SQUEEZY VARIANT MAP  —  key = `${style}|${format}|${tier}`
+    //    style  : 'entire' (Full Family) OR single style id
+    //             ('bold' | 'bold-extended')
+    //    format : 'desktop' | 'web' | 'bundle' (Desktop+Web)
+    //    tier   : 'individual' | 'studio' | 'company'
+    //  Only ONE of the 45 combos is live right now. Every other combo is
+    //  intentionally absent → Buy button shows a disabled "Coming soon" state.
+    //  Add remaining variants with the SAME key format; no other change needed.
+    // =====================================================================
+    // Live Stripe payment links, generated 2026-09-21 at the EUR 85 anchor.
+    // Every link has allow_promotion_codes on, so a launch coupon can be applied by
+    // appending ?prefilled_promo_code=CODE - no second set of links needed.
+    // Techno: no Stripe links yet, so every combo shows a disabled "Coming soon".
+    const CHECKOUT_URLS = {};
+
+    function checkoutKey(fonts, format, tier) {
+      if (!format) return null;
+      if (fonts.kind === 'family') return 'entire|' + format + '|' + tier;
+      if (fonts.styles.length === 1) return fonts.styles[0] + '|' + format + '|' + tier;
+      return null;
+    }
+    function checkoutUrlFor(fonts, format, tier) {
+      const key = checkoutKey(fonts, format, tier);
+      return key ? (CHECKOUT_URLS[key] || null) : null;
+    }
+
+    // Open the Stripe hosted checkout (payment link) for the selected variant.
+    function openCheckout(url) {
+      window.location.href = url;
+    }
+
+    const STYLE_LABELS = {"bold": "Techno Bold", "slanted-bold": "Techno Bold Slanted", "extended-bold": "Techno Extended Bold", "extended-slanted-bold": "Techno Extended Bold Slanted"};
+    const TIER_LABELS = {
+      individual: 'Individual · 1 user',
+      studio:     'Studio · up to 5 users',
+      company:    'Company · up to 20 users'
+    };
+    const TIER_NOTES = {
+      individual: 'Licensed to one named user. Desktop installs on up to 2 devices for that user.',
+      studio:     'Covers up to 5 people at your studio. Desktop installs on up to 2 devices per licensed user.',
+      company:    'Covers up to 20 people across the organisation. Need more seats or app embedding? Contact us.'
+    };
+
+    const $ = id => document.getElementById(id);
+    const euro = n => '€' + Number(n).toLocaleString('en-US');
+    const shekel = n => '₪' + Number(n).toLocaleString('en-US');
+
+    // One switch for the whole page: which table, which currency, which wording.
+    const P = IL ? PRICES_ILS : PRICES;
+    const money = IL ? shekel : euro;
+    // Israeli prices are quoted before VAT, so the number always carries the note.
+    const priceText = n => IL ? shekel(n) + ' + VAT' : euro(n);
+    const priceHTML = n => IL ? shekel(n) + '<span class="il-vat"> + VAT</span>' : euro(n);
+
+    // Does the launch discount apply to THIS visitor's checkout?
+    //   Stripe side: needs a real promotion code (the coupon does the discounting).
+    //   Israeli side: needs the worker to be discounting too (SALE_FONTS/SALE_PERCENT
+    //   set in Cloudflare), otherwise the page would promise less than morning charges.
+    // Techno test page: show the offer price without a promo code (display only, no checkout exists).
+    const saleLive = () => SALE.on;
+
+    const overlay = $('buyOverlay');
+    const form    = $('buyFormContent');
+    if (!overlay || !form) return;
+
+    const fontsBox  = $('ssv2Fonts');
+    const familyCb  = fontsBox.querySelector('input[value="entire"]');
+    const singleCbs = Array.from(fontsBox.querySelectorAll('input[name="family"]:not([value="entire"])'));
+
+    // ---- Full Family <-> individual styles interplay ----
+    familyCb.addEventListener('change', function () {
+      singleCbs.forEach(cb => { cb.checked = this.checked; });
+      render();
+    });
+    singleCbs.forEach(cb => {
+      cb.addEventListener('change', function () {
+        if (!this.checked) {
+          familyCb.checked = false;
+        } else if (singleCbs.every(c => c.checked)) {
+          familyCb.checked = true;
+        }
+        render();
+      });
+    });
+
+    $('ssv2Use').addEventListener('change', render);
+    $('ssv2Tier').addEventListener('change', render);
+
+    function selectedUses() {
+      return Array.from(form.querySelectorAll('input[name="use"]:checked')).map(c => c.value);
+    }
+    function formatFromUses(uses) {
+      const d = uses.includes('Desktop'), w = uses.includes('Web');
+      if (d && w) return 'bundle';
+      if (w) return 'web';
+      if (d) return 'desktop';
+      return null;
+    }
+    function selectedTier() {
+      const t = form.querySelector('input[name="tier"]:checked');
+      return t ? t.value : 'individual';
+    }
+    function fontsState() {
+      if (familyCb.checked) {
+        return { kind: 'family', label: 'Full Family (4)', styles: ['bold','slanted-bold','extended-bold','extended-slanted-bold'] };
+      }
+      const chosen = singleCbs.filter(c => c.checked);
+      return {
+        kind: 'singles',
+        label: chosen.length ? chosen.map(c => STYLE_LABELS[c.value]).join(', ') : 'None selected',
+        styles: chosen.map(c => c.value)
+      };
+    }
+    function basePrice(fonts, format, tier) {
+      if (!P || !format || fonts.styles.length === 0) return null;
+      if (fonts.kind === 'family') return P.family[format][tier];
+      return fonts.styles.length * P.single[format][tier];
+    }
+
+    function render() {
+      const fonts  = fontsState();
+      const uses   = selectedUses();
+      const tier   = selectedTier();
+      const format = formatFromUses(uses);
+      const hasApp = uses.includes('App');
+
+      $('ssv2SumFonts').textContent = fonts.label;
+      $('ssv2SumUse').textContent   = uses.length ? uses.join(' + ') : 'None selected';
+      $('ssv2SumTier').textContent  = TIER_LABELS[tier];
+      $('ssv2TierNote').textContent = TIER_NOTES[tier];
+      const bt = $('ssv2BundleTag'); if (bt) bt.classList.toggle('lit', format === 'bundle');
+
+      const fontCount = fonts.styles.length;
+      const fmtFiles = format === 'bundle' ? 'OTF + WOFF2'
+                     : format === 'web' ? 'WOFF2'
+                     : format === 'desktop' ? 'OTF' : '—';
+      $('ssv2Includes').innerHTML =
+        '<span class="inc-tag">Included:</span> ' +
+        (fontCount ? fontCount + (fontCount === 1 ? ' font' : ' fonts') : 'no fonts yet') +
+        ' · ' + fmtFiles + ' files · EULA (PDF)';
+
+      const priceEl = $('ssv2Price');
+      const buy = $('buy-btn');
+      priceEl.classList.remove('is-quote');
+
+      const base = basePrice(fonts, format, tier);
+      const cfg = (familyCb.checked ? 'entire' : fonts.styles.join('+') || 'none') +
+                  '|' + (uses.join('+') || 'none') + '|' + tier;
+
+      if (fontCount === 0) {
+        priceEl.textContent = '—';
+        buy.textContent = 'Select at least one font';
+        buy.dataset.config = cfg; buy.dataset.price = '';
+        buy.disabled = true; buy.setAttribute('aria-disabled','true');
+        const note = $('ssv2Unavailable'); if (note) note.hidden = true;
+        return;
+      }
+
+      // No prices yet -> no number, just "Coming soon" (once a use is picked).
+      if (!PRICES && uses.length) {
+        priceEl.textContent = '—';
+        buy.dataset.config = cfg;
+        buy.dataset.price = '';
+        setBuyState(buy, 'unavailable', null, '');
+        return;
+      }
+
+      if (base === null) {
+        priceEl.classList.add('is-quote');
+        priceEl.textContent = hasApp ? 'On request' : 'Pick a use';
+        buy.textContent = hasApp ? 'Request app pricing' : 'Choose Desktop, Web or App';
+        buy.dataset.config = cfg;
+        buy.dataset.price = hasApp ? 'on-request' : '';
+        buy.disabled = !hasApp;
+        if (hasApp) { buy.removeAttribute('aria-disabled'); }
+        else { buy.setAttribute('aria-disabled','true'); }
+        const note = $('ssv2Unavailable'); if (note) note.hidden = true;
+        return;
+      }
+
+      const url = checkoutUrlFor(fonts, format, tier);
+
+      if (hasApp) {
+        priceEl.innerHTML = 'from ' + priceHTML(base);
+        buy.dataset.config = cfg;
+        buy.dataset.price = base + '+app';
+        $('ssv2Includes').innerHTML += ' · <span class="inc-tag">App:</span> priced on request';
+        setBuyState(buy, url ? 'checkout' : 'unavailable', url,
+          IL ? 'Buy ' + priceText(base) + ', app on request' : 'Buy ' + euro(base) + ' + app quote');
+      } else {
+        // Strikeout = "sum of parts" (no bundles). Shown for Full Family (~35% off)
+        // and for Desktop+Web (~20% off): D+W bundle is ×2 vs ×2.5 bought separately.
+        const parts = (format === 'bundle')
+          ? (P.single.desktop[tier] + P.single.web[tier])
+          : P.single[format][tier];
+        const full = fonts.styles.length * parts;
+
+        if (saleLive()) {
+          // During the offer the struck-through number is the normal list price for this
+          // exact configuration, so the buyer sees what the offer saves and nothing else.
+          // (The bundle/family saving is already inside `base`.)
+          const now = salePrice(base);
+          priceEl.innerHTML = '<s class="ssv2-was">' + money(base) + '</s> ' + priceHTML(now) +
+                              '<span class="nt-sale-tag">' + SALE.label + ' ' + SALE.percent + '% off</span>';
+          buy.dataset.config = cfg;
+          buy.dataset.price = String(now);
+          setBuyState(buy, url ? 'checkout' : 'unavailable', url, 'Buy Now — ' + priceText(now));
+        } else {
+          priceEl.innerHTML = (full > base ? '<s class="ssv2-was">' + money(full) + '</s> ' : '') + priceHTML(base);
+          buy.dataset.config = cfg;
+          buy.dataset.price = String(base);
+          setBuyState(buy, url ? 'checkout' : 'unavailable', url, 'Buy Now — ' + priceText(base));
+        }
+      }
+    }
+
+    function setBuyState(buy, state, url, activeLabel) {
+      const note = $('ssv2Unavailable');
+      if (state === 'checkout') {
+        buy.dataset.checkoutUrl = url;
+        buy.disabled = false;
+        buy.removeAttribute('aria-disabled');
+        buy.textContent = activeLabel;
+        if (note) note.hidden = true;
+      } else {
+        delete buy.dataset.checkoutUrl;
+        buy.disabled = true;
+        buy.setAttribute('aria-disabled', 'true');
+        buy.textContent = 'Coming soon';
+        if (note) note.hidden = false;
+      }
+    }
+
+    // Buy button — opens the Lemon Squeezy checkout for the selected variant.
+    $('buy-btn').addEventListener('click', function () {
+      if (this.disabled) return;
+      const cfg = this.dataset.config, price = this.dataset.price;
+      if (!price) return;
+
+      if (price === 'on-request') {
+        window.location.href = 'mailto:mail@nomad-type.com?subject=' +
+          encodeURIComponent('Techno app licence — ' + cfg);
+        return;
+      }
+      let url = this.dataset.checkoutUrl;
+      if (url && IL) {
+        // Israeli buyers never reach Stripe. The details step collects what the Israeli
+        // card processor requires, then hands off to the morning checkout worker.
+        openDetails();
+        return;
+      }
+      if (url) {
+        // Stripe applies the coupon on arrival, so the buyer never types anything and
+        // the page and the checkout always agree on the price.
+        if (SALE.on && SALE.promoCode) {
+          url += (url.indexOf('?') === -1 ? '?' : '&') +
+                 'prefilled_promo_code=' + encodeURIComponent(SALE.promoCode);
+        }
+        openCheckout(url); return;
+      }
+
+      window.location.href = 'mailto:mail@nomad-type.com?subject=' +
+        encodeURIComponent('Techno licence enquiry — ' + cfg);
+    });
+
+    // =====================================================================
+    //  ISRAEL MODE: customer details step (Buy -> details -> Grow payment)
+    // =====================================================================
+    const ilForm = $('ilDetails');
+    const FORMAT_LABELS = { desktop: 'Desktop', web: 'Web', bundle: 'Desktop + Web' };
+    const TIER_SHORT = { individual: 'Individual', studio: 'Studio', company: 'Company' };
+    let ilOrder = null;
+
+    if (IL) {
+      const lbl = document.querySelector('#buyFormContent .ssv2-price .amount-label');
+      if (lbl) lbl.textContent = 'ILS';
+    }
+
+    const ilFields = {
+      name:  { input: $('ilName'),  err: $('ilNameErr'),
+               ok: v => v.trim().length > 0 },
+      email: { input: $('ilEmail'), err: $('ilEmailErr'),
+               ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) },
+      phone: { input: $('ilPhone'), err: $('ilPhoneErr'),
+               ok: v => v.replace(/\D/g, '').length >= 9 },
+      // Optional, but if it is filled in it has to be real: morning rejects a bad
+      // business number with a raw error the buyer would never understand.
+      taxid: { input: $('ilTaxId'), err: $('ilTaxIdErr'),
+               ok: v => v.trim() === '' || validIsraeliId(v) }
+    };
+    const ilTouched = {};
+
+    // Israeli company / dealer number: 9 digits, check digit like the ID number.
+    function validIsraeliId(value) {
+      const d = value.replace(/\D/g, '');
+      if (d.length !== 9) return false;
+      let sum = 0;
+      for (let i = 0; i < 9; i++) {
+        let n = Number(d[i]) * (i % 2 === 0 ? 1 : 2);
+        if (n > 9) n -= 9;
+        sum += n;
+      }
+      return sum % 10 === 0;
+    }
+
+    function ilCurrentOrder() {
+      const fonts = fontsState();
+      const uses = selectedUses();
+      const tier = selectedTier();
+      const format = formatFromUses(uses);
+      const key = checkoutKey(fonts, format, tier);
+      if (!key) return null;
+      const style = key.split('|')[0];
+      const base = basePrice(fonts, format, tier);
+      const styleLabel = style === 'entire' ? 'Techno Full Family (4)' : STYLE_LABELS[style];
+      return {
+        style, format, tier, base, hasApp: uses.includes('App'),
+        desc: styleLabel + ' · ' + FORMAT_LABELS[format] + ' · ' + TIER_SHORT[tier]
+      };
+    }
+
+    function ilCheckoutUrl() {
+      if (!ilOrder) return null;
+      const params = [
+        ['font', 'techno'], ['style', ilOrder.style], ['format', ilOrder.format],
+        ['tier', ilOrder.tier], ['back', '/techno-preview'],
+        ['name', $('ilName').value.trim()], ['email', $('ilEmail').value.trim()],
+        ['phone', $('ilPhone').value.trim()],
+        ['company', $('ilCompany').value.trim()], ['taxid', $('ilTaxId').value.trim()]
+      ].filter(p => p[1] !== '');
+      return IL_CHECKOUT + '?' + params.map(p =>
+        encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1])).join('&');
+    }
+
+    function ilValidate() {
+      let allOk = true;
+      Object.keys(ilFields).forEach(k => {
+        const f = ilFields[k];
+        const ok = f.ok(f.input.value);
+        if (!ok) allOk = false;
+        const show = !ok && ilTouched[k];
+        f.err.hidden = !show;
+        f.input.closest('.form-group').classList.toggle('is-invalid', show);
+        f.input.setAttribute('aria-invalid', show ? 'true' : 'false');
+      });
+      const ready = allOk && $('ilTerms').checked && !!ilOrder;
+      $('ilSubmit').disabled = !ready;
+      if (ready) ilForm.dataset.checkoutUrl = ilCheckoutUrl();
+      else delete ilForm.dataset.checkoutUrl;
+      return ready;
+    }
+
+    function openDetails() {
+      ilOrder = ilCurrentOrder();
+      if (!ilOrder) return;
+      $('ilOrderDesc').textContent = ilOrder.desc;
+      $('ilOrderPrice').innerHTML = priceHTML(saleLive() ? salePrice(ilOrder.base) : ilOrder.base);
+      $('ilOrderNote').hidden = !ilOrder.hasApp;
+      overlay.querySelectorAll('.overlay-content > .intro-text, .overlay-content > .ssv2-ea')
+        .forEach(el => { el.hidden = true; });
+      form.hidden = true;
+      ilForm.hidden = false;
+      ilForm.querySelector('.ssv2-scroll').scrollTop = 0;
+      overlay.scrollTop = 0;
+      ilValidate();
+    }
+
+    function closeDetails() {
+      ilForm.hidden = true;
+      form.hidden = false;
+      overlay.querySelectorAll('.overlay-content > .intro-text, .overlay-content > .ssv2-ea')
+        .forEach(el => { el.hidden = false; });
+    }
+
+    if (IL && ilForm) {
+      Object.keys(ilFields).forEach(k => {
+        const input = ilFields[k].input;
+        input.addEventListener('blur', () => { ilTouched[k] = true; ilValidate(); });
+        input.addEventListener('input', ilValidate);
+      });
+      $('ilCompany').addEventListener('input', ilValidate);
+      $('ilTerms').addEventListener('change', ilValidate);
+      $('ilBack').addEventListener('click', closeDetails);
+
+      ilForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        Object.keys(ilFields).forEach(k => { ilTouched[k] = true; });
+        if (!ilValidate()) return;
+        window.location.href = ilForm.dataset.checkoutUrl;
+      });
+
+      // When the drawer closes, come back to the configurator next time.
+      new MutationObserver(function () {
+        if (!overlay.classList.contains('active') && !ilForm.hidden) {
+          setTimeout(function () {
+            if (!overlay.classList.contains('active')) closeDetails();
+          }, 600);
+        }
+      }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    render();
 })();
 </script>
   <!-- Phones: script.js stops shrinking a one-line tester at 40px, so the long Extended lines ran past both edges

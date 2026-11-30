@@ -1482,140 +1482,7 @@
          close-handlers can .reset() it harmlessly) but NOT class "buy-form"
          (so script.js's lead-form submit + checkbox logic skip it entirely).
          All configurator behaviour lives in the scoped script before 
-  <style>
-  /* unlit diodes on the dark sign (Nir 11-30 test): every diode of the board shows, the letters are the lit ones */
-  body.fx-glow:not(.fx-off) .cover-header, body.fx-off .cover-header {
-    background-image: radial-gradient(circle at center, #340710 44%, transparent 48%) !important;
-    background-size: var(--diode, 3px) var(--diode, 3px) !important;
-    background-position: var(--diode-bgpos, 0 0) !important; background-repeat: repeat !important;
-  }
-  /* negative: the sign is the lit color, the off diodes a step darker (#CD002B) */
-  body.fx-off .cover-header { background-image: radial-gradient(circle at center, #CD002B 44%, transparent 48%) !important; }
-  /* negative letters (Nir 11-30, "a ground under the dots so the word is darker"): the word is a patch of the dark board,
-     dark ground with unlit diodes on it, the same texture as the lit board around its letters */
-  /* per line, not on the title: script.js moves each line on its own (parallax), and a text clip on the parent stays
-     where the letters were (Nir 11-30: "the letters don't move with the parallax"). --line-pos keeps the grid on the board's */
-  body.fx-off .cover-title { -webkit-mask: none !important; mask: none !important; }
-  body.fx-off .cover-title > div {
-    background: radial-gradient(circle at center, #340710 44%, transparent 48%) var(--line-pos, 0 0) / var(--diode, 3px) var(--diode, 3px), #130205;
-    -webkit-background-clip: text; background-clip: text;
-  }
-  body.fx-off .cover-title, body.fx-off .cover-title div, body.fx-off .cover-title span { color: transparent !important; -webkit-text-fill-color: transparent; }
-  /* negative glow (Nir 11-30): here the red sign is the lit part, so its light spills over the edges of the dark letters
-     (an inner glow, svg filter below) and out of the sign onto the dark page, the same strength as the lit state */
-  body.fx-off .cover-title { filter: url(#neg-glow); }
-  body.fx-off .cover-header { box-shadow: 0 0 3px color-mix(in srgb, var(--brand-hi) 55%, transparent), 0 0 10px color-mix(in srgb, var(--brand-hi) 30%, transparent); }
-  </style>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="neg-glow" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
-    <feFlood flood-color="#F60033"/><feComposite in2="SourceAlpha" operator="out" result="lit"/>
-    <feGaussianBlur in="lit" stdDeviation="1.5" result="b1"/><feGaussianBlur in="lit" stdDeviation="5" result="b2"/>
-    <feComponentTransfer in="b1" result="g1"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
-    <feComponentTransfer in="b2" result="g2"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
-    <feMerge result="g"><feMergeNode in="g2"/><feMergeNode in="g1"/></feMerge>
-    <feComposite in="g" in2="SourceAlpha" operator="in" result="inner"/>
-    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
-  </filter></svg>
-  <!-- Bad-power flicker test (Nir 11-30): from the first second, every 1.5-4.5 s, one lit letter (sometimes two side by side)
-       stutters, like a diode module on a weak supply. Only on the lit sign; off for reduced motion. -->
-  <style>.cover-title .fl { transition: none; }</style>
-  <script>
-  (function(){
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    /* each letter in its own span (the LED grid mask stays on the title, so the diodes do not move); header.js builds
-       the title after this script, so this runs at the first stutter */
-    function wrap(ct){ ct.querySelectorAll(':scope > div').forEach(function(line){
-      [].slice.call(line.childNodes).forEach(function(n){
-        if (n.nodeType !== 3) return;
-        var f = document.createDocumentFragment();
-        [].forEach.call(n.textContent, function(ch){
-          if (ch.trim()) { var s = document.createElement('span'); s.className = 'fl'; s.textContent = ch; f.appendChild(s) }
-          else f.appendChild(document.createTextNode(ch));
-        });
-        line.replaceChild(f, n);
-      });
-    }) }
-    function lit(){ var b = document.body.classList; return b.contains('fx-glow') && !b.contains('fx-off') }
-    /* v2 (Nir 11-30: "start right away, more noticeable, sometimes two letters next to each other"):
-       a burst of 3-6 random dips, sometimes a dead moment before it sputters back; 1 letter, or 2 neighbours */
-    function burst(){
-      var st = [], n = 3 + Math.floor(Math.random() * 4), dead = Math.random() < 0.35;
-      for (var i = 0; i < n; i++) {
-        st.push([Math.random() * 0.12, 40 + Math.random() * 90]);
-        st.push([0.55 + Math.random() * 0.45, 50 + Math.random() * 110]);
-      }
-      if (dead) st.splice(2, 0, [0.04, 350 + Math.random() * 450]);
-      st.push([1, 0]); return st;
-    }
-    /* v3 (Nir 11-30): two letters flicker each in their own way, the second starting a beat later */
-    function play(els){
-      els.forEach(function(el, n){
-        var steps = burst(), i = 0;
-        setTimeout(function next(){ var x = steps[i++]; if (!x) return; el.style.opacity = x[0]; if (x[1]) setTimeout(next, x[1]) },
-                   n ? 60 + Math.random() * 220 : 0);
-      });
-    }
-    var PIXELS = true, OFFC = '#340710';
-    /* pixel mode (Nir 11-30): sometimes only one pixel of a letter (or 2-3 touching ones) stutters. The letter is drawn
-       on a canvas in the same font to find which of its pixels are lit; a patch in the unlit-diode color sits on that
-       pixel inside the title, so the title's diode mask turns the patch into unlit diodes. */
-    function cells(span){
-      var cs = getComputedStyle(span.parentNode), fs = parseFloat(cs.fontSize), P = fs * 150 / 1500;
-      var W = Math.ceil(fs * 2.5), H = Math.ceil(fs * 2), ox = fs * 0.5, by = fs * 1.5;
-      var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
-      x.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.textBaseline = 'alphabetic'; x.fillText(span.textContent, ox, by);
-      var d = x.getImageData(0, 0, W, H).data, l = W, r = -1, t = H, b = -1;
-      for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) if (d[(yy * W + xx) * 4 + 3] > 128) { if (xx < l) l = xx; if (xx > r) r = xx; if (yy < t) t = yy; if (yy > b) b = yy }
-      var out = []; if (r < 0) return out;
-      for (var gy = b + 1 - P; gy >= t - 1; gy -= P) for (var gx = l; gx + P <= r + 2; gx += P) {
-        var cx = Math.round(gx + P / 2), cy = Math.round(gy + P / 2);
-        if (cx < W && cy < H && cy >= 0 && d[(cy * W + cx) * 4 + 3] > 128) out.push({ x: gx - ox, y: gy - by, s: P });
-      }
-      return out;
-    }
-    function baseline(line){
-      var m = line.querySelector(':scope > .fl-mark');
-      if (!m) { m = document.createElement('span'); m.className = 'fl-mark'; m.setAttribute('aria-hidden', 'true');
-        m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; line.appendChild(m) }
-      return m.getBoundingClientRect().top;
-    }
-    function playPixels(ct, span){
-      var cl = cells(span); if (!cl.length) return false;
-      var ln = span.parentNode; if (getComputedStyle(ln).position === 'static') ln.style.position = 'relative';  /* rides the line's parallax */
-      var k = Math.floor(Math.random() * cl.length), pick = [cl[k]], want = Math.random() < 0.5 ? 1 : 2 + Math.floor(Math.random() * 2);
-      cl.forEach(function(c){ if (pick.length < want && c !== cl[k] && pick.some(function(p){ return Math.abs(p.x - c.x) + Math.abs(p.y - c.y) < c.s * 1.2 })) pick.push(c) });
-      var tr = ln.getBoundingClientRect(), sr = span.getBoundingClientRect(), base = baseline(ln);
-      var els = pick.map(function(c){
-        var e = document.createElement('div'); e.className = 'fl-px';
-        e.style.cssText = 'position:absolute;pointer-events:none;opacity:0;background:' + OFFC + ';left:' + (sr.left - tr.left + c.x) + 'px;top:' + (base - tr.top + c.y) + 'px;width:' + c.s + 'px;height:' + c.s + 'px';
-        ln.appendChild(e); return e;
-      });
-      var steps = burst(), i = 0;
-      (function next(){ var x = steps[i++]; if (!x) { els.forEach(function(e){ e.remove() }); return }
-        els.forEach(function(e){ e.style.opacity = 1 - x[0] }); setTimeout(next, x[1] || 30) })();
-      return true;
-    }
-    var singles = 2;
-    function stutter(){
-      var ct = document.querySelector('.cover-title'), letters = [];
-      if (ct) { if (!ct.querySelector('.fl')) wrap(ct); letters = [].slice.call(ct.querySelectorAll('.fl')) }
-      if (lit() && letters.length && !document.hidden) {
-        var k = Math.floor(Math.random() * letters.length), els = [letters[k]];
-        if (PIXELS && Math.random() < 0.5 && playPixels(ct, letters[k])) { singles++; setTimeout(stutter, 1500 + Math.random() * 3000); return }
-        /* Nir 11-30: never two pairs in a row; at least two single flickers first, then a pair only by chance */
-        if (singles >= 2 && Math.random() < 0.4) {  /* a neighbour on the same line */
-          var nb = letters[k + 1] && letters[k + 1].parentNode === letters[k].parentNode ? letters[k + 1]
-                 : letters[k - 1] && letters[k - 1].parentNode === letters[k].parentNode ? letters[k - 1] : null;
-          if (nb) els.push(nb);
-        }
-        singles = els.length > 1 ? 0 : singles + 1;
-        play(els);
-      }
-      setTimeout(stutter, letters.length ? 1500 + Math.random() * 3000 : 100);  /* poll until header.js has built the title */
-    }
-    stutter();
-  })();
-  </script>
-</body>. -->
+the end of the page. -->
     <p class="intro-text">Configure your licence: pick the fonts, how you'll use them and users. The price updates live.</p>
 
     <form class="ssv2-form" id="buyFormContent" novalidate>
@@ -2706,6 +2573,139 @@
     }
     var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(center, 150) });
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ center(); setTimeout(center, 600); setTimeout(center, 1500) });
+  })();
+  </script>
+  <style>
+  /* unlit diodes on the dark sign (Nir 11-30 test): every diode of the board shows, the letters are the lit ones */
+  body.fx-glow:not(.fx-off) .cover-header, body.fx-off .cover-header {
+    background-image: radial-gradient(circle at center, #340710 44%, transparent 48%) !important;
+    background-size: var(--diode, 3px) var(--diode, 3px) !important;
+    background-position: var(--diode-bgpos, 0 0) !important; background-repeat: repeat !important;
+  }
+  /* negative: the sign is the lit color, the off diodes a step darker (#CD002B) */
+  body.fx-off .cover-header { background-image: radial-gradient(circle at center, #CD002B 44%, transparent 48%) !important; }
+  /* negative letters (Nir 11-30, "a ground under the dots so the word is darker"): the word is a patch of the dark board,
+     dark ground with unlit diodes on it, the same texture as the lit board around its letters */
+  /* per line, not on the title: script.js moves each line on its own (parallax), and a text clip on the parent stays
+     where the letters were (Nir 11-30: "the letters don't move with the parallax"). --line-pos keeps the grid on the board's */
+  body.fx-off .cover-title { -webkit-mask: none !important; mask: none !important; }
+  body.fx-off .cover-title > div {
+    background: radial-gradient(circle at center, #340710 44%, transparent 48%) var(--line-pos, 0 0) / var(--diode, 3px) var(--diode, 3px), #130205;
+    -webkit-background-clip: text; background-clip: text;
+  }
+  body.fx-off .cover-title, body.fx-off .cover-title div, body.fx-off .cover-title span { color: transparent !important; -webkit-text-fill-color: transparent; }
+  /* negative glow (Nir 11-30): here the red sign is the lit part, so its light spills over the edges of the dark letters
+     (an inner glow, svg filter below) and out of the sign onto the dark page, the same strength as the lit state */
+  body.fx-off .cover-title { filter: url(#neg-glow); }
+  body.fx-off .cover-header { box-shadow: 0 0 3px color-mix(in srgb, var(--brand-hi) 55%, transparent), 0 0 10px color-mix(in srgb, var(--brand-hi) 30%, transparent); }
+  </style>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="neg-glow" x="-5%" y="-20%" width="110%" height="140%" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#F60033"/><feComposite in2="SourceAlpha" operator="out" result="lit"/>
+    <feGaussianBlur in="lit" stdDeviation="1.5" result="b1"/><feGaussianBlur in="lit" stdDeviation="5" result="b2"/>
+    <feComponentTransfer in="b1" result="g1"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+    <feComponentTransfer in="b2" result="g2"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+    <feMerge result="g"><feMergeNode in="g2"/><feMergeNode in="g1"/></feMerge>
+    <feComposite in="g" in2="SourceAlpha" operator="in" result="inner"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+  </filter></svg>
+  <!-- Bad-power flicker test (Nir 11-30): from the first second, every 1.5-4.5 s, one lit letter (sometimes two side by side)
+       stutters, like a diode module on a weak supply. Only on the lit sign; off for reduced motion. -->
+  <style>.cover-title .fl { transition: none; }</style>
+  <script>
+  (function(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* each letter in its own span (the LED grid mask stays on the title, so the diodes do not move); header.js builds
+       the title after this script, so this runs at the first stutter */
+    function wrap(ct){ ct.querySelectorAll(':scope > div').forEach(function(line){
+      [].slice.call(line.childNodes).forEach(function(n){
+        if (n.nodeType !== 3) return;
+        var f = document.createDocumentFragment();
+        [].forEach.call(n.textContent, function(ch){
+          if (ch.trim()) { var s = document.createElement('span'); s.className = 'fl'; s.textContent = ch; f.appendChild(s) }
+          else f.appendChild(document.createTextNode(ch));
+        });
+        line.replaceChild(f, n);
+      });
+    }) }
+    function lit(){ var b = document.body.classList; return b.contains('fx-glow') && !b.contains('fx-off') }
+    /* v2 (Nir 11-30: "start right away, more noticeable, sometimes two letters next to each other"):
+       a burst of 3-6 random dips, sometimes a dead moment before it sputters back; 1 letter, or 2 neighbours */
+    function burst(){
+      var st = [], n = 3 + Math.floor(Math.random() * 4), dead = Math.random() < 0.35;
+      for (var i = 0; i < n; i++) {
+        st.push([Math.random() * 0.12, 40 + Math.random() * 90]);
+        st.push([0.55 + Math.random() * 0.45, 50 + Math.random() * 110]);
+      }
+      if (dead) st.splice(2, 0, [0.04, 350 + Math.random() * 450]);
+      st.push([1, 0]); return st;
+    }
+    /* v3 (Nir 11-30): two letters flicker each in their own way, the second starting a beat later */
+    function play(els){
+      els.forEach(function(el, n){
+        var steps = burst(), i = 0;
+        setTimeout(function next(){ var x = steps[i++]; if (!x) return; el.style.opacity = x[0]; if (x[1]) setTimeout(next, x[1]) },
+                   n ? 60 + Math.random() * 220 : 0);
+      });
+    }
+    var PIXELS = true, OFFC = '#340710';
+    /* pixel mode (Nir 11-30): sometimes only one pixel of a letter (or 2-3 touching ones) stutters. The letter is drawn
+       on a canvas in the same font to find which of its pixels are lit; a patch in the unlit-diode color sits on that
+       pixel inside the title, so the title's diode mask turns the patch into unlit diodes. */
+    function cells(span){
+      var cs = getComputedStyle(span.parentNode), fs = parseFloat(cs.fontSize), P = fs * 150 / 1500;
+      var W = Math.ceil(fs * 2.5), H = Math.ceil(fs * 2), ox = fs * 0.5, by = fs * 1.5;
+      var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+      x.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily; x.textBaseline = 'alphabetic'; x.fillText(span.textContent, ox, by);
+      var d = x.getImageData(0, 0, W, H).data, l = W, r = -1, t = H, b = -1;
+      for (var yy = 0; yy < H; yy++) for (var xx = 0; xx < W; xx++) if (d[(yy * W + xx) * 4 + 3] > 128) { if (xx < l) l = xx; if (xx > r) r = xx; if (yy < t) t = yy; if (yy > b) b = yy }
+      var out = []; if (r < 0) return out;
+      for (var gy = b + 1 - P; gy >= t - 1; gy -= P) for (var gx = l; gx + P <= r + 2; gx += P) {
+        var cx = Math.round(gx + P / 2), cy = Math.round(gy + P / 2);
+        if (cx < W && cy < H && cy >= 0 && d[(cy * W + cx) * 4 + 3] > 128) out.push({ x: gx - ox, y: gy - by, s: P });
+      }
+      return out;
+    }
+    function baseline(line){
+      var m = line.querySelector(':scope > .fl-mark');
+      if (!m) { m = document.createElement('span'); m.className = 'fl-mark'; m.setAttribute('aria-hidden', 'true');
+        m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; line.appendChild(m) }
+      return m.getBoundingClientRect().top;
+    }
+    function playPixels(ct, span){
+      var cl = cells(span); if (!cl.length) return false;
+      var ln = span.parentNode; if (getComputedStyle(ln).position === 'static') ln.style.position = 'relative';  /* rides the line's parallax */
+      var k = Math.floor(Math.random() * cl.length), pick = [cl[k]], want = Math.random() < 0.5 ? 1 : 2 + Math.floor(Math.random() * 2);
+      cl.forEach(function(c){ if (pick.length < want && c !== cl[k] && pick.some(function(p){ return Math.abs(p.x - c.x) + Math.abs(p.y - c.y) < c.s * 1.2 })) pick.push(c) });
+      var tr = ln.getBoundingClientRect(), sr = span.getBoundingClientRect(), base = baseline(ln);
+      var els = pick.map(function(c){
+        var e = document.createElement('div'); e.className = 'fl-px';
+        e.style.cssText = 'position:absolute;pointer-events:none;opacity:0;background:' + OFFC + ';left:' + (sr.left - tr.left + c.x) + 'px;top:' + (base - tr.top + c.y) + 'px;width:' + c.s + 'px;height:' + c.s + 'px';
+        ln.appendChild(e); return e;
+      });
+      var steps = burst(), i = 0;
+      (function next(){ var x = steps[i++]; if (!x) { els.forEach(function(e){ e.remove() }); return }
+        els.forEach(function(e){ e.style.opacity = 1 - x[0] }); setTimeout(next, x[1] || 30) })();
+      return true;
+    }
+    var singles = 2;
+    function stutter(){
+      var ct = document.querySelector('.cover-title'), letters = [];
+      if (ct) { if (!ct.querySelector('.fl')) wrap(ct); letters = [].slice.call(ct.querySelectorAll('.fl')) }
+      if (lit() && letters.length && !document.hidden) {
+        var k = Math.floor(Math.random() * letters.length), els = [letters[k]];
+        if (PIXELS && Math.random() < 0.5 && playPixels(ct, letters[k])) { singles++; setTimeout(stutter, 1500 + Math.random() * 3000); return }
+        /* Nir 11-30: never two pairs in a row; at least two single flickers first, then a pair only by chance */
+        if (singles >= 2 && Math.random() < 0.4) {  /* a neighbour on the same line */
+          var nb = letters[k + 1] && letters[k + 1].parentNode === letters[k].parentNode ? letters[k + 1]
+                 : letters[k - 1] && letters[k - 1].parentNode === letters[k].parentNode ? letters[k - 1] : null;
+          if (nb) els.push(nb);
+        }
+        singles = els.length > 1 ? 0 : singles + 1;
+        play(els);
+      }
+      setTimeout(stutter, letters.length ? 1500 + Math.random() * 3000 : 100);  /* poll until header.js has built the title */
+    }
+    stutter();
   })();
   </script>
 </body>
