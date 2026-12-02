@@ -1480,6 +1480,17 @@
     });
   </script>
 
+  <!-- EmailJS -->
+    <script type="text/javascript"
+    src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+(function(){
+  emailjs.init({
+    publicKey: "SY_sCUJHCR5MtWgI5",
+  });
+})();
+</script>
   <script src="script.js"></script>
 
   </main>
@@ -1499,7 +1510,7 @@
       <button class="submit-btn" id="trialSuccessBtn">Continue to Website</button>
     </div>
     
-    <form class="trial-form" id="trialFormContent" data-custom-submit="1" novalidate>
+    <form class="trial-form" id="trialFormContent">
       <div class="form-content">
         <div class="form-group">
           <input type="text" id="trialName" name="name" placeholder=" " required>
@@ -1579,7 +1590,7 @@
           </label>
         </div>
         
-        <button type="submit" class="submit-btn" disabled aria-disabled="true">Coming soon</button>
+        <button type="submit" class="submit-btn">Submit</button>
         <p class="form-error-message" id="trialError" style="display: none;"></p>
       </div>
       
@@ -2530,22 +2541,6 @@ the end of the page. -->
     }
 
     render();
-
-
-    // Trial panel: shown, never sent (no Techno trial ZIP yet). script.js re-enables the button and
-    // relabels it "Submit" when the drawer closes, so lock it again every time the drawer opens or closes.
-    (function () {
-      const tf = $('trialFormContent'), tov = $('trialOverlay');
-      if (!tf || !tov) return;
-      tf.addEventListener('submit', function (e) { e.preventDefault(); e.stopImmediatePropagation(); }, true);
-      function lock() {
-        const b = tf.querySelector('button[type="submit"]');
-        if (!b) return;
-        b.disabled = true; b.setAttribute('aria-disabled', 'true'); b.textContent = 'Coming soon';
-      }
-      lock();
-      new MutationObserver(function () { lock(); setTimeout(lock, 650); }).observe(tov, { attributes: true, attributeFilter: ['class'] });
-    })();
 })();
 </script>
   <!-- Phones: script.js stops shrinking a one-line tester at 40px, so the long Extended lines ran past both edges
