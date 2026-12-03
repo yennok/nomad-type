@@ -732,6 +732,9 @@ ease;
        about 34px too high and it read as floating. */
     bottom: 0;
   }
+  /* Nir 12-03: Instagram / Facebook in-app browsers have no bottom toolbar, so bottom: 0 put the badge on the
+     screen edge (home bar). There only, lift it by the home-bar area, at least the 27px of its right margin. */
+  html.nt-inapp .nt-badge { bottom: max(27px, env(safe-area-inset-bottom, 0px)); }
   .nt-badge svg { display: block; overflow: visible; }
   .nt-badge .nt-badge-disc { fill: #E8FF3A; }
   .nt-badge .nt-badge-text {
@@ -1364,6 +1367,7 @@ ease;
   </script>
 
 <!-- LAUNCH OFFER bar. Same SALE switch as the font page: on=false removes it. -->
+<script>if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent)) document.documentElement.classList.add('nt-inapp');</script>
 <a class="nt-badge" id="ntBadge" href="techno" aria-label="Techno launch offer, 50% off">
   <svg id="ntBadgeSvg" xmlns="http://www.w3.org/2000/svg">
     <circle class="nt-badge-disc" id="ntBadgeDisc" />
