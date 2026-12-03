@@ -746,6 +746,11 @@
     body.page-duo :is(#buyOverlay, #trialOverlay) .checkmark::before { content: ""; position: absolute; left: 9%; top: 7.5%; width: 86%; height: 86%;
       box-sizing: border-box; border: 1.1px solid var(--page-fg); }
     body.page-duo :is(#buyOverlay, #trialOverlay) .ssv2-form input:checked + .checkmark::after { background: var(--page-fg); }
+    /* Nir 12-03: the trial checkboxes and the consent boxes had no ticked look in the color states (the outline rule drops the
+       checked SVG and only the buy form drew a fill), so a tick looked like nothing happened. Ticked = a white square. */
+    body.page-duo #trialOverlay input:checked + .checkmark::after,
+    body.page-duo :is(#buyOverlay, #trialOverlay) .checkbox-label.consent input:checked + .checkmark::after {
+      content: ""; position: absolute; top: 29%; left: 29%; right: 29%; bottom: 29%; background: #fff; }
     /* WHITE = the bundles when selected + the asterisks (Nir 11-30: white; tried the sale yellow, went back to white) */
     body.page-duo :is(#buyOverlay, #trialOverlay) { --nt-accent: #fff; }
     body.page-duo :is(#buyOverlay, #trialOverlay) .required, body.page-duo :is(#buyOverlay, #trialOverlay) .asterisk { color: var(--nt-accent); }
