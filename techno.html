@@ -751,6 +751,9 @@
     body.page-duo #trialOverlay input:checked + .checkmark::after,
     body.page-duo :is(#buyOverlay, #trialOverlay) .checkbox-label.consent input:checked + .checkmark::after {
       content: ""; position: absolute; top: 29%; left: 29%; right: 29%; bottom: 29%; background: #fff; }
+    /* Nir 12-03 flow check: the trial Submit (and "Continue to Website") kept the black button while its text took the page
+       ink, so on the red page it read black on black. Same look as the live Buy button: ink ground, page-color text. */
+    body.page-duo #trialOverlay .submit-btn { background: var(--page-fg); color: var(--page-bg); border-color: var(--page-fg); }
     /* WHITE = the bundles when selected + the asterisks (Nir 11-30: white; tried the sale yellow, went back to white) */
     body.page-duo :is(#buyOverlay, #trialOverlay) { --nt-accent: #fff; }
     body.page-duo :is(#buyOverlay, #trialOverlay) .required, body.page-duo :is(#buyOverlay, #trialOverlay) .asterisk { color: var(--nt-accent); }
