@@ -1955,12 +1955,15 @@ the end of the page. -->
       } catch (e) { return false; }
     })();
 
-    const SALE = { on: true, percent: 50, label: 'NEW!', barLabel: 'Techno Launch Offer', badgeText: 'NEW! Techno 50% off ', endsOn: '', gap: 10, promoCode: 'TECHNO50', ilLive: true };
+    const SALE_BASE = { on: true, percent: 50, label: 'NEW!', barLabel: 'Techno Launch Offer', badgeText: 'NEW! Techno 50% off ', endsOn: '', gap: 10, promoCode: 'TECHNO50', ilLive: true };
+    // Year-end sale (Nir 12-16): when header.js turns the sale on, Techno shows the shared yellow bar and badge
+    // instead of its own launch bar. Prices and TECHNO50 stay as they are (already 50%).
+    const SALE = (window.NT_SALE && window.NT_SALE.on) ? Object.assign({}, SALE_BASE, { bar: false }) : SALE_BASE;
 
     // The offer is only announced to people who can actually get it. Outside Israel that
     // means a live Stripe promotion code; inside Israel it means the checkout worker is
     // discounting too. Otherwise the bar and the badge would promise what checkout won't do.
-    const SALE_VISIBLE = SALE.on && (IL ? !!SALE.ilLive : !!SALE.promoCode);
+    const SALE_VISIBLE = SALE.on && SALE.bar !== false && (IL ? !!SALE.ilLive : !!SALE.promoCode);
 
     const salePrice = (n) => Math.round(n * (100 - SALE.percent) / 100);
 

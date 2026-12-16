@@ -28,6 +28,8 @@
   };
   function apply() {
     var b = document.body; if (!b) return;
+    // Techno keeps its own colors, but takes the shared sale bar and badge (Nir 12-16)
+    if (b.classList.contains('techno-page')) { addBar(); return; }
     for (var k in PAIRS) {
       if (!b.classList.contains(k)) continue;
       b.classList.add('nt-sale-skin');
