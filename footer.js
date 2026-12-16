@@ -1,3 +1,5 @@
+// Year-end sale: pages without header.js still get the sale bar and badge (sale.js skips itself if header.js loaded it).
+(function () { if (window.__ntSaleLoaded) return; var s = document.createElement('script'); s.src = '/sale.js?v=1'; document.head.appendChild(s); })();
 // Footer HTML content as a string
 const footerHTML = `
 <!-- ====== MULTILINGUAL MARQUEE (BOTTOM) ====== -->
