@@ -1518,6 +1518,8 @@ by Aaron Bartholomew Poxleitner, October 2, 2005</div>
 
     // Open the Stripe hosted checkout (payment link) for the selected variant.
     function openCheckout(url) {
+      const S = window.NT_SALE;
+      if (S && S.on && S.promoCode) url += (url.indexOf('?') < 0 ? '?' : '&') + 'prefilled_promo_code=' + encodeURIComponent(S.promoCode);
       window.location.href = url;
     }
 
@@ -1671,11 +1673,18 @@ by Aaron Bartholomew Poxleitner, October 2, 2005</div>
           ? (P.single.desktop[tier] + P.single.web[tier])
           : P.single[format][tier];
         const full = fonts.styles.length * parts;
-        priceEl.innerHTML = (full > base ? '<s class="ssv2-was">' + money(full) + '</s> ' : '') + priceHTML(base);
+        // Year-end sale (header.js sets window.NT_SALE; EUR only until the Israeli checkout has the sale)
+        const S_ = window.NT_SALE, saleNow = !!(S_ && S_.on && (!IL || S_.ilLive));
+        // ILS: whole shekels, rounded exactly like the Israeli checkout worker (saleNet). EUR: exact half.
+        const shown = saleNow ? (IL ? Math.round(base * (100 - S_.percent) / 100) : base * (100 - S_.percent) / 100) : base;
+        const euroSale = n => IL ? priceHTML(n) : '\u20ac' + (n % 1 ? n.toFixed(2) : Number(n).toLocaleString('en-US'));
+        priceEl.innerHTML = saleNow
+          ? '<s class="ssv2-was">' + money(base) + '</s> ' + euroSale(shown) + ' <span class="ssv2-sale-tag" style="font-family:\'Safra Mono\',monospace;font-size:12px;margin-left:6px">' + S_.percent + '% off</span>'
+          : (full > base ? '<s class="ssv2-was">' + money(full) + '</s> ' : '') + priceHTML(base);
         buy.dataset.config = cfg;
         buy.dataset.price = String(base);
         setBuyState(buy, url ? 'checkout' : 'unavailable', url,
-          IL ? 'Buy Now – ' + priceText(base) : 'Buy Now — ' + euro(base));
+          IL ? 'Buy Now – ' + priceText(shown) : 'Buy Now — ' + (saleNow ? euroSale(shown) : euro(base)));
       }
     }
 
@@ -1808,7 +1817,10 @@ by Aaron Bartholomew Poxleitner, October 2, 2005</div>
       ilOrder = ilCurrentOrder();
       if (!ilOrder) return;
       $('ilOrderDesc').textContent = ilOrder.desc;
-      $('ilOrderPrice').innerHTML = priceHTML(ilOrder.base);
+      { const S2 = window.NT_SALE, on2 = !!(S2 && S2.on && S2.ilLive);
+        $('ilOrderPrice').innerHTML = on2
+          ? '<s class="ssv2-was">' + money(ilOrder.base) + '</s> ' + priceHTML(Math.round(ilOrder.base * (100 - S2.percent) / 100))
+          : priceHTML(ilOrder.base); }
       $('ilOrderNote').hidden = !ilOrder.hasApp;
       overlay.querySelectorAll('.overlay-content > .intro-text, .overlay-content > .ssv2-ea')
         .forEach(el => { el.hidden = true; });

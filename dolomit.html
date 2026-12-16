@@ -1726,14 +1726,20 @@
       } catch (e) { return false; }
     })();
 
-    const SALE = { on: false, percent: 20, label: 'NEW!', barLabel: 'Dolomit Launch Offer', badgeText: 'NEW! Dolomit 20% off ', endsOn: '', gap: 10, promoCode: 'DOLOMIT20', ilLive: true };
+    const SALE_BASE = { on: false, percent: 20, label: 'NEW!', barLabel: 'Dolomit Launch Offer', badgeText: 'NEW! Dolomit 20% off ', endsOn: '', gap: 10, promoCode: 'DOLOMIT20', ilLive: true };
+    // Year-end sale (Nir 12-16): header.js sets window.NT_SALE when the sale is on; Dolomit then joins it
+    // like every other font (50%, SALE50), with no bar or badge of its own on this page.
+    const SALE = (window.NT_SALE && window.NT_SALE.on)
+      ? Object.assign({}, SALE_BASE, { on: true, percent: window.NT_SALE.percent, label: '', promoCode: window.NT_SALE.promoCode, ilLive: !!window.NT_SALE.ilLive, bar: false })
+      : SALE_BASE;
 
     // The offer is only announced to people who can actually get it. Outside Israel that
     // means a live Stripe promotion code; inside Israel it means the checkout worker is
     // discounting too. Otherwise the bar and the badge would promise what checkout won't do.
-    const SALE_VISIBLE = SALE.on && (IL ? !!SALE.ilLive : !!SALE.promoCode);
+    const SALE_VISIBLE = SALE.on && SALE.bar !== false && (IL ? !!SALE.ilLive : !!SALE.promoCode);
 
-    const salePrice = (n) => Math.round(n * (100 - SALE.percent) / 100);
+    // ILS rounds to whole shekels like the checkout worker; EUR is exact, as Stripe charges it (42.50)
+    const salePrice = (n) => IL ? Math.round(n * (100 - SALE.percent) / 100) : n * (100 - SALE.percent) / 100;
 
     // The bar markup is the last thing in <body>, after this script, so wait for the
     // parser to finish before looking for it.
@@ -1960,7 +1966,7 @@
     };
 
     const $ = id => document.getElementById(id);
-    const euro = n => '€' + Number(n).toLocaleString('en-US');
+    const euro = n => '€' + (n % 1 ? Number(n).toFixed(2) : Number(n).toLocaleString('en-US'));
     const shekel = n => '₪' + Number(n).toLocaleString('en-US');
 
     // One switch for the whole page: which table, which currency, which wording.

@@ -1,3 +1,106 @@
+// ====== YEAR-END SALE SKIN (Nir 12-16) ======
+// One switch for every font page: the cover takes the two colors its tile has on the sale homepage
+// (hamra palette). SALE_SKIN_ON = false keeps every page exactly as it is today.
+// Test without switching: add ?sale=1 to any font page URL (?sale=0 forces it off).
+(function () {
+  var SALE_SKIN_ON = false;
+  var q = new URLSearchParams(location.search).get('sale');
+  if (q === '1') SALE_SKIN_ON = true;
+  if (q === '0') SALE_SKIN_ON = false;
+  if (!SALE_SKIN_ON) return;
+  // Store pages read this: sale price in the Buy panel + SALE50 sent to Stripe (EUR and ILS)
+  window.NT_SALE = { on: true, percent: 50, promoCode: 'SALE50', ilLive: true }; // ilLive: Israeli checkout worker has the fonts in SALE_FONTS
+  // body class -> [cover background, cover letters], same pairs as the homepage tiles (desktop)
+  var PAIRS = {
+    'kaldanit-page':     ['#FF8AD8', '#A24B2A'], // a1
+    'safra-page':        ['#FF3B21', '#E8FF3A'], // a2
+    'kilo-page':         ['#E8FF3A', '#A24B2A'], // a3 Kilo Text
+    'spitz-page':        ['#7C8A2E', '#E8FF3A'], // a4
+    'bizarre-page':      ['#2F5BFF', '#E8FF3A'], // a5
+    'yeffe-page':        ['#7C8A2E', '#E8FF3A'], // a6
+    'kilo-display-page': ['#2F5BFF', '#E8FF3A'], // a7
+    'werd-page':         ['#A24B2A', '#E8FF3A'], // a8
+    'dear-ai-page':      ['#A24B2A', '#E8FF3A'], // a9
+    'sugar-page':        ['#E8FF3A', '#FF3B21'], // a10
+    'middle-east-page':  ['#FF3B21', '#E8FF3A'], // a11
+    'dolomit-page':      ['#FF8AD8', '#2F5BFF']  // a12
+    // Techno (a13) keeps its own two-color system for now.
+  };
+  function apply() {
+    var b = document.body; if (!b) return;
+    for (var k in PAIRS) {
+      if (!b.classList.contains(k)) continue;
+      b.classList.add('nt-sale-skin');
+      b.style.setProperty('--primary-color', PAIRS[k][0]);
+      b.style.setProperty('--sale-ink', PAIRS[k][1]);
+      if (!document.getElementById('ntSaleSkinCss')) {
+        var s = document.createElement('style'); s.id = 'ntSaleSkinCss';
+        s.textContent =
+          'body.nt-sale-skin .cover-header .cover-title, body.nt-sale-skin .cover-header .cover-title * { color: var(--sale-ink) !important; }' +
+          'body.nt-sale-skin .cover-header .cover-title svg [fill]:not([fill="none"]) { fill: var(--sale-ink) !important; }';
+        document.head.appendChild(s);
+      }
+      addBar();
+      return;
+    }
+  }
+  // The yellow sale bar, same as the sale homepage: Safra Sans Condensed, one continuous loop.
+  // Desktop: bottom of the screen, 66px. Phone: bottom too, 40px, under the Trial/Buy buttons.
+  // Layout rules follow techno.html's bar, scoped to body.nt-ysale so no other page is touched.
+  function addBar() {
+    var Y = '#E8FF3A';
+    var css =
+      '@font-face{font-family:"Safra Sans Condensed";src:url("fonts/SafraSansCondensed-sale-bar.woff2?v=1") format("woff2");font-display:block}' +
+      'body.nt-ysale{--nt-sale-h:66px;padding-bottom:var(--nt-sale-h)}' +
+      '.ntys-bar{position:fixed;left:0;right:0;bottom:0;height:var(--nt-sale-h);z-index:1001;background:' + Y + ';overflow:hidden}' +
+      '@supports (color: color(display-p3 1 1 1)){.ntys-bar{background:color(display-p3 0.9098 1 0.2275)}}' +
+      '.ntys-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;width:max-content!important;max-width:none!important;will-change:transform}' +
+      '.ntys-track span{font-family:"Safra Sans Condensed",sans-serif;font-size:38px;letter-spacing:.02em;color:#000;white-space:pre;position:relative;top:-.08em;flex:none;max-width:none!important;width:auto!important}' +
+      'body.nt-ysale .cover-header{height:calc(100vh - 120px - var(--nt-sale-h));height:calc(var(--vh,1vh)*100 - 120px - var(--nt-sale-h))}' +
+      'body.nt-ysale .cover-buttons:not(.sticky){bottom:calc(29px + var(--nt-sale-h))}' +
+      '@media (max-width:768px){' +
+        // Phone (Nir 12-16): the bar at the very bottom, the Trial/Buy buttons sit right above it
+        'body.nt-ysale{--nt-sale-h:40px;padding-bottom:calc(var(--nt-buttons-h,70px) + var(--nt-sale-h))}' +
+        '.ntys-track span{font-size:24px}' +
+        'body.nt-ysale .cover-buttons{bottom:var(--nt-sale-h)!important}' +
+        'body.nt-ysale .cover-header{height:calc(100vh - 40px - var(--nt-sale-h) - var(--nt-buttons-h,70px));height:calc(var(--vh,1vh)*100 - 40px - var(--nt-sale-h) - var(--nt-buttons-h,70px))}' +
+      '}' +
+      '@media (max-width:480px){body.nt-ysale .cover-header{height:calc(100vh - 20px - var(--nt-sale-h));height:calc(var(--vh,1vh)*100 - 106px - var(--nt-sale-h))}}';
+    var s = document.createElement('style'); s.id = 'ntYSaleBarCss'; s.textContent = css; document.head.appendChild(s);
+    function build() {
+      if (document.getElementById('ntysBar')) return;
+      var bar = document.createElement('div'); bar.className = 'ntys-bar'; bar.id = 'ntysBar';
+      bar.setAttribute('role', 'note'); bar.setAttribute('aria-label', 'End of year sale, 50% off');
+      var track = document.createElement('div'); track.className = 'ntys-track';
+      var a = document.createElement('span'), b = document.createElement('span');
+      track.appendChild(a); track.appendChild(b); bar.appendChild(track); document.body.appendChild(bar);
+      document.body.classList.add('nt-ysale');
+      var unit = 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com \u2192 ';
+      function fill() {
+        a.textContent = unit; var g = 0;
+        while (a.scrollWidth < window.innerWidth && g++ < 60) a.textContent += unit;
+        b.textContent = a.textContent;
+      }
+      var half = 0, x = 0, last = 0, SPEED = 60; // px per second
+      function measure() { fill(); half = a.scrollWidth; }
+      function step(t) {
+        if (last) { x -= SPEED * (t - last) / 1000; if (half && -x >= half) x += half; }
+        last = t; track.style.transform = 'translate3d(' + x + 'px,0,0)';
+        requestAnimationFrame(step);
+      }
+      var ready = document.fonts ? document.fonts.load('38px "Safra Sans Condensed"').then(function () { return document.fonts.ready; }) : Promise.resolve();
+      ready.then(function () {
+        measure();
+        if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) requestAnimationFrame(step);
+      });
+      window.addEventListener('resize', function () { measure(); });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  }
+  if (document.body) apply(); else document.addEventListener('DOMContentLoaded', apply);
+})();
+// ====== END YEAR-END SALE SKIN ======
+
 // Header HTML content as a string
 const headerHTML = `
 <!-- ====== STICKY TOP SECTION ====== -->

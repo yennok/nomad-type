@@ -329,19 +329,21 @@ ease;
       opacity: 1;
     }
 
-    .a1 { width: 13.4%; top: 23.8%; left: 17.8%; }
-    .a2 { width: 13.5%; top: 10.9%; left: 31.65%; }
-    .a3 { width: 12.25%; top: 14.2%; left: 45.6%; }
-    .a4 { width: 13.1%; top: 8.4%; left: 58.4%; }
-    .a5 { width: 10.16%; top: 16.1%; left: 72%; }
-    .a6 { width: 23.46%; top: 44.6%; left: 14.4%; }
-    .a7 { width: 19.6%; top: 44.8%; left: 38.4%; }
-    .a8 { width: 16.05%; top: 44.6%; left: 58.4%; }
-    .a9 { width: 10.55%; top: 44.6%; left: 75%; }
-    .a10 { width: 38.6%; top: 59.2%; left: 19.3%; }
+    .a1 { width: 13.40%; top: calc(28.35% - var(--nt-sale-h, 0px) / 2); left: 15.75%; }
+    .a2 { width: 13.50%; top: calc(15.37% - var(--nt-sale-h, 0px) / 2); left: 29.66%; }
+    .a3 { width: 11.05%; top: calc(21.61% - var(--nt-sale-h, 0px) / 2); left: 43.69%; }
+    .a4 { width: 12.32%; top: calc(15.05% - var(--nt-sale-h, 0px) / 2); left: 55.26%; }
+    .a5 { width: 9.14%; top: calc(23.39% - var(--nt-sale-h, 0px) / 2); left: 68.09%; }
+    .a6 { width: 23.46%; top: calc(49.20% - var(--nt-sale-h, 0px) / 2); left: 11.12%; }
+    .a7 { width: 19.60%; top: calc(49.20% - var(--nt-sale-h, 0px) / 2); left: 35.09%; }
+    .a8 { width: 8.30%; top: calc(29.00% - var(--nt-sale-h, 0px) / 2); left: 77.75%; }
+    .a9 { width: 14.25%; top: calc(49.20% - var(--nt-sale-h, 0px) / 2); left: 55.23%; }
+    .a10 { width: 12.74%; top: calc(63.77% - var(--nt-sale-h, 0px) / 2); left: 69.99%; }
     /* Dolomit row: same 10px gutter as the rest; Middle East right-aligned to Sugar */
-    .a11 { width: 17.88%; top: 70.87%; left: 40.02%; }
-    .a12 { width: 17.67%; top: 70.87%; left: 21.83%; }
+    .a11 { width: 17.88%; top: calc(63.77% - var(--nt-sale-h, 0px) / 2); left: 36.83%; }
+    .a12 { width: 18.75%; top: calc(49.20% - var(--nt-sale-h, 0px) / 2); left: 69.99%; }
+    /* Techno label (layout A2, Nir 11-27) (a12 ends at 83.73%, + 0.92% gutter) */
+    .a13 { width: 20.16%; top: calc(63.77% - var(--nt-sale-h, 0px) / 2); left: 16.15%; }
 
     @media (max-aspect-ratio: 16/9) {
       .wrapper1 {
@@ -689,7 +691,7 @@ ease;
      its only sticky button (.sticky-trial-btn) is pinned with `top`, so nothing
      down here collides with it. All of it is scoped to body.nt-sale-page. -->
 <style>
-  body.nt-sale-page { --nt-sale-h: 33px; }
+  body.nt-sale-page { --nt-sale-h: 66px; /* Nir 12-16: twice as tall */ }
   /* On the homepage the content overflows the body box, so padding-bottom on <body>
      does NOT lengthen the page and the last pixels of the footer end up behind the
      bar. Padding on the footer itself does lengthen it, and padding never collapses. */
@@ -698,7 +700,7 @@ ease;
      it must accept clicks. */
   a.nt-sale-bar {
     position: fixed; left: 0; right: 0; bottom: 0; height: var(--nt-sale-h); z-index: 1001;
-    background: #E8FF3A; overflow: hidden;
+    background: #E8FF3A; /* Nir 12-16: the tile yellow (was white for a test) */ overflow: hidden;
     display: flex; align-items: center;
     text-decoration: none; cursor: pointer;
   }
@@ -722,8 +724,11 @@ ease;
      parent, which clamped each half to the bar width while its text stayed far wider.
      Measuring that clamped box gave a shift shorter than the text, so the two halves
      rode over each other. */
+  /* Nir 12-16: the bar is set in Safra Sans Condensed (local file, not on the live site yet) */
+  @font-face { font-family: "Safra Sans Condensed"; src: url("fonts/SafraSansCondensed-sale-bar.woff2?v=1") format("woff2"); font-display: block; }
   .nt-sale-bar span {
-    font-family: "Safra Mono", monospace; font-size: 14px; letter-spacing: 0;
+    position: relative; top: -0.08em; /* Nir 12-16: caps sat ~3px low, centered optically on the cap height */
+    font-family: "Safra Sans Condensed", sans-serif; font-size: 38px; letter-spacing: 0.02em;
     color: #000; flex: none;
     /* pre, not nowrap: nowrap still collapses runs of spaces and drops the trailing
        ones, which glued the em dash to the next repetition. pre keeps them and
@@ -759,25 +764,14 @@ ease;
   @media (max-width: 768px) {
     /* The badge replaces the bar on phones, so there is no top bar to make room for.
        Zeroing its height undoes the whole top-bar treatment in one line. */
-    body.nt-sale-page { --nt-sale-h: 0px; }
-    body.nt-sale-page .nt-sale-bar { display: none; }
-    body.nt-sale-page .nt-badge { display: block; }
+    /* Nir 12-16: phones show the bar too (top of the screen, rules below), not the badge */
+    body.nt-sale-page { --nt-sale-h: 40px; }
+    body.nt-sale-page .nt-badge { display: none !important; }
+    .nt-sale-bar span { font-size: 24px !important; }
   }
 
   @media (max-width: 768px) {
-    /* Same as the font page: on mobile the bar owns the TOP of the screen and
-       everything the site pins up there moves down by the bar height. */
-    body.nt-sale-page .nt-sale-bar { top: 0; bottom: auto; }
-    body.nt-sale-page .sticky-top-section,
-    body.nt-sale-page .sticky-green-circle,
-    body.nt-sale-page .mobile-hamburger-circle { margin-top: var(--nt-sale-h); }
-    /* .sticky-nav is a STATIC element here (it is fixed on a font page), so a margin
-       would collapse with the logo's own 28px and swallow it. Padding never collapses. */
-    body.nt-sale-page .sticky-nav { padding-top: var(--nt-sale-h); }
-    /* The bottom reserve is no longer needed; the top one goes on the container that
-       actually holds the collage, since content here overflows the body box. */
-    body.nt-sale-page #footer-container { padding-bottom: 0; }
-    body.nt-sale-page .main-container { padding-top: var(--nt-sale-h); }
+    /* Nir 12-16: on phones the bar stays at the BOTTOM, like desktop (the old top-bar rules removed) */
   }
 </style>
 <!-- Phones: badge only, like Dolomit (Nir 11-27). -->
@@ -786,6 +780,9 @@ ease;
      Tile layers, back to front: ::before = background (CSS color, masked to the tile's shape),
      the image (filtered: black -> ink, white -> see-through), ::after = outline ring (CSS color, masked). -->
 <style>
+  /* a13 Techno: placeholder pair, not chosen yet (Nir picks with ?edit=1) */
+  .collage a.a13 { --sk-bg: #2F5BFF; --sk-ink: #E8FF3A; --sk-f: url(#sk-ink-Y); --sk-fh: url(#sk-ink-B); }
+  html[data-pal="earth"] .collage a.a13 { --sk-bg: #2F5BFF; --sk-ink: #FF8AD8; --sk-f: url(#sk-ink-P); --sk-fh: url(#sk-ink-B); } /* Nir 12-16: blue background, pink letters */
   .collage a.a1 { --sk-bg: #FF8AD8; --sk-ink: #3A0F9E; --sk-f: url(#sk-ink-V); --sk-fh: url(#sk-ink-P); }
   html[data-skin="outline"] .collage a.a1 { --sk-ring: #FF8AD8; }
   html[data-skin="both"] .collage a.a1 { --sk-ring: #E8FF3A; }
@@ -849,7 +846,7 @@ ease;
   html[data-pal="earth"] .collage a.a8 { --sk-bg: #A24B2A; --sk-ink: #E8FF3A; --sk-f: url(#sk-ink-Y); --sk-fh: url(#sk-ink-H); }
   html[data-pal="earth"][data-skin="outline"] .collage a.a8 { --sk-ring: #FF8AD8; }
   html[data-pal="earth"][data-skin="both"] .collage a.a8 { --sk-ring: #7C8A2E; }
-  html[data-pal="earth"] .collage a.a9 { --sk-bg: #E8FF3A; --sk-ink: #A24B2A; --sk-f: url(#sk-ink-H); --sk-fh: url(#sk-ink-Y); }
+  html[data-pal="earth"] .collage a.a9 { --sk-bg: #A24B2A; --sk-ink: #E8FF3A; --sk-f: url(#sk-ink-Y); --sk-fh: url(#sk-ink-H); } /* Nir 12-16: brown background, yellow letters */
   html[data-pal="earth"][data-skin="outline"] .collage a.a9 { --sk-ring: #E8FF3A; }
   html[data-pal="earth"][data-skin="both"] .collage a.a9 { --sk-ring: #FF8AD8; }
   html[data-pal="earth"] .collage a.a10 { --sk-bg: #E8FF3A; --sk-ink: #FF3B21; --sk-f: url(#sk-ink-R); --sk-fh: url(#sk-ink-Y); }
@@ -858,7 +855,7 @@ ease;
   html[data-pal="earth"] .collage a.a11 { --sk-bg: #FF3B21; --sk-ink: #E8FF3A; --sk-f: url(#sk-ink-Y); --sk-fh: url(#sk-ink-R); }
   html[data-pal="earth"][data-skin="outline"] .collage a.a11 { --sk-ring: #2F5BFF; }
   html[data-pal="earth"][data-skin="both"] .collage a.a11 { --sk-ring: #E8FF3A; }
-  html[data-pal="earth"] .collage a.a12 { --sk-bg: #FF8AD8; --sk-ink: #A24B2A; --sk-f: url(#sk-ink-H); --sk-fh: url(#sk-ink-P); }
+  html[data-pal="earth"] .collage a.a12 { --sk-bg: #FF8AD8; --sk-ink: #2F5BFF; --sk-f: url(#sk-ink-B); /* Nir 12-16: blue letters */ --sk-fh: url(#sk-ink-P); }
   html[data-pal="earth"][data-skin="outline"] .collage a.a12 { --sk-ring: #FF8AD8; }
   html[data-pal="earth"][data-skin="both"] .collage a.a12 { --sk-ring: #7C8A2E; }
   @supports (color: color(display-p3 1 1 1)) {
@@ -909,10 +906,11 @@ ease;
     html[data-pal="earth"] .collage a.a6 { --sk-bg: color(display-p3 0.4863 0.5412 0.1804); --sk-ink: color(display-p3 0.9098 1.0000 0.2275); }
     html[data-pal="earth"] .collage a.a7 { --sk-bg: color(display-p3 0.1843 0.3569 1.0000); --sk-ink: color(display-p3 0.9098 1.0000 0.2275); }
     html[data-pal="earth"] .collage a.a8 { --sk-bg: color(display-p3 0.6353 0.2941 0.1647); --sk-ink: color(display-p3 0.9098 1.0000 0.2275); }
-    html[data-pal="earth"] .collage a.a9 { --sk-bg: color(display-p3 0.9098 1.0000 0.2275); --sk-ink: color(display-p3 0.6353 0.2941 0.1647); }
+    html[data-pal="earth"] .collage a.a9 { --sk-bg: color(display-p3 0.6353 0.2941 0.1647); --sk-ink: color(display-p3 0.9098 1.0000 0.2275); }
     html[data-pal="earth"] .collage a.a10 { --sk-bg: color(display-p3 0.9098 1.0000 0.2275); --sk-ink: color(display-p3 1.0000 0.2314 0.1294); }
     html[data-pal="earth"] .collage a.a11 { --sk-bg: color(display-p3 1.0000 0.2314 0.1294); --sk-ink: color(display-p3 0.9098 1.0000 0.2275); }
-    html[data-pal="earth"] .collage a.a12 { --sk-bg: color(display-p3 1.0000 0.5412 0.8471); --sk-ink: color(display-p3 0.6353 0.2941 0.1647); }
+    html[data-pal="earth"] .collage a.a12 { --sk-bg: color(display-p3 1.0000 0.5412 0.8471); --sk-ink: color(display-p3 0.1843 0.3569 1.0000); }
+    html[data-pal="earth"] .collage a.a13 { --sk-bg: color(display-p3 0.1843 0.3569 1.0000); --sk-ink: color(display-p3 1.0000 0.5412 0.8471); }
   }
   html[data-skin] .collage a { isolation: isolate; --sk-w: clamp(5px, 0.55vw, 9px); }
   html[data-skin] .collage a::before, html[data-skin] .collage a::after {
@@ -929,9 +927,9 @@ ease;
   html[data-skin="fill"] .collage a img:not(.hover), html[data-skin="both"] .collage a img:not(.hover) { filter: var(--sk-f); }
   /* hover / the phone's middle tile: background and ink trade places; the regular image stays */
   html[data-skin="fill"] .collage a:hover::before, html[data-skin="both"] .collage a:hover::before,
-  html[data-skin="fill"] .collage a[data-sk-hot]::before, html[data-skin="both"] .collage a[data-sk-hot]::before { background: var(--sk-ink); }
+  html[data-skin="fill"] .collage a[data-sk-hot]::before, html[data-skin="both"] .collage a[data-sk-hot]::before { background: #FFFFFF /* Nir 12-16: hover = white background, black letters */; }
   html[data-skin="fill"] .collage a:hover img:not(.hover), html[data-skin="both"] .collage a:hover img:not(.hover),
-  html[data-skin="fill"] .collage a[data-sk-hot] img:not(.hover), html[data-skin="both"] .collage a[data-sk-hot] img:not(.hover) { filter: var(--sk-fh); opacity: 1; }
+  html[data-skin="fill"] .collage a[data-sk-hot] img:not(.hover), html[data-skin="both"] .collage a[data-sk-hot] img:not(.hover) { filter: url(#sk-ink-K); opacity: 1; }
   html[data-skin="fill"] .collage a img.hover, html[data-skin="both"] .collage a img.hover { visibility: hidden; }
   /* outline ring, on top of the image, inside the tile's own edge (so the black gutters stay as they are) */
   html[data-skin="outline"] .collage a::after, html[data-skin="both"] .collage a::after {
@@ -946,10 +944,23 @@ ease;
        desktop collage offsets (.a1 top: 23.8% etc.) from applying, so nothing moves */
     html[data-skin] .collage a { position: relative !important; top: auto; left: auto; }
   }
+  /* Nir 12-16: phone colors differ from desktop (hamra palette) */
+  @media (max-width: 768px) {
+    html[data-pal="earth"] .collage a.a3 { --sk-bg: #A24B2A; --sk-ink: #E8FF3A; --sk-f: url(#sk-ink-Y); --sk-fh: url(#sk-ink-H); }
+    html[data-pal="earth"] .collage a.a11 { --sk-bg: #FF3B21; --sk-ink: #E8FF3A; --sk-f: url(#sk-ink-Y); --sk-fh: url(#sk-ink-R); }
+    html[data-pal="earth"] .collage a.a10 { --sk-bg: #FF3B21; --sk-ink: #E8FF3A; --sk-f: url(#sk-ink-Y); --sk-fh: url(#sk-ink-R); }
+    html[data-pal="earth"] .collage a.a8 { --sk-bg: #E8FF3A; --sk-ink: #A24B2A; --sk-f: url(#sk-ink-H); --sk-fh: url(#sk-ink-Y); }
+    @supports (color: color(display-p3 1 1 1)) {
+      html[data-pal="earth"] .collage a.a3 { --sk-bg: color(display-p3 0.6353 0.2941 0.1647); --sk-ink: color(display-p3 0.9098 1.0000 0.2275); }
+      html[data-pal="earth"] .collage a.a11 { --sk-bg: color(display-p3 1.0000 0.2314 0.1294); --sk-ink: color(display-p3 0.9098 1.0000 0.2275); }
+      html[data-pal="earth"] .collage a.a10 { --sk-bg: color(display-p3 1.0000 0.2314 0.1294); --sk-ink: color(display-p3 0.9098 1.0000 0.2275); }
+      html[data-pal="earth"] .collage a.a8 { --sk-bg: color(display-p3 0.9098 1.0000 0.2275); --sk-ink: color(display-p3 0.6353 0.2941 0.1647); }
+    }
+  }
 </style>
 </head>
 <body class="homepage-page nt-sale-page">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sk-ink-Y" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.9098  0 0 0 0 1.0000  0 0 0 0 0.2275  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-R" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1.0000  0 0 0 0 0.2314  0 0 0 0 0.1294  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-G" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1216  0 0 0 0 0.8392  0 0 0 0 0.4157  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-B" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1843  0 0 0 0 0.3569  0 0 0 0 1.0000  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-P" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1.0000  0 0 0 0 0.5412  0 0 0 0 0.8471  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-V" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.2275  0 0 0 0 0.0588  0 0 0 0 0.6196  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-O" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.4863  0 0 0 0 0.5412  0 0 0 0 0.1804  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-H" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.6353  0 0 0 0 0.2941  0 0 0 0 0.1647  -0.2126 -0.7152 -0.0722 1 0"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="sk-ink-K" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2976 -1.0013 -0.1011 1.3 0"/></filter><filter id="sk-ink-Y" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.9098  0 0 0 0 1.0000  0 0 0 0 0.2275  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-R" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1.0000  0 0 0 0 0.2314  0 0 0 0 0.1294  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-G" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1216  0 0 0 0 0.8392  0 0 0 0 0.4157  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-B" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.1843  0 0 0 0 0.3569  0 0 0 0 1.0000  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-P" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1.0000  0 0 0 0 0.5412  0 0 0 0 0.8471  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-V" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.2275  0 0 0 0 0.0588  0 0 0 0 0.6196  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-O" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.4863  0 0 0 0 0.5412  0 0 0 0 0.1804  -0.2126 -0.7152 -0.0722 1 0"/></filter><filter id="sk-ink-H" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.6353  0 0 0 0 0.2941  0 0 0 0 0.1647  -0.2126 -0.7152 -0.0722 1 0"/></filter></svg>
 
   <!-- SEO: Semantic H1 for Google (visually hidden, design unchanged) -->
   <h1 class="sr-only">Nomad Type — Independent Multilingual Type Foundry designing Arabic, Hebrew, and Latin typefaces</h1>
@@ -1037,6 +1048,11 @@ ease;
           <img src="assets/homepage/a6.png" alt="Yeffe Nefesh — Hebrew display typeface specimen" />
           <img src="assets/homepage/a6-hover.png" class="hover" alt="Yeffe Nefesh hover specimen" />
           <span class="sr-only"><h2>Yeffe Nefesh</h2> — Hebrew display typeface</span>
+        </a>
+        <a href="techno" class="a13" aria-label="Techno — Hebrew and Latin display typeface by Ilya Yasinov">
+          <img src="assets/homepage/a13.png" alt="Techno טכנו — Hebrew and Latin display typeface specimen" />
+          <img src="assets/homepage/a13-hover.png" class="hover" alt="Techno hover specimen" />
+          <span class="sr-only"><h2>Techno טכנו</h2> — Hebrew and Latin display typeface</span>
         </a>
         <a href="dolomit" class="a12" aria-label="Dolomit — Hebrew display typeface by Liad Shadmi">
           <img src="assets/homepage/dolomit-home/a12.png" alt="Dolomit — Hebrew display typeface specimen" />
@@ -1280,7 +1296,8 @@ ease;
           'a9': 1.6,  // Dear AI
           'a10': 1.1, // Middle East
           'a11': 1,  // Sugar (note: a10 is actually Sugar, a11 Middle East)
-          'a12': 0.9 // Dolomit
+          'a12': 1.3, // Dolomit (Nir 11-27: rises faster, clears Sugar below)
+          'a13': 0.7  // Techno (Nir 11-27: rises slower)
         };
         
         // Apply parallax to each image by its class
@@ -1554,7 +1571,7 @@ ease;
 </a>
 <script>
   // TODO Nir: bar and badge wording not approved yet ('50% off' is a placeholder).
-  const SALE = { on: true, percent: 50, label: 'NEW!', barLabel: '50% off', badgeText: '50% off ', endsOn: '', gap: 10, ilLive: false,
+  const SALE = { on: true, percent: 50, label: 'NEW!', barLabel: 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com', badgeText: '50% off ', endsOn: '', gap: 10, ilLive: false,
     // Before launch the bar teases instead of selling, and nothing on this page
     // links through to /dolomit. Set teaser:false on launch day and the offer wording
     // and the links all come back.
@@ -1612,7 +1629,8 @@ ease;
     // Between repeats: just air, twice the gap. Nir's call: the wide space does the
     // separating on its own, no dash needed. The en dash inside the sentence stays.
     const air = ' '.repeat(SALE.gap || 8);
-    const unit = sentence + air + air;
+    // Nir 12-16: one continuous loop, an arrow between every part and no extra air between repeats
+    const unit = sentence + ' \u2192 ';
 
     // ---- the rotating badge ------------------------------------------------
     function buildBadge() {
@@ -1685,7 +1703,7 @@ ease;
       );
     }
 
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    (document.fonts ? document.fonts.load('38px "Safra Sans Condensed"').then(function(){return document.fonts.load('24px "Safra Sans Condensed"');}).then(function () { return document.fonts.ready; }) : Promise.resolve()).then(function () {
       build();
       let t;
       window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 200); });
@@ -1719,5 +1737,6 @@ ease;
   });
 })();
 </script>
+<script>if (new URLSearchParams(location.search).get("edit") === "1") { var s = document.createElement("script"); s.src = "sale-demo-editor.js?v=" + Date.now(); document.body.appendChild(s); }</script>
 </body>
 </html>
