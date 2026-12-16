@@ -107,13 +107,14 @@
       var svg = document.createElementNS(NS, 'svg'), disc = document.createElementNS(NS, 'circle'), g = document.createElementNS(NS, 'g');
       var path = document.createElementNS(NS, 'path'), text = document.createElementNS(NS, 'text'), tp = document.createElementNS(NS, 'textPath');
       g.setAttribute('class', 'ntys-spin'); path.setAttribute('id', 'ntysPath'); path.setAttribute('fill', 'none');
-      tp.setAttribute('href', '#ntysPath'); tp.textContent = unit; text.setAttribute('xml:space', 'preserve');
+      var badgeUnit = 'END OF YEAR SALE \u2192 50% OFF \u2192 '; // Nir 12-16: no web address on the badge
+      tp.setAttribute('href', '#ntysPath'); tp.textContent = badgeUnit; text.setAttribute('xml:space', 'preserve');
       text.appendChild(tp); g.appendChild(path); g.appendChild(text); svg.appendChild(disc); svg.appendChild(g); box.appendChild(svg);
       document.body.appendChild(box);
       function drawBadge() {
         var ruler = document.createElement('span');
         ruler.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-family:"Safra Sans Condensed",sans-serif;font-size:18px;letter-spacing:.02em;';
-        ruler.textContent = unit; document.body.appendChild(ruler);
+        ruler.textContent = badgeUnit; document.body.appendChild(ruler);
         var w = ruler.getBoundingClientRect().width; ruler.remove();
         var rT = w / (2 * Math.PI), R = rT + 20, size = Math.ceil(2 * R), c = size / 2;
         svg.setAttribute('width', size); svg.setAttribute('height', size); svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
