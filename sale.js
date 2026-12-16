@@ -6,7 +6,7 @@
 // Test without switching: add ?sale=1 to any font page URL (?sale=0 forces it off).
 (function () {
   if (window.__ntSaleLoaded) return; window.__ntSaleLoaded = true;
-  var SALE_SKIN_ON = false;
+  var SALE_SKIN_ON = true; // ON since 16.12.2026 (Nir). Set false to end the sale.
   var q = new URLSearchParams(location.search).get('sale');
   if (q === '1') SALE_SKIN_ON = true;
   if (q === '0') SALE_SKIN_ON = false;
