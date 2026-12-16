@@ -2101,7 +2101,8 @@
         return;
       }
 
-      const url = checkoutUrlFor(fonts, format, tier);
+      // Israel takes several single styles in one order (Nir 12-16); Stripe still needs one style or the family
+      const url = checkoutUrlFor(fonts, format, tier) || (IL && fonts.kind !== 'family' && fonts.styles.length > 1 ? 'il-multi' : null);
 
       if (hasApp) {
         priceEl.innerHTML = 'from ' + priceHTML(base);
@@ -2231,11 +2232,12 @@
       const uses = selectedUses();
       const tier = selectedTier();
       const format = formatFromUses(uses);
-      const key = checkoutKey(fonts, format, tier);
+      const multi = fonts.kind !== 'family' && fonts.styles.length > 1;
+      const key = checkoutKey(fonts, format, tier) || (multi && format ? fonts.styles.join(',') + '|' + format + '|' + tier : null);
       if (!key) return null;
       const style = key.split('|')[0];
       const base = basePrice(fonts, format, tier);
-      const styleLabel = style === 'entire' ? 'Dolomit Full Family (2)' : STYLE_LABELS[style];
+      const styleLabel = style === 'entire' ? 'Dolomit Full Family (2)' : STYLE_LABELS[style] || fonts.styles.map(s => STYLE_LABELS[s]).join(' + ');
       return {
         style, format, tier, base, hasApp: uses.includes('App'),
         desc: styleLabel + ' · ' + FORMAT_LABELS[format] + ' · ' + TIER_SHORT[tier]
