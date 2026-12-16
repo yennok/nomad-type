@@ -87,7 +87,7 @@
   function addBar() {
     var Y = '#E8FF3A';
     var css =
-      '@font-face{font-family:"Safra Sans Condensed";src:url("/fonts/SafraSansCondensed-sale-bar.woff2?v=2") format("woff2");font-display:block}' +
+      '@font-face{font-family:"Safra Sans Condensed";src:url("/fonts/SafraSansCondensed-sale-bar.woff2?v=3") format("woff2");font-display:block}' +
       'body.nt-ysale{--nt-sale-h:66px;padding-bottom:var(--nt-sale-h)}' +
       '.ntys-bar{position:fixed;left:0;right:0;bottom:0;height:var(--nt-sale-h);z-index:1001;background:' + Y + ';overflow:hidden}' +
       '@supports (color: color(display-p3 1 1 1)){.ntys-bar{background:color(display-p3 0.9098 1 0.2275)}}' +
@@ -110,6 +110,9 @@
         'body.nt-ysale .cover-header{height:calc(100vh - 40px - var(--nt-sale-h) - var(--nt-buttons-h,70px));height:calc(var(--vh,1vh)*100 - 40px - var(--nt-sale-h) - var(--nt-buttons-h,70px))}' +
       '}' +
       '@media (max-width:480px){body.nt-ysale .cover-header{height:calc(100vh - 20px - var(--nt-sale-h));height:calc(var(--vh,1vh)*100 - 106px - var(--nt-sale-h))}}';
+    // Price tag in the Buy panel (Nir 12-16): the same yellow tag on every font page, set in Safra Sans Condensed
+    css += 'body .ssv2-sale-tag, body .nt-sale-tag{background:' + Y + '!important;color:#000!important;font-family:"Safra Sans Condensed",sans-serif!important;font-size:17px!important;letter-spacing:.02em!important;text-transform:uppercase!important;padding:3px 8px 1px!important;margin-left:8px!important;line-height:1!important;display:inline-block!important;vertical-align:middle!important;white-space:nowrap}' +
+      '@supports (color: color(display-p3 1 1 1)){body .ssv2-sale-tag, body .nt-sale-tag{background:color(display-p3 0.9098 1 0.2275)!important}}';
     var s = document.createElement('style'); s.id = 'ntYSaleBarCss'; s.textContent = css; document.head.appendChild(s);
     function build() {
       // The homepage keeps its own bar. Techno and Dolomit also carry an old bar in their markup, which their own
