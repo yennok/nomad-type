@@ -52,17 +52,25 @@
 {
   const COLORS = { pink:'FF8AD8', red:'FF3B21', yellow:'E8FF3A', olive:'7C8A2E', blue:'2F5BFF', hamra:'A24B2A', violet:'3A0F9E', green:'1FD66A', white:'FFFFFF', black:'000000' };
   // same defaults as header.js PAIRS (desktop pairs of the sale homepage tiles)
-  const FONTS = [
-    ['kaldanit','Kaldanit','pink','hamra'], ['safra','Safra','red','yellow'], ['kilo-text','Kilo Text','yellow','hamra'],
-    ['spitz','Romanisch Spitz','olive','yellow'], ['the-bizarre','The Bizarre','blue','yellow'], ['yeffe','Yeffe Nefesh','olive','yellow'],
-    ['kilo-display','Kilo Display','blue','yellow'], ['werd','Werd','hamra','yellow'], ['dear-ai','Dear AI','hamra','yellow'],
-    ['sugar','Sugar','yellow','red'], ['middle-east','Middle East','red','yellow'], ['dolomit','Dolomit','pink','blue']
+  const FONTS = [ // Nir's picks 16.12 are the defaults now
+    ['kaldanit','Kaldanit','pink','hamra','blue'],
+    ['safra','Safra','red','yellow','blue'],
+    ['kilo-text','Kilo Text','blue','white','pink'],
+    ['spitz','Romanisch Spitz','olive','yellow','red'],
+    ['the-bizarre','The Bizarre','hamra','yellow','olive'],
+    ['yeffe','Yeffe Nefesh','olive','yellow','pink'],
+    ['kilo-display','Kilo Display','blue','yellow','pink'],
+    ['werd','Werd','blue','yellow','red'],
+    ['dear-ai','Dear AI','olive','yellow','pink'],
+    ['sugar','Sugar','red','yellow','pink'],
+    ['middle-east','Middle East','yellow','blue','red'],
+    ['dolomit','Dolomit','pink','blue','red']
   ];
-  const KEY = 'sale-colors-v1';
+  const KEY = 'sale-colors-v2';
   let state = {}; try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const lum = h => { const r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16); return .2126*r + .7152*g + .0722*b; };
-  const cur = slug => { const f = FONTS.find(x => x[0] === slug); const s = state[slug] || {}; return { bg: s.bg || f[2], ink: s.ink || f[3], accent: s.accent || '' }; };
+  const cur = slug => { const f = FONTS.find(x => x[0] === slug); const s = state[slug] || {}; return { bg: s.bg || f[2], ink: s.ink || f[3], accent: (s.accent !== undefined ? s.accent : f[4]) || '' }; };
   const accentOf = c => c.accent ? COLORS[c.accent] : (lum(COLORS[c.bg]) <= lum(COLORS[c.ink]) ? COLORS[c.bg] : COLORS[c.ink]);
   const src = slug => { const c = cur(slug); return slug + '.html?sale=1&sk=' + COLORS[c.bg] + '.' + COLORS[c.ink] + '.' + accentOf(c); };
   const list = document.getElementById('list');

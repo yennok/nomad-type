@@ -10,21 +10,22 @@
   if (!SALE_SKIN_ON) return;
   // Store pages read this: sale price in the Buy panel + SALE50 sent to Stripe (EUR and ILS)
   window.NT_SALE = { on: true, percent: 50, promoCode: 'SALE50', ilLive: true }; // ilLive: Israeli checkout worker has the fonts in SALE_FONTS
-  // body class -> [cover background, cover letters], same pairs as the homepage tiles (desktop)
+  // body class -> [cover background, cover letters, accent]. Nir's picks from the sale-colors page, 16.12.2026
+  // (the sale homepage keeps its own tile colors; these are the font pages only)
   var PAIRS = {
-    'kaldanit-page':     ['#FF8AD8', '#A24B2A'], // a1
-    'safra-page':        ['#FF3B21', '#E8FF3A'], // a2
-    'kilo-page':         ['#E8FF3A', '#A24B2A'], // a3 Kilo Text
-    'spitz-page':        ['#7C8A2E', '#E8FF3A'], // a4
-    'bizarre-page':      ['#2F5BFF', '#E8FF3A'], // a5
-    'yeffe-page':        ['#7C8A2E', '#E8FF3A'], // a6
-    'kilo-display-page': ['#2F5BFF', '#E8FF3A'], // a7
-    'werd-page':         ['#A24B2A', '#E8FF3A'], // a8
-    'dear-ai-page':      ['#A24B2A', '#E8FF3A'], // a9
-    'sugar-page':        ['#E8FF3A', '#FF3B21'], // a10
-    'middle-east-page':  ['#FF3B21', '#E8FF3A'], // a11
-    'dolomit-page':      ['#FF8AD8', '#2F5BFF']  // a12
-    // Techno (a13) keeps its own two-color system for now.
+    'kaldanit-page':     ['#FF8AD8', '#A24B2A', '#2F5BFF'], // pink / hamra / blue
+    'safra-page':        ['#FF3B21', '#E8FF3A', '#2F5BFF'], // red / yellow / blue
+    'kilo-page':         ['#2F5BFF', '#FFFFFF', '#FF8AD8'], // blue / white / pink
+    'spitz-page':        ['#7C8A2E', '#E8FF3A', '#FF3B21'], // olive / yellow / red
+    'bizarre-page':      ['#A24B2A', '#E8FF3A', '#7C8A2E'], // hamra / yellow / olive
+    'yeffe-page':        ['#7C8A2E', '#E8FF3A', '#FF8AD8'], // olive / yellow / pink
+    'kilo-display-page': ['#2F5BFF', '#E8FF3A', '#FF8AD8'], // blue / yellow / pink
+    'werd-page':         ['#2F5BFF', '#E8FF3A', '#FF3B21'], // blue / yellow / red
+    'dear-ai-page':      ['#7C8A2E', '#E8FF3A', '#FF8AD8'], // olive / yellow / pink
+    'sugar-page':        ['#FF3B21', '#E8FF3A', '#FF8AD8'], // red / yellow / pink
+    'middle-east-page':  ['#E8FF3A', '#2F5BFF', '#FF3B21'], // yellow / blue / red
+    'dolomit-page':      ['#FF8AD8', '#2F5BFF', '#FF3B21'] // pink / blue / red
+    // Techno keeps its own two-color system.
   };
   function apply() {
     var b = document.body; if (!b) return;
