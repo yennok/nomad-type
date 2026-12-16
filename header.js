@@ -107,7 +107,7 @@
       var svg = document.createElementNS(NS, 'svg'), disc = document.createElementNS(NS, 'circle'), g = document.createElementNS(NS, 'g');
       var path = document.createElementNS(NS, 'path'), text = document.createElementNS(NS, 'text'), tp = document.createElementNS(NS, 'textPath');
       g.setAttribute('class', 'ntys-spin'); path.setAttribute('id', 'ntysPath'); path.setAttribute('fill', 'none');
-      var badgeUnit = 'END OF YEAR SALE \u2192 50% OFF \u2192 '; // Nir 12-16: no web address on the badge
+      var badgeUnit = 'SALE 50% OFF \u2192 SALE 50% OFF \u2192 '; // Nir 12-16: no web address on the badge
       tp.setAttribute('href', '#ntysPath'); tp.textContent = badgeUnit; text.setAttribute('xml:space', 'preserve');
       text.appendChild(tp); g.appendChild(path); g.appendChild(text); svg.appendChild(disc); svg.appendChild(g); box.appendChild(svg);
       document.body.appendChild(box);
