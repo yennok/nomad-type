@@ -43,8 +43,28 @@
         document.head.appendChild(s);
       }
       addBar();
+      addNote(k);
       return;
     }
+  }
+  // Update notes (Nir 12-16, Figma section 'Update stickers'): a white circle with black condensed type,
+  // bottom-left corner of the cover. Same size as the phone sale badge (its diameter is copied into --ntys-d), same type size.
+  var NOTES = { 'safra-page': ['NEW', 'VERSION', 'OUT'], 'middle-east-page': ['BOLD', 'COMING', 'SOON'] };
+  function addNote(k) {
+    var lines = NOTES[k]; if (!lines) return;
+    var s = document.createElement('style'); s.id = 'ntysNoteCss';
+    s.textContent = '.ntys-note{position:absolute;left:22px;bottom:24px;z-index:5;width:var(--ntys-d,104px);height:var(--ntys-d,104px);border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Safra Sans Condensed",sans-serif;font-size:27px;line-height:.9;letter-spacing:.01em;pointer-events:none}' +
+      '.ntys-note span{display:block;position:relative;top:.04em}' +
+      '@media (max-width:768px){.ntys-note{left:9px;bottom:10px}}';
+    document.head.appendChild(s);
+    function put() {
+      var h = document.querySelector('.cover-header'); if (!h || document.getElementById('ntysNote')) return;
+      var n = document.createElement('div'); n.className = 'ntys-note'; n.id = 'ntysNote'; n.setAttribute('aria-label', lines.join(' '));
+      var sp = document.createElement('span'); sp.innerHTML = lines.join('<br>'); n.appendChild(sp); h.appendChild(n);
+    }
+    // The cover is built by the page after this runs (and may be rebuilt), so keep checking for a few seconds.
+    var tries = 0, iv = setInterval(function () { put(); if (++tries > 40) clearInterval(iv); }, 250);
+    put();
   }
   // The yellow sale bar, same as the sale homepage: Safra Sans Condensed, one continuous loop.
   // Desktop: bottom of the screen, 66px. Phone: bottom too, 40px, under the Trial/Buy buttons.
@@ -52,7 +72,7 @@
   function addBar() {
     var Y = '#E8FF3A';
     var css =
-      '@font-face{font-family:"Safra Sans Condensed";src:url("fonts/SafraSansCondensed-sale-bar.woff2?v=1") format("woff2");font-display:block}' +
+      '@font-face{font-family:"Safra Sans Condensed";src:url("fonts/SafraSansCondensed-sale-bar.woff2?v=2") format("woff2");font-display:block}' +
       'body.nt-ysale{--nt-sale-h:66px;padding-bottom:var(--nt-sale-h)}' +
       '.ntys-bar{position:fixed;left:0;right:0;bottom:0;height:var(--nt-sale-h);z-index:1001;background:' + Y + ';overflow:hidden}' +
       '@supports (color: color(display-p3 1 1 1)){.ntys-bar{background:color(display-p3 0.9098 1 0.2275)}}' +
@@ -122,6 +142,7 @@
         svg.setAttribute('width', size); svg.setAttribute('height', size); svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
         disc.setAttribute('cx', c); disc.setAttribute('cy', c); disc.setAttribute('r', R);
         path.setAttribute('d', 'M ' + c + ' ' + (c - rT) + ' a ' + rT + ' ' + rT + ' 0 1 1 -0.01 0');
+        document.body.style.setProperty('--ntys-d', (2 * R) + 'px'); // update-note circle = sale badge size
       }
       ready.then(drawBadge);
     }
