@@ -755,7 +755,7 @@ ease;
   .nt-badge svg { display: block; overflow: visible; }
   .nt-badge .nt-badge-disc { fill: #E8FF3A; }
   .nt-badge .nt-badge-text {
-    fill: #000; font-family: "Safra Mono", monospace; font-size: 14px; letter-spacing: 0;
+    fill: #000; font-family: "Safra Sans Condensed", sans-serif; font-size: 18px; letter-spacing: 0.02em;
   }
   .nt-badge-spin { transform-origin: 50% 50%; animation: ntBadgeSpin 12s linear infinite; }
   @keyframes ntBadgeSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -764,10 +764,10 @@ ease;
   @media (max-width: 768px) {
     /* The badge replaces the bar on phones, so there is no top bar to make room for.
        Zeroing its height undoes the whole top-bar treatment in one line. */
-    /* Nir 12-16: phones show the bar too (top of the screen, rules below), not the badge */
-    body.nt-sale-page { --nt-sale-h: 40px; }
-    body.nt-sale-page .nt-badge { display: none !important; }
-    .nt-sale-bar span { font-size: 24px !important; }
+    /* Nir 12-16: phones show the round badge again (the bar didn't work on phones), now in Safra Sans Condensed */
+    body.nt-sale-page { --nt-sale-h: 0px; }
+    body.nt-sale-page .nt-sale-bar { display: none; }
+    body.nt-sale-page .nt-badge { display: block; }
   }
 
   @media (max-width: 768px) {
@@ -1571,7 +1571,7 @@ ease;
 </a>
 <script>
   // TODO Nir: bar and badge wording not approved yet ('50% off' is a placeholder).
-  const SALE = { on: true, percent: 50, label: 'NEW!', barLabel: 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com', badgeText: '50% off ', endsOn: '', gap: 10, ilLive: false,
+  const SALE = { on: true, percent: 50, label: 'NEW!', barLabel: 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com', badgeText: 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com \u2192 ', endsOn: '', gap: 10, ilLive: false,
     // Before launch the bar teases instead of selling, and nothing on this page
     // links through to /dolomit. Set teaser:false on launch day and the offer wording
     // and the links all come back.
@@ -1646,7 +1646,7 @@ ease;
 
       const ruler = document.createElement('span');
       ruler.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;' +
-        'font-family:"Safra Mono",monospace;font-size:14px;letter-spacing:0;';
+        'font-family:"Safra Sans Condensed",sans-serif;font-size:18px;letter-spacing:0.02em;';
       ruler.textContent = words;
       document.body.appendChild(ruler);
       const textWidth = ruler.getBoundingClientRect().width;

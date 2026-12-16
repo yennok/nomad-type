@@ -58,11 +58,18 @@
       '.ntys-track span{font-family:"Safra Sans Condensed",sans-serif;font-size:38px;letter-spacing:.02em;color:#000;white-space:pre;position:relative;top:-.08em;flex:none;max-width:none!important;width:auto!important}' +
       'body.nt-ysale .cover-header{height:calc(100vh - 120px - var(--nt-sale-h));height:calc(var(--vh,1vh)*100 - 120px - var(--nt-sale-h))}' +
       'body.nt-ysale .cover-buttons:not(.sticky){bottom:calc(29px + var(--nt-sale-h))}' +
+      '.ntys-badge{position:fixed;right:27px;bottom:98px;z-index:1001;display:none;pointer-events:none}' +
+      '.ntys-badge svg{display:block;overflow:visible}.ntys-badge circle{fill:' + Y + '}' +
+      '@supports (color: color(display-p3 1 1 1)){.ntys-badge circle{fill:color(display-p3 0.9098 1 0.2275)}}' +
+      '.ntys-badge text{fill:#000;font-family:"Safra Sans Condensed",sans-serif;font-size:18px;letter-spacing:.02em}' +
+      '.ntys-spin{transform-origin:50% 50%;animation:ntysSpin 12s linear infinite}' +
+      '@keyframes ntysSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}' +
+      '@media (prefers-reduced-motion: reduce){.ntys-spin{animation:none}}' +
       '@media (max-width:768px){' +
-        // Phone (Nir 12-16): the bar at the very bottom, the Trial/Buy buttons sit right above it
-        'body.nt-ysale{--nt-sale-h:40px;padding-bottom:calc(var(--nt-buttons-h,70px) + var(--nt-sale-h))}' +
-        '.ntys-track span{font-size:24px}' +
-        'body.nt-ysale .cover-buttons{bottom:var(--nt-sale-h)!important}' +
+        // Phone (Nir 12-16): no bar; the round spinning badge instead, in Safra Sans Condensed
+        'body.nt-ysale{--nt-sale-h:0px;padding-bottom:var(--nt-buttons-h,70px)}' +
+        '.ntys-bar{display:none}.ntys-badge{display:block}' +
+        'body.nt-ysale .cover-buttons{bottom:0!important}' +
         'body.nt-ysale .cover-header{height:calc(100vh - 40px - var(--nt-sale-h) - var(--nt-buttons-h,70px));height:calc(var(--vh,1vh)*100 - 40px - var(--nt-sale-h) - var(--nt-buttons-h,70px))}' +
       '}' +
       '@media (max-width:480px){body.nt-ysale .cover-header{height:calc(100vh - 20px - var(--nt-sale-h));height:calc(var(--vh,1vh)*100 - 106px - var(--nt-sale-h))}}';
@@ -94,6 +101,26 @@
         if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) requestAnimationFrame(step);
       });
       window.addEventListener('resize', function () { measure(); });
+      // Phone badge: the sentence wraps the circle exactly once (r = text width / 2pi), like the homepage badge
+      var NS = 'http://www.w3.org/2000/svg';
+      var box = document.createElement('div'); box.className = 'ntys-badge'; box.setAttribute('aria-hidden', 'true');
+      var svg = document.createElementNS(NS, 'svg'), disc = document.createElementNS(NS, 'circle'), g = document.createElementNS(NS, 'g');
+      var path = document.createElementNS(NS, 'path'), text = document.createElementNS(NS, 'text'), tp = document.createElementNS(NS, 'textPath');
+      g.setAttribute('class', 'ntys-spin'); path.setAttribute('id', 'ntysPath'); path.setAttribute('fill', 'none');
+      tp.setAttribute('href', '#ntysPath'); tp.textContent = unit; text.setAttribute('xml:space', 'preserve');
+      text.appendChild(tp); g.appendChild(path); g.appendChild(text); svg.appendChild(disc); svg.appendChild(g); box.appendChild(svg);
+      document.body.appendChild(box);
+      function drawBadge() {
+        var ruler = document.createElement('span');
+        ruler.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-family:"Safra Sans Condensed",sans-serif;font-size:18px;letter-spacing:.02em;';
+        ruler.textContent = unit; document.body.appendChild(ruler);
+        var w = ruler.getBoundingClientRect().width; ruler.remove();
+        var rT = w / (2 * Math.PI), R = rT + 20, size = Math.ceil(2 * R), c = size / 2;
+        svg.setAttribute('width', size); svg.setAttribute('height', size); svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+        disc.setAttribute('cx', c); disc.setAttribute('cy', c); disc.setAttribute('r', R);
+        path.setAttribute('d', 'M ' + c + ' ' + (c - rT) + ' a ' + rT + ' ' + rT + ' 0 1 1 -0.01 0');
+      }
+      ready.then(drawBadge);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   }
