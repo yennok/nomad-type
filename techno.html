@@ -1955,7 +1955,10 @@ the end of the page. -->
       } catch (e) { return false; }
     })();
 
-    const SALE_BASE = { on: true, percent: 50, label: 'NEW!', barLabel: 'Techno Launch Offer', badgeText: 'NEW! Techno 50% off ', endsOn: '', gap: 10, promoCode: 'TECHNO50', ilLive: true };
+    // Techno's launch offer ends with the year-end sale: 1.1.2027 01:00 Swiss time = 00:00 UTC (Nir 12-16). ?now=... previews.
+    const TECHNO_END = Date.UTC(2027, 0, 1, 0, 0, 0);
+    const TECHNO_NOW = (function () { const t = Date.parse(new URLSearchParams(location.search).get('now') || ''); return isNaN(t) ? Date.now() : t; })();
+    const SALE_BASE = { on: TECHNO_NOW < TECHNO_END, percent: 50, label: 'NEW!', barLabel: 'Techno Launch Offer', badgeText: 'NEW! Techno 50% off ', endsOn: '', gap: 10, promoCode: 'TECHNO50', ilLive: true };
     // Year-end sale (Nir 12-16): when header.js turns the sale on, Techno shows the shared yellow bar and badge
     // instead of its own launch bar. Prices and TECHNO50 stay as they are (already 50%).
     const SALE = (window.NT_SALE && window.NT_SALE.on) ? Object.assign({}, SALE_BASE, { bar: false }) : SALE_BASE;

@@ -1,0 +1,38 @@
+# Ends the year-end sale on 1.1.2027 at 01:02 Swiss time (00:02 UTC). Built 16.12.2026 for Nir.
+# The pages already hide the sale by themselves at 01:00 (time check in sale.js and index.html);
+# this job cleans up the files: old homepage back, share image back, switch off, then deletes itself.
+# Run it early by hand from the Actions tab ("Run workflow") if the sale should end sooner.
+name: End year-end sale
+on:
+  schedule:
+    - cron: '2 0 1 1 *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  end:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Not before 1.1.2027 (unless started by hand)
+        run: |
+          if [ "$(date -u +%Y%m%d)" -lt 20270101 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then echo "too early"; exit 1; fi
+      - name: Homepage back, share image back, switch off
+        run: |
+          git show e363524^:index.html > index.html
+          # Techno's launch offer ends too (Nir 12-16): its bar on the old homepage and its sale on the Techno page go off
+          sed -i 's#  const SALE = { on: true, percent: 50, label: .NEW!., barLabel: .Techno Launch Offer.#  const SALE = { on: false, percent: 50, label: \x27NEW!\x27, barLabel: \x27Techno Launch Offer\x27#' index.html
+          sed -i 's#const SALE_BASE = { on: TECHNO_NOW < TECHNO_END,#const SALE_BASE = { on: false,#' techno.html
+          grep -q "const SALE = { on: false" index.html
+          sed -i 's#^  var SALE_SKIN_ON = true;.*#  var SALE_SKIN_ON = false; // year-end sale ended 1.1.2027#' sale.js
+          for f in $(git grep -l 'featured_image-sale.png' -- '*.html'); do sed -i 's#featured_image-sale\.png#featured_image.png#g' "$f"; done
+          git rm -q .github/workflows/end-year-end-sale.yml
+      - name: Commit and push
+        run: |
+          git config user.name "nomad-type-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Year-end sale ended (automatic, 1.1.2027 01:02 CH)"
+          git push
