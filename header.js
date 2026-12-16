@@ -77,7 +77,7 @@
       '.ntys-bar{position:fixed;left:0;right:0;bottom:0;height:var(--nt-sale-h);z-index:1001;background:' + Y + ';overflow:hidden}' +
       '@supports (color: color(display-p3 1 1 1)){.ntys-bar{background:color(display-p3 0.9098 1 0.2275)}}' +
       '.ntys-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;width:max-content!important;max-width:none!important;will-change:transform}' +
-      '.ntys-track span{font-family:"Safra Sans Condensed",sans-serif;font-size:38px;letter-spacing:.02em;color:#000;white-space:pre;position:relative;top:-.08em;flex:none;max-width:none!important;width:auto!important}' +
+      '.ntys-track span{font-family:"Safra Sans Condensed",sans-serif;font-size:38px;letter-spacing:.02em;color:#000;white-space:pre;position:relative;top:-.04em;flex:none;max-width:none!important;width:auto!important}' +
       'body.nt-ysale .cover-header{height:calc(100vh - 120px - var(--nt-sale-h));height:calc(var(--vh,1vh)*100 - 120px - var(--nt-sale-h))}' +
       'body.nt-ysale .cover-buttons:not(.sticky){bottom:calc(29px + var(--nt-sale-h))}' +
       '.ntys-badge{position:fixed;right:27px;bottom:98px;z-index:1001;display:none;pointer-events:none}' +
