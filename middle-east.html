@@ -1496,6 +1496,12 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
         desktop: { individual: 100, studio: 160, company: 400 },
         web:     { individual: 150, studio: 240, company: 600 },
         bundle:  { individual: 200, studio: 320, company: 800 }
+      },
+      // Regular + Bold (pre-order): the site's 2-weight rule, 10% below both singles
+      family: {
+        desktop: { individual: 180, studio: 280, company: 720 },
+        web:     { individual: 270, studio: 420, company: 1080 },
+        bundle:  { individual: 360, studio: 560, company: 1440 }
       }
     };
 
@@ -1520,6 +1526,11 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
         desktop: { individual: 350, studio: 560,  company: 1400 },
         web:     { individual: 520, studio: 840,  company: 2100 },
         bundle:  { individual: 700, studio: 1120, company: 2800 }
+      },
+      family: { // = prices-ils.json (EUR x 3.5, rounded to 10)
+        desktop: { individual: 630, studio: 980, company: 2520 },
+        web:     { individual: 940, studio: 1470, company: 3780 },
+        bundle:  { individual: 1260, studio: 1960, company: 5040 }
       }
     };
     const IL_CHECKOUT = 'https://nomad-type-il-checkout.shiny-butterfly-7ed8.workers.dev/il-checkout';
@@ -1544,6 +1555,25 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
       'single|bundle|individual': 'https://buy.stripe.com/eVq9AU03j2bK8X2dGZ8N21h',
       'single|bundle|studio': 'https://buy.stripe.com/dRm7sM9DT2bK2yE0Ud8N21i',
       'single|bundle|company': 'https://buy.stripe.com/14A28sbM19Ec7SY32l8N21j',
+      // Bold + Family on pre-order (Nir 12-16), live only when the sale is switched on (see PREORDER)
+      'bold|desktop|individual': 'https://buy.stripe.com/00w6oIg2heYwa16fP78N31Q',
+      'bold|desktop|studio': 'https://buy.stripe.com/14A9AUbM17w44GM46p8N31R',
+      'bold|desktop|company': 'https://buy.stripe.com/4gMbJ26rH7w45KQeL38N31S',
+      'bold|web|individual': 'https://buy.stripe.com/4gMaEY17n7w44GM0Ud8N31T',
+      'bold|web|studio': 'https://buy.stripe.com/00wfZi3fv8A8a166ex8N31U',
+      'bold|web|company': 'https://buy.stripe.com/7sY7sM6rH2bKehm8mF8N31V',
+      'bold|bundle|individual': 'https://buy.stripe.com/fZudRa4jzeYw1uA1Yh8N31W',
+      'bold|bundle|studio': 'https://buy.stripe.com/3cIcN6g2hcQo3CI8mF8N31X',
+      'bold|bundle|company': 'https://buy.stripe.com/9B6eVecQ5eYwa160Ud8N31Y',
+      'entire|desktop|individual': 'https://buy.stripe.com/3cIeVe5nD17Gddi7iB8N31Z',
+      'entire|desktop|studio': 'https://buy.stripe.com/eVq6oIaHXg2A3CI7iB8N320',
+      'entire|desktop|company': 'https://buy.stripe.com/fZudRa17n9Ecgpu0Ud8N321',
+      'entire|web|individual': 'https://buy.stripe.com/fZu8wQeYdeYw5KQ8mF8N322',
+      'entire|web|studio': 'https://buy.stripe.com/cNifZi03jbMk3CIfP78N323',
+      'entire|web|company': 'https://buy.stripe.com/dRmeVeeYdcQo1uA46p8N324',
+      'entire|bundle|individual': 'https://buy.stripe.com/8x2aEY17n6s02yE7iB8N325',
+      'entire|bundle|studio': 'https://buy.stripe.com/28EbJ23fv8A84GM32l8N326',
+      'entire|bundle|company': 'https://buy.stripe.com/28E9AU8zP8A88X26ex8N327',
     };
 
     function checkoutKey(fonts, format, tier) {
@@ -1565,7 +1595,8 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
     }
 
     const STYLE_LABELS = {
-      'single': 'Middle East'
+      'single': 'Middle East Regular',
+      'bold': 'Middle East Bold (pre-order)'
     };
     const TIER_LABELS = {
       individual: 'Individual · 1 user',
@@ -1593,10 +1624,32 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
     if (!overlay || !form) return;
 
     const fontsBox  = $('ssv2Fonts');
-    const familyCb  = null;                        // single-weight font: no family option
-    const singleCbs = Array.from(fontsBox.querySelectorAll('input[name="family"]'));
+    // Bold on pre-order (Nir 12-16): opens together with the year-end sale switch (header.js NT_SALE).
+    const PREORDER = !!(window.NT_SALE && window.NT_SALE.on);
+    const PREORDER_NOTE = 'Pre-order: Bold reaches you by email by January 7, 2027 at the latest.';
+    if (PREORDER) {
+      const boldCb = fontsBox.querySelector('input[value="bold"]');
+      if (boldCb) {
+        boldCb.disabled = false;
+        const lab = boldCb.closest('label'); lab.classList.remove('ssv2-soon');
+        const tag = lab.querySelector('.ssv2-soon-tag'); if (tag) tag.textContent = 'Pre-order';
+      }
+      const fam = document.createElement('label'); fam.className = 'checkbox-label ssv2-family';
+      fam.innerHTML = '<input type="checkbox" name="family" value="entire"><span class="checkmark"></span>Full Family (2)<span class="ssv2-family-tag">Bundle<span class="ssv2-tag-full"> Price</span></span>';
+      fontsBox.insertBefore(fam, fontsBox.firstChild);
+      const note = document.createElement('p'); note.id = 'mePreorder'; note.className = 'ssv2-unavailable'; note.hidden = true; note.textContent = PREORDER_NOTE;
+      const un = $('ssv2Unavailable'); if (un) un.parentNode.insertBefore(note, un);
+    }
+    const familyCb  = fontsBox.querySelector('input[value="entire"]');
+    const singleCbs = Array.from(fontsBox.querySelectorAll('input[name="family"]:not([value="entire"])'));
+    if (familyCb) familyCb.addEventListener('change', function () {
+      singleCbs.forEach(cb => { cb.checked = this.checked; });
+      if (!this.checked) singleCbs[0].checked = true; // selection is mandatory
+      render();
+    });
     singleCbs.forEach(cb => cb.addEventListener('change', function () {
       if (!singleCbs.some(c => c.checked && !c.disabled)) this.checked = true; // selection is mandatory
+      if (familyCb) familyCb.checked = singleCbs.every(c => c.checked);
       render();
     }));
 
@@ -1618,6 +1671,7 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
       return t ? t.value : 'individual';
     }
     function fontsState() {
+      if (familyCb && familyCb.checked) return { kind: 'family', label: 'Full Family (2)', styles: ['single', 'bold'] };
       const chosen = singleCbs.filter(c => c.checked);
       return {
         kind: 'singles',
@@ -1633,6 +1687,7 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
 
     function render() {
       const fonts  = fontsState();
+      const pn = $('mePreorder'); if (pn) pn.hidden = !(fonts.kind === 'family' || fonts.styles.indexOf('bold') >= 0);
       const uses   = selectedUses();
       const tier   = selectedTier();
       const format = formatFromUses(uses);
@@ -1801,7 +1856,7 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
       if (!key) return null;
       const style = key.split('|')[0];
       const base = basePrice(fonts, format, tier);
-      const styleLabel = style === 'entire' ? 'Middle East Full Family (1)' : STYLE_LABELS[style];
+      const styleLabel = style === 'entire' ? 'Middle East Full Family (2)' : STYLE_LABELS[style];
       return {
         style, format, tier, base, hasApp: uses.includes('App'),
         desc: styleLabel + ' · ' + FORMAT_LABELS[format] + ' · ' + TIER_SHORT[tier]
