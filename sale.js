@@ -111,7 +111,9 @@
       '}' +
       '@media (max-width:480px){body.nt-ysale .cover-header{height:calc(100vh - 20px - var(--nt-sale-h));height:calc(var(--vh,1vh)*100 - 106px - var(--nt-sale-h))}}';
     // Price tag in the Buy panel (Nir 12-16): the same yellow tag on every font page, set in Safra Sans Condensed
-    css += 'body .ssv2-sale-tag, body .nt-sale-tag{background:' + Y + '!important;color:#000!important;font-family:"Safra Sans Condensed",sans-serif!important;font-size:17px!important;letter-spacing:.02em!important;text-transform:uppercase!important;padding:3px 8px 1px!important;margin-left:8px!important;line-height:1!important;display:inline-block!important;vertical-align:middle!important;white-space:nowrap}' +
+    css += 'body .ssv2-sale-tag, body .nt-sale-tag{background:' + Y + '!important;color:#000!important;font-size:0!important;padding:5px 8px!important;margin-left:8px!important;line-height:1!important;display:inline-block!important;vertical-align:middle!important;white-space:nowrap}' +
+      // Nir 12-16: one wording everywhere, SALE 50% OFF; the caps sit on the optical middle of the tag
+      'body .ssv2-sale-tag::before, body .nt-sale-tag::before{content:"SALE 50% OFF";font-family:"Safra Sans Condensed",sans-serif;font-size:17px;letter-spacing:.02em;line-height:1;display:block;position:relative;top:-.07em}' +
       '@supports (color: color(display-p3 1 1 1)){body .ssv2-sale-tag, body .nt-sale-tag{background:color(display-p3 0.9098 1 0.2275)!important}}';
     var s = document.createElement('style'); s.id = 'ntYSaleBarCss'; s.textContent = css; document.head.appendChild(s);
     function build() {
