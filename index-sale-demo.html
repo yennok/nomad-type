@@ -702,7 +702,7 @@ ease;
     position: fixed; left: 0; right: 0; bottom: 0; height: var(--nt-sale-h); z-index: 1001;
     background: #E8FF3A; /* Nir 12-16: the tile yellow (was white for a test) */ overflow: hidden;
     display: flex; align-items: center;
-    text-decoration: none; cursor: pointer;
+    text-decoration: none; cursor: default;
   }
   /* Seamless marquee: one track holding TWO identical halves, shifted by exactly -50%,
      so half two lands where half one started and the loop never jumps. */
@@ -1556,7 +1556,7 @@ ease;
   </script>
 
 <!-- LAUNCH OFFER bar. Same SALE switch as the font page: on=false removes it. -->
-<a class="nt-badge" id="ntBadge" href="#" aria-label="Sale, 50% off">
+<a class="nt-badge" id="ntBadge" aria-label="End of year sale, 50% off"><!-- Nir 12-16: leads nowhere for now -->
   <svg id="ntBadgeSvg" xmlns="http://www.w3.org/2000/svg">
     <circle class="nt-badge-disc" id="ntBadgeDisc" />
     <g class="nt-badge-spin">
@@ -1566,7 +1566,7 @@ ease;
   </svg>
 </a>
 
-<a class="nt-sale-bar" id="ntSaleBar" href="#" aria-label="Sale, 50% off every licence">
+<a class="nt-sale-bar" id="ntSaleBar" aria-label="End of year sale, 50% off"><!-- Nir 12-16: leads nowhere for now -->
   <div class="nt-sale-track"><span id="ntSaleText"></span><span id="ntSaleText2"></span></div>
 </a>
 <script>
