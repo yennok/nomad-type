@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sale colors (test page)</title>
+<!-- Test page for Nir (12-16): pick each font page's sale colors in one place. Not linked anywhere, noindex.
+     Each preview is the real font page with ?sale=1&sk=BG.INK.ACCENT (header.js reads it). "Copy" gives Claude the result. -->
+<style>
+  :root { --ink: #111; --paper: #f2f2f2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, sans-serif; }
+  header { position: sticky; top: 0; z-index: 10; background: #111; color: #fff; display: flex; gap: 12px; align-items: center; padding: 12px 24px; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .sp { flex: 1; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 0; padding: 10px 16px; min-height: 40px; }
+  .copy { background: #E8FF3A; color: #000; font-weight: 700; }
+  .reset { background: #333; color: #fff; }
+  .msg { font-size: 13px; opacity: .8; direction: ltr; }
+  main { padding: 24px; display: grid; gap: 22px; max-width: 1400px; margin: 0 auto; }
+  .row { display: grid; grid-template-columns: 512px 1fr; gap: 24px; background: #fff; border-radius: 16px; padding: 16px; align-items: start; }
+  .frame { width: 512px; height: 320px; overflow: hidden; border-radius: 10px; background: #eee; position: relative; }
+  .frame iframe { width: 1440px; height: 900px; border: 0; transform: scale(.3556); transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+  h2 { margin: 0 0 10px; font-size: 20px; direction: ltr; text-align: left; }
+  .pick { display: grid; gap: 10px; }
+  .line { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; }
+  .line b { font-weight: 600; }
+  .sw { display: flex; gap: 6px; flex-wrap: wrap; direction: ltr; }
+  .sw button { width: 34px; height: 34px; min-height: 0; padding: 0; border-radius: 50%; border: 2px solid #ccc; }
+  .sw button.on { outline: 3px solid #111; outline-offset: 2px; }
+  .sw .auto { width: auto; border-radius: 999px; padding: 0 12px; background: #eee; font-size: 13px; }
+  .demo { display: flex; gap: 14px; align-items: center; margin-top: 6px; direction: ltr; justify-content: flex-start; font: 13px "Courier New", monospace; }
+  .demo .box { width: 18px; height: 18px; border: 2px solid #000; display: inline-flex; align-items: center; justify-content: center; }
+  .demo .box i { width: 10px; height: 10px; display: block; }
+  .demo .btn { border: 1px solid #000; padding: 6px 12px; color: #000; }
+  .demo .tag { padding: 2px 8px; }
+  .note { font-size: 13px; opacity: .7; }
+</style>
+</head>
+<body>
+<header>
+  <h1>צבעי הסייל בעמודי הפונטים</h1>
+  <span class="note">רקע ואותיות = הכריכה. צבע מוביל = תפריט, צ'קבוקסים, הובר של כפתורים.</span>
+  <span class="sp"></span>
+  <span class="msg" id="msg"></span>
+  <button class="reset" id="reset">אפס</button>
+  <button class="copy" id="copy">העתק לקלוד</button>
+</header>
+<main id="list"></main>
+<script>
+{
+  const COLORS = { pink:'FF8AD8', red:'FF3B21', yellow:'E8FF3A', olive:'7C8A2E', blue:'2F5BFF', hamra:'A24B2A', violet:'3A0F9E', green:'1FD66A', white:'FFFFFF', black:'000000' };
+  // same defaults as header.js PAIRS (desktop pairs of the sale homepage tiles)
+  const FONTS = [
+    ['kaldanit','Kaldanit','pink','hamra'], ['safra','Safra','red','yellow'], ['kilo-text','Kilo Text','yellow','hamra'],
+    ['spitz','Romanisch Spitz','olive','yellow'], ['the-bizarre','The Bizarre','blue','yellow'], ['yeffe','Yeffe Nefesh','olive','yellow'],
+    ['kilo-display','Kilo Display','blue','yellow'], ['werd','Werd','hamra','yellow'], ['dear-ai','Dear AI','hamra','yellow'],
+    ['sugar','Sugar','yellow','red'], ['middle-east','Middle East','red','yellow'], ['dolomit','Dolomit','pink','blue']
+  ];
+  const KEY = 'sale-colors-v1';
+  let state = {}; try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const lum = h => { const r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16); return .2126*r + .7152*g + .0722*b; };
+  const cur = slug => { const f = FONTS.find(x => x[0] === slug); const s = state[slug] || {}; return { bg: s.bg || f[2], ink: s.ink || f[3], accent: s.accent || '' }; };
+  const accentOf = c => c.accent ? COLORS[c.accent] : (lum(COLORS[c.bg]) <= lum(COLORS[c.ink]) ? COLORS[c.bg] : COLORS[c.ink]);
+  const src = slug => { const c = cur(slug); return slug + '.html?sale=1&sk=' + COLORS[c.bg] + '.' + COLORS[c.ink] + '.' + accentOf(c); };
+  const list = document.getElementById('list');
+  list.innerHTML = FONTS.map(f => `
+    <section class="row" data-slug="${f[0]}">
+      <div class="frame"><iframe title="${f[1]}" tabindex="-1"></iframe></div>
+      <div class="pick">
+        <h2>${f[1]}</h2>
+        <div class="line"><b>רקע</b><div class="sw" data-w="bg"></div></div>
+        <div class="line"><b>אותיות</b><div class="sw" data-w="ink"></div></div>
+        <div class="line"><b>צבע מוביל</b><div class="sw" data-w="accent"></div></div>
+        <div class="demo"><span class="box"><i></i></span> checkbox <span class="btn">Buy Now</span> hover <span class="tag">50% off</span></div>
+      </div>
+    </section>`).join('');
+  function draw(row, reload) {
+    const slug = row.dataset.slug, c = cur(slug), a = accentOf(c);
+    row.querySelectorAll('.sw').forEach(box => {
+      const w = box.dataset.w;
+      box.innerHTML = (w === 'accent' ? `<button type="button" class="auto${c.accent ? '' : ' on'}" data-c="">אוטומטי</button>` : '') +
+        Object.entries(COLORS).map(([n, h]) => `<button type="button" title="${n}" data-c="${n}" style="background:#${h}" class="${c[w] === n ? 'on' : ''}"></button>`).join('');
+    });
+    row.querySelector('.demo .box i').style.background = '#' + a;
+    const btn = row.querySelector('.demo .btn'); btn.style.background = '#' + a; btn.style.borderColor = '#' + a;
+    row.querySelector('.demo .tag').style.background = '#' + a;
+    row.querySelector('.demo .tag').style.color = lum(a) > 150 ? '#000' : '#fff';
+    if (reload) row.querySelector('iframe').src = src(slug);
+  }
+  list.querySelectorAll('.row').forEach(r => draw(r, true));
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.sw button'); if (!b) return;
+    const row = b.closest('.row'), slug = row.dataset.slug, w = b.closest('.sw').dataset.w;
+    state[slug] = Object.assign({}, state[slug]); state[slug][w] = b.dataset.c; save(); draw(row, true);
+  });
+  document.getElementById('reset').onclick = () => { state = {}; save(); list.querySelectorAll('.row').forEach(r => draw(r, true)); document.getElementById('msg').textContent = 'חזר לברירת המחדל'; };
+  document.getElementById('copy').onclick = () => {
+    const out = {}; FONTS.forEach(f => { const c = cur(f[0]); out[f[0]] = [c.bg, c.ink, c.accent || 'auto']; });
+    const t = 'font colors ' + JSON.stringify(out);
+    navigator.clipboard.writeText(t).then(() => { document.getElementById('msg').textContent = 'הועתק. תדביק לי בצ׳אט.'; })
+      .catch(() => { document.getElementById('msg').textContent = t; });
+  };
+}
+</script>
+</body>
+</html>

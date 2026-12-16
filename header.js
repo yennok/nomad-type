@@ -33,11 +33,20 @@
     for (var k in PAIRS) {
       if (!b.classList.contains(k)) continue;
       b.classList.add('nt-sale-skin');
-      b.style.setProperty('--primary-color', PAIRS[k][0]);
-      b.style.setProperty('--sale-ink', PAIRS[k][1]);
+      // Cover = [background, letters]. Accent (menus, checkboxes, button hovers) = the darker of the two
+      // unless a third color is given (Nir 12-16). ?sk=BG.INK.ACCENT previews other colors (sale-colors page).
+      var P = PAIRS[k].slice();
+      var skq = new URLSearchParams(location.search).get('sk');
+      if (skq && /^[0-9a-f]{6}(\.[0-9a-f]{6}){1,2}$/i.test(skq)) P = skq.split('.').map(function (h) { return '#' + h; });
+      var lum = function (h) { var r = parseInt(h.substr(1, 2), 16), g = parseInt(h.substr(3, 2), 16), bl = parseInt(h.substr(5, 2), 16); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
+      var accent = P[2] || (lum(P[0]) <= lum(P[1]) ? P[0] : P[1]);
+      b.style.setProperty('--sale-bg', P[0]);
+      b.style.setProperty('--sale-ink', P[1]);
+      b.style.setProperty('--primary-color', accent);
       if (!document.getElementById('ntSaleSkinCss')) {
         var s = document.createElement('style'); s.id = 'ntSaleSkinCss';
         s.textContent =
+          'body.nt-sale-skin .cover-header { background: var(--sale-bg) !important; }' +
           'body.nt-sale-skin .cover-header .cover-title, body.nt-sale-skin .cover-header .cover-title * { color: var(--sale-ink) !important; }' +
           'body.nt-sale-skin .cover-header .cover-title svg [fill]:not([fill="none"]) { fill: var(--sale-ink) !important; }';
         document.head.appendChild(s);
