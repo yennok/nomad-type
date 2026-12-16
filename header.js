@@ -1,5 +1,5 @@
 // Year-end sale: the switch and all its code live in sale.js (loaded here synchronously, before the page paints).
-document.write('<script src="/sale.js?v=1"><\/script>');
+document.write('<script src="/sale.js?v=2"><\/script>');
 
 // Header HTML content as a string
 const headerHTML = `

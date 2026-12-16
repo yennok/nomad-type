@@ -112,7 +112,10 @@
       '@media (max-width:480px){body.nt-ysale .cover-header{height:calc(100vh - 20px - var(--nt-sale-h));height:calc(var(--vh,1vh)*100 - 106px - var(--nt-sale-h))}}';
     var s = document.createElement('style'); s.id = 'ntYSaleBarCss'; s.textContent = css; document.head.appendChild(s);
     function build() {
-      if (document.getElementById('ntysBar') || document.getElementById('ntSaleBar')) return; // the homepage has its own bar
+      // The homepage keeps its own bar. Techno and Dolomit also carry an old bar in their markup, which their own
+      // script removes during the sale, so those two never skip.
+      var own = document.getElementById('ntSaleBar'), bc = document.body.classList;
+      if (document.getElementById('ntysBar') || (own && !bc.contains('techno-page') && !bc.contains('dolomit-page'))) return;
       var bar = document.createElement('div'); bar.className = 'ntys-bar'; bar.id = 'ntysBar';
       bar.setAttribute('role', 'note'); bar.setAttribute('aria-label', 'End of year sale, 50% off');
       var track = document.createElement('div'); track.className = 'ntys-track';
