@@ -93,3 +93,6 @@ function loadHeader(titleHTML = '') {
   }
 }
 
+
+/* Meta pixel for the ads (22.12.2026): every page that loads header.js also loads pixel.js */
+(function(){var s=document.createElement("script");s.src="/pixel.js";s.async=true;document.head.appendChild(s);})();
