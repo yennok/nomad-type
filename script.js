@@ -156,7 +156,9 @@
 
       const apply = () => {
         const cfg = fontMap[weightSel.value] || { family: 'sans-serif', weight: 400 };
-        const presetWidth = isKiloDisplayPage ? KILO_PRESETS[weightSel.value] : null;
+        // Styles that share one variable font differ only by width (same tables as the type testers above)
+        const presets = isKiloDisplayPage ? KILO_PRESETS : window.NT_WIDTH_PRESETS;
+        const presetWidth = presets ? presets[weightSel.value] : null;
         const variation = presetWidth ? `"wdth" ${presetWidth}` : '';
         updateFontTargets(document.querySelectorAll('.char-cell'), cfg.family, cfg.weight, cfg.style);
         if (preview) { 

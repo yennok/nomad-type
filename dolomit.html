@@ -491,6 +491,14 @@
       .dolomit-page .specimen-section .in-use-grid { grid-template-columns: 1fr; }
     }
 
+    /* Phones: one column, so a still under its own video reads as the same design twice. Show only the video. */
+    @media (max-width: 768px) { .dolomit-page .in-use-item.has-video { display: none; } }
+
+    /* LOG teaser: silent loop, sound on hover (tap on phones). Script at the end of the page. */
+    .log-teaser { cursor: pointer; }
+    .log-sound { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; }
+    .log-sound[aria-pressed="true"] .off, .log-sound[aria-pressed="false"] .on { display: none; }
+
     .dolomit-page .photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
     .dolomit-page .photo-credit a:hover { color: var(--primary-color); }
 
@@ -1182,13 +1190,24 @@
       <h2>Dolomit דולומיט in Use</h2>
     </div>
     <div class="in-use-grid">
+      <!-- Row one: LOG by Yuval Katz, teaser + poster, both 3:4 -->
+      <div class="in-use-item log-teaser" id="logTeaser">
+        <video src="photos/dolomit/in-use/log-teaser.mp4" poster="photos/dolomit/in-use/log-teaser-poster.jpg" width="900" height="1196"
+               loop muted playsinline preload="none"
+               aria-label="Dolomit in motion, the teaser for the dance premiere LOG: dancers move in red and black behind the title, set in large white Dolomit letters"></video>
+        <button type="button" class="log-sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      </div>
+      <div class="in-use-item has-video">
+        <img src="photos/dolomit/in-use/log-poster.jpg" width="1176" height="1564" alt="Dolomit typeface in use, poster for the dance premiere LOG with the title in large white letters over dancers in red and black" loading="lazy" />
+      </div>
+      <!-- Row two: Stas Tuchinsky's posters, 4:5 -->
       <div class="in-use-item">
         <img src="photos/dolomit/in-use/1.jpg" alt="Dolomit typeface in use, a stack of black on white specimen posters with the Hebrew alphabet and four large letter figures" loading="lazy" />
       </div>
       <div class="in-use-item">
         <img src="photos/dolomit/in-use/2.jpg" alt="Dolomit typeface in use, a stack of red on white specimen posters with the Hebrew alphabet and four large letter figures" loading="lazy" />
       </div>
-      <!-- Row two: the Jaffa title sequence. Both are 16:9, so the row closes flush.
+      <!-- Row three: the Jaffa title sequence. Both are 16:9, so the row closes flush.
            The posters above are 4:5, which is why this section is pinned to two columns. -->
       <div class="in-use-item">
         <video src="photos/dolomit/in-use/3.mp4" poster="photos/dolomit/in-use/3-poster.jpg"
@@ -1198,11 +1217,12 @@
           <source src="photos/dolomit/in-use/3.mp4" type="video/mp4" />
         </video>
       </div>
-      <div class="in-use-item">
+      <div class="in-use-item has-video">
         <img src="photos/dolomit/in-use/4.jpg" alt="Dolomit typeface in use, a still from the Jaffa title sequence with the Hebrew word Jaffa torn along a ridge, the lower half dropped away in white on black" loading="lazy" />
       </div>
     </div>
     <div class="photo-credit">
+      LOG poster: <a href="https://yuvalkatz.com/" target="_blank" rel="noopener">Yuval Katz</a><br />
       Poster: <a href="https://stastuchinsky.cargo.site/" target="_blank" rel="noopener">Stas Tuchinsky</a><br />
       Title sequence: <a href="https://www.instagram.com/true.twins" target="_blank" rel="noopener">True Twins</a>
     </div>
@@ -2433,5 +2453,32 @@
 <div class="nt-sale-bar" id="ntSaleBar" aria-hidden="true">
   <div class="nt-sale-track"><span id="ntSaleText"></span><span id="ntSaleText2"></span></div>
 </div>
+<!-- LOG teaser (In Use). Loads and plays silently once it is near the screen. Mouse over = sound on, mouse out = sound off.
+     Browsers refuse sound until the visitor has clicked or tapped somewhere on the page; until then hover stays silent.
+     Touch has no hover: a tap switches the sound. -->
+<script>
+(function () {
+  var box = document.getElementById('logTeaser');
+  if (!box) return;
+  var v = box.querySelector('video'), btn = box.querySelector('.log-sound'), seen = false;
+  v.muted = true;
+  function mark() { btn.setAttribute('aria-pressed', String(!v.muted)); }
+  function play() { var p = v.play(); if (p) p.catch(function () {}); }
+  function sound(want) {
+    var ok = !navigator.userActivation || navigator.userActivation.hasBeenActive;
+    v.muted = !(want && ok);
+    var p = seen && v.play();
+    if (p) p.catch(function () { v.muted = true; mark(); play(); });
+    mark();
+  }
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') sound(true); });
+  box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') sound(false); });
+  box.addEventListener('click', function () { sound(v.muted); });
+  new IntersectionObserver(function (en) {
+    seen = en[en.length - 1].isIntersecting;
+    if (seen) play(); else { v.pause(); v.muted = true; mark(); }
+  }, { rootMargin: '100px' }).observe(box);
+})();
+</script>
 </body>
 </html>
