@@ -134,6 +134,15 @@
   /* Collapsibles inside the configurator open by default; give them room. */
   #buyOverlay .collapsible-content.active { max-height: 640px; }
 
+  /* Sections are always open: no arrow, no toggle. */
+  #buyFormContent .collapsible-header { pointer-events: none; }
+  #buyFormContent .collapsible-header .dropdown-icon { display: none; }
+  /* Everything is visible above, so the recap only takes room (phones already hide it). */
+  #buyFormContent .ssv2-sum-head, #buyFormContent .ssv2-sum-row { display: none; }
+  /* Buy clicked too early: the missing section's title blinks twice in the accent. */
+  @keyframes formMissing { 50% { color: var(--primary-color); } }
+  #buyFormContent .is-missing .collapsible-header { animation: formMissing 0.45s 2; }
+
   /* LIVE SUMMARY + PRICE (pinned above the Buy button) */
   .ssv2-foot {
     flex: 0 0 auto;
@@ -1247,14 +1256,14 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
 
         <!-- ===== INTENDED USE (existing checkboxes, multi-select) ===== -->
         <div class="form-section collapsible">
-          <h3 class="collapsible-header">
+          <h3 class="collapsible-header active">
             <span>Intended Use<span class="required">*</span></span>
             <span class="dropdown-icon"></span>
           </h3>
-          <div class="collapsible-content">
+          <div class="collapsible-content active">
             <div class="checkbox-group" id="ssv2Use">
               <label class="checkbox-label">
-                <input type="checkbox" name="use" value="Desktop" checked>
+                <input type="checkbox" name="use" value="Desktop">
                 <span class="checkmark"></span>
                 Desktop
                 <span class="ssv2-usebundle-tag" id="ssv2BundleTag">Desktop + Web bundle</span>
@@ -1275,29 +1284,29 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
 
         <!-- ===== LICENSE TIER (single-select, checkbox look) ===== -->
         <div class="form-section collapsible ssv2-tier">
-          <h3 class="collapsible-header">
-            <span>Users<span class="required">*</span></span>
+          <h3 class="collapsible-header active">
+            <span>How many people work with it?<span class="required">*</span></span>
             <span class="dropdown-icon"></span>
           </h3>
-          <div class="collapsible-content">
+          <div class="collapsible-content active">
             <div class="checkbox-group" id="ssv2Tier">
               <label class="checkbox-label">
-                <input type="radio" name="tier" value="individual" checked>
+                <input type="radio" name="tier" value="individual">
                 <span class="checkmark"></span>
-                Individual
-                <span class="tier-sub">1 user</span>
+                1 person
+                <span class="tier-sub">Individual</span>
               </label>
               <label class="checkbox-label">
                 <input type="radio" name="tier" value="studio">
                 <span class="checkmark"></span>
-                Studio
-                <span class="tier-sub">≤ 5 users</span>
+                2–5 people
+                <span class="tier-sub">Studio</span>
               </label>
               <label class="checkbox-label">
                 <input type="radio" name="tier" value="company">
                 <span class="checkmark"></span>
-                Company
-                <span class="tier-sub">≤ 20 users</span>
+                6–20 people
+                <span class="tier-sub">Company</span>
               </label>
             </div>
             <p class="ssv2-tier-note" id="ssv2TierNote"></p>
@@ -1655,6 +1664,7 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
 
     $('ssv2Use').addEventListener('change', render);
     $('ssv2Tier').addEventListener('change', render);
+    form.addEventListener('reset', () => setTimeout(render, 0));
 
     function selectedUses() {
       return Array.from(form.querySelectorAll('input[name="use"]:checked')).map(c => c.value);
@@ -1668,7 +1678,7 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
     }
     function selectedTier() {
       const t = form.querySelector('input[name="tier"]:checked');
-      return t ? t.value : 'individual';
+      return t ? t.value : null;
     }
     function fontsState() {
       if (familyCb && familyCb.checked) return { kind: 'family', label: 'Full Family (2)', styles: ['single', 'bold'] };
@@ -1695,8 +1705,8 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
 
       $('ssv2SumFonts').textContent = fonts.label;
       $('ssv2SumUse').textContent   = uses.length ? uses.join(' + ') : 'None selected';
-      $('ssv2SumTier').textContent  = TIER_LABELS[tier];
-      $('ssv2TierNote').textContent = TIER_NOTES[tier];
+      $('ssv2SumTier').textContent  = tier ? TIER_LABELS[tier] : 'None selected';
+      $('ssv2TierNote').textContent = tier ? TIER_NOTES[tier] : 'Count everyone who installs the font or works with its files, freelancers included.';
       const bt = $('ssv2BundleTag'); if (bt) bt.classList.toggle('lit', format === 'bundle');
 
       const fontCount = fonts.styles.length;
@@ -1721,6 +1731,21 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
         buy.textContent = 'Select at least one font';
         buy.dataset.config = cfg; buy.dataset.price = '';
         buy.disabled = true; buy.setAttribute('aria-disabled','true');
+        const note = $('ssv2Unavailable'); if (note) note.hidden = true;
+        return;
+      }
+
+      // Nothing is preselected: show the starting price and say what is still missing. A click goes there.
+      delete buy.dataset.missing;
+      if ((!uses.length || !tier) && !(hasApp && !format)) {
+        const S0 = window.NT_SALE, on0 = !!(S0 && S0.on && (!IL || S0.ilLive));
+        const b0 = basePrice(fonts, format || 'desktop', tier || 'individual');
+        const v0 = on0 ? b0 * (100 - S0.percent) / 100 : b0;
+        priceEl.innerHTML = 'from ' + (IL ? priceHTML(Math.round(v0)) : '\u20ac' + (v0 % 1 ? v0.toFixed(2) : v0.toLocaleString('en-US')));
+        buy.textContent = !uses.length ? 'Choose how you\u2019ll use it' : 'Choose how many people';
+        buy.dataset.missing = !uses.length ? 'ssv2Use' : 'ssv2Tier';
+        buy.dataset.config = cfg; buy.dataset.price = ''; delete buy.dataset.checkoutUrl;
+        buy.disabled = false; buy.removeAttribute('aria-disabled');
         const note = $('ssv2Unavailable'); if (note) note.hidden = true;
         return;
       }
@@ -1790,6 +1815,12 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
     // Buy button — opens the Lemon Squeezy checkout for the selected variant.
     $('buy-btn').addEventListener('click', function () {
       if (this.disabled) return;
+      if (this.dataset.missing) {
+        const sec = $(this.dataset.missing).closest('.form-section');
+        sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        sec.classList.remove('is-missing'); void sec.offsetWidth; sec.classList.add('is-missing');
+        return;
+      }
       const cfg = this.dataset.config, price = this.dataset.price;
       if (!price) return;
 
