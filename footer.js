@@ -134,8 +134,8 @@ const footerHTML = `
 <section class="footer-content-section">
   <div class="footer-content-wrapper">
     <div class="footer-column">
-      <h3>Nomad Type</h3>
-      <p>Nomad Type is an independent type foundry exploring multilingual design across Hebrew, Arabic, and Latin scripts. We create typefaces that balance cultural authenticity with contemporary use, bridging writing systems through research and craft.</p>
+      <h3 translate="no">Nomad Type</h3>
+      <p><span translate="no">Nomad Type</span> is an independent type foundry exploring multilingual design across Hebrew, Arabic, and Latin scripts. We create typefaces that balance cultural authenticity with contemporary use, bridging writing systems through research and craft.</p>
     </div>
     <div class="footer-column">
       <h3>Licensing</h3>
@@ -143,7 +143,7 @@ const footerHTML = `
     </div>
     <div class="footer-column">
       <h3>Collaborations</h3>
-      <p>We're always open to conversations with fellow type designers — whether it's about multilingual design, sharing questions, or exploring collaboration. Feel free to reach out at <a href="mailto:mail@nomad-type.com" style="white-space: nowrap;">mail@nomad-type.com</a>.</p>
+      <p>We're always open to conversations with fellow type designers — whether it's about multilingual design, sharing questions, or exploring collaboration. Feel free to reach out at <a href="mailto:mail@nomad-type.com" translate="no" dir="ltr" style="white-space: nowrap;">mail@nomad-type.com</a>.</p>
     </div>
   </div>
 </section>
@@ -166,10 +166,10 @@ const footerHTML = `
 <footer class="footer">
   <div class="footer-content">
     <div class="footer-left">
-      © Nomad Type. All Rights Reserved ${new Date().getFullYear()}
+      © <span translate="no">Nomad Type</span>. All Rights Reserved ${new Date().getFullYear()}
     </div>
     <div class="footer-right">
-      Typefaces in Use: Safra Sans/Mono
+      Typefaces in Use: <span translate="no">Safra Sans/Mono</span>
     </div>
   </div>
 </footer>

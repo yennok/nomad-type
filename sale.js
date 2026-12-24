@@ -126,7 +126,7 @@
       // script removes during the sale, so those two never skip.
       var own = document.getElementById('ntSaleBar'), bc = document.body.classList;
       if (document.getElementById('ntysBar') || (own && !bc.contains('techno-page') && !bc.contains('dolomit-page'))) return;
-      var bar = document.createElement('div'); bar.className = 'ntys-bar'; bar.id = 'ntysBar';
+      var bar = document.createElement('div'); bar.className = 'ntys-bar'; bar.id = 'ntysBar'; bar.setAttribute('translate', 'no');
       bar.setAttribute('role', 'note'); bar.setAttribute('aria-label', 'End of year sale, 50% off');
       var track = document.createElement('div'); track.className = 'ntys-track';
       var a = document.createElement('span'), b = document.createElement('span');
@@ -153,7 +153,7 @@
       window.addEventListener('resize', function () { measure(); });
       // Phone badge: the sentence wraps the circle exactly once (r = text width / 2pi), like the homepage badge
       var NS = 'http://www.w3.org/2000/svg';
-      var box = document.createElement('div'); box.className = 'ntys-badge'; box.setAttribute('aria-hidden', 'true');
+      var box = document.createElement('div'); box.className = 'ntys-badge'; box.setAttribute('translate', 'no'); box.setAttribute('aria-hidden', 'true');
       var svg = document.createElementNS(NS, 'svg'), disc = document.createElementNS(NS, 'circle'), g = document.createElementNS(NS, 'g');
       var path = document.createElementNS(NS, 'path'), text = document.createElementNS(NS, 'text'), tp = document.createElementNS(NS, 'textPath');
       g.setAttribute('class', 'ntys-spin'); path.setAttribute('id', 'ntysPath'); path.setAttribute('fill', 'none');

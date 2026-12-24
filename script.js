@@ -1208,14 +1208,14 @@ function initResponsiveSection() {
           <div class="font-wrapper">
             <div class="custom-select font-select-custom" data-section="${sectionCount}">
               <div class="select-header">
-                <span class="select-value">Safra Sans Bold</span>
+                <span class="select-value" translate="no">Safra Sans Bold</span>
                 <span class="select-arrow"></span>
               </div>
               <div class="select-options">
-                <div class="select-option" data-value="Safra Regular">Safra Regular</div>
-                <div class="select-option" data-value="Safra Bold">Safra Bold</div>
-                <div class="select-option" data-value="Safra Sans Regular">Safra Sans Regular</div>
-                <div class="select-option" data-value="Safra Sans Bold">Safra Sans Bold</div>
+                <div class="select-option" translate="no" data-value="Safra Regular">Safra Regular</div>
+                <div class="select-option" translate="no" data-value="Safra Bold">Safra Bold</div>
+                <div class="select-option" translate="no" data-value="Safra Sans Regular">Safra Sans Regular</div>
+                <div class="select-option" translate="no" data-value="Safra Sans Bold">Safra Sans Bold</div>
               </div>
             </div>
             <select class="font-select" aria-label="Font and weight" style="display: none;">
@@ -1232,7 +1232,7 @@ function initResponsiveSection() {
           </div>
         </div>
       </div>
-      <div class="type-area column-count-1 responsive-text" contenteditable="true" dir="rtl" style="font-family: 'Safra Sans'; font-weight: 700; font-size: 244px; line-height: 1; letter-spacing: -0.035em; text-align: center; white-space: nowrap;">שלום مرحبا Hello</div>
+      <div class="type-area column-count-1 responsive-text" translate="no" contenteditable="true" dir="rtl" style="font-family: 'Safra Sans'; font-weight: 700; font-size: 244px; line-height: 1; letter-spacing: -0.035em; text-align: center; white-space: nowrap;">שלום مرحبا Hello</div>
     `;
 
     // Insert before the last section (before footer or other content)
