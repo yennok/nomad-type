@@ -1,5 +1,5 @@
 // Year-end sale: the switch and all its code live in sale.js (loaded here synchronously, before the page paints).
-document.write('<script src="/sale.js?v=2"><\/script>');
+document.write('<script src="/sale.js?v=3"><\/script>');
 
 // Header HTML content as a string
 const headerHTML = `
@@ -16,7 +16,7 @@ const headerHTML = `
 <!-- ====== STICKY GREEN CIRCLE ====== -->
 <div class="sticky-green-circle">
   <div class="circle-marquee">
-    <div class="circle-marquee-content">Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type  </div>
+    <div class="circle-marquee-content" translate="no">Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type Nomad Type  </div>
   </div>
   <div class="menu-background">
     <div class="menu-items">
@@ -30,7 +30,7 @@ const headerHTML = `
 
 <!-- ====== STICKY NAVIGATION MENU ====== -->
 <nav class="sticky-nav">
-  <div class="nav-brand"><a href="./">Nomad Type</a></div>
+  <div class="nav-brand"><a href="./" translate="no">Nomad Type</a></div>
   <div class="nav-links">
     <a href="./" class="nav-link">Typefaces</a>
     <a href="journal/" class="nav-link">Journal</a>
@@ -45,7 +45,7 @@ const headerHTML = `
 <div class="mobile-overlay" id="mobileOverlay">
   <div class="mobile-overlay-content">
     <div class="mobile-menu-header">
-      <h2><a href="./">Nomad Type</a></h2>
+      <h2><a href="./" translate="no">Nomad Type</a></h2>
       <button class="close-btn" id="closeMobileMenu"></button>
     </div>
     <nav class="mobile-menu-nav">
@@ -57,7 +57,7 @@ const headerHTML = `
       <a href="faq" class="mobile-menu-link">FAQ</a>
     </nav>
     <div class="mobile-menu-footer">
-      <p>© Nomad Type. All Rights Reserved 2026</p>
+      <p>©<span translate="no"> Nomad Type</span>. All Rights Reserved 2026</p>
     </div>
   </div>
 </div>
@@ -65,7 +65,7 @@ const headerHTML = `
 <!-- ====== COVER HEADER ====== -->
 <header class="cover-header">
   <div class="parallax-content">
-    <div class="cover-title" id="coverTitleContainer">
+    <div class="cover-title" id="coverTitleContainer" translate="no">
       <!-- Title will be inserted here dynamically -->
     </div>
   </div>

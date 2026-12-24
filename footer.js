@@ -1,5 +1,5 @@
 // Year-end sale: pages without header.js still get the sale bar and badge (sale.js skips itself if header.js loaded it).
-(function () { if (window.__ntSaleLoaded) return; var s = document.createElement('script'); s.src = '/sale.js?v=2'; document.head.appendChild(s); })();
+(function () { if (window.__ntSaleLoaded) return; var s = document.createElement('script'); s.src = '/sale.js?v=3'; document.head.appendChild(s); })();
 // Footer HTML content as a string
 const footerHTML = `
 <!-- ====== MULTILINGUAL MARQUEE (BOTTOM) ====== -->
@@ -135,7 +135,7 @@ const footerHTML = `
   <div class="footer-content-wrapper">
     <div class="footer-column">
       <h3 translate="no">Nomad Type</h3>
-      <p><span translate="no">Nomad Type</span> is an independent type foundry exploring multilingual design across Hebrew, Arabic, and Latin scripts. We create typefaces that balance cultural authenticity with contemporary use, bridging writing systems through research and craft.</p>
+      <p><span translate="no">Nomad Type </span>is an independent type foundry exploring multilingual design across Hebrew, Arabic, and Latin scripts. We create typefaces that balance cultural authenticity with contemporary use, bridging writing systems through research and craft.</p>
     </div>
     <div class="footer-column">
       <h3>Licensing</h3>
@@ -143,7 +143,7 @@ const footerHTML = `
     </div>
     <div class="footer-column">
       <h3>Collaborations</h3>
-      <p>We're always open to conversations with fellow type designers — whether it's about multilingual design, sharing questions, or exploring collaboration. Feel free to reach out at <a href="mailto:mail@nomad-type.com" translate="no" dir="ltr" style="white-space: nowrap;">mail@nomad-type.com</a>.</p>
+      <p>We're always open to conversations with fellow type designers — whether it's about multilingual design, sharing questions, or exploring collaboration. Feel free to reach out at<span translate="no"> </span><a href="mailto:mail@nomad-type.com" translate="no" dir="ltr" style="white-space: nowrap;">mail@nomad-type.com</a>.</p>
     </div>
   </div>
 </section>
@@ -166,10 +166,10 @@ const footerHTML = `
 <footer class="footer">
   <div class="footer-content">
     <div class="footer-left">
-      © <span translate="no">Nomad Type</span>. All Rights Reserved ${new Date().getFullYear()}
+      ©<span translate="no"> Nomad Type</span>. All Rights Reserved ${new Date().getFullYear()}
     </div>
     <div class="footer-right">
-      Typefaces in Use: <span translate="no">Safra Sans/Mono</span>
+      Typefaces in Use:<span translate="no"> Safra Sans/Mono</span>
     </div>
   </div>
 </footer>
