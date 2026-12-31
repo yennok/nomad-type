@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script src="/sale-next.js?v=7"></script>
+<script src="/sale-next.js?v=8"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FPE1JV10R"></script>
   <script>
@@ -1972,7 +1972,7 @@ the end of the page. -->
     const SALE_BASE = { on: TECHNO_NOW < TECHNO_END, percent: 50, label: 'NEW!', barLabel: 'Techno Launch Offer', badgeText: 'NEW! Techno 50% off ', endsOn: '', gap: 10, promoCode: 'TECHNO50', ilLive: true };
     // Year-end sale (Nir 12-16): when header.js turns the sale on, Techno shows the shared yellow bar and badge
     // instead of its own launch bar. Prices and TECHNO50 stay as they are (already 50%).
-    const SALE = (window.NT_SALE && window.NT_SALE.on) ? Object.assign({}, SALE_BASE, { bar: false }) : SALE_BASE;
+    const SALE = (window.NT_SALE && window.NT_SALE.on) ? Object.assign({}, SALE_BASE, { bar: false }, window.NT_SALE.ilKey ? { on: true } : {}) : SALE_BASE; // ilKey: the 48-hour link (Nir 12-31)
 
     // The offer is only announced to people who can actually get it. Outside Israel that
     // means a live Stripe promotion code; inside Israel it means the checkout worker is
@@ -2591,7 +2591,7 @@ the end of the page. -->
         e.preventDefault();
         Object.keys(ilFields).forEach(k => { ilTouched[k] = true; });
         if (!ilValidate()) return;
-        window.location.href = ilForm.dataset.checkoutUrl;
+        window.location.href = ilForm.dataset.checkoutUrl + (window.NT_SALE && window.NT_SALE.ilKey ? '&ext=' + window.NT_SALE.ilKey : '');
       });
 
       // When the drawer closes, come back to the configurator next time.

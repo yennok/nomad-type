@@ -21,14 +21,13 @@
   var NY = !SALE_SKIN_ON && q !== '0' && T0 >= SALE_END && T0 < NY_END;
   // Private extension for people who asked for trials (Nir 12-30). One shared link: nomad-type.com/?trial=extra
   // The browser remembers it; after the public sale ends it keeps 50% for the same 48 hours.
-  // Israeli prices only (Stripe is not touched), never on the guest fonts. The checkout worker has the same key and date.
+  // Israeli prices only (Stripe is not touched), all fonts, Techno and Dolomit included (Nir 12-31). The checkout worker has the same key and date.
   var EXT_KEY = 'extra', EXT_END = NY_END;
   var P0 = new URLSearchParams(location.search), shift = isNaN(nowQ) ? 0 : nowQ - Date.now();
   var IL = P0.get('il') === '1' || (P0.get('il') !== '0' && (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Jerusalem'; } catch (e) { return false; } })());
   var hasKey = P0.get('trial') === EXT_KEY;
   try { if (hasKey) localStorage.setItem('nt_trial_ext', EXT_KEY); else hasKey = localStorage.getItem('nt_trial_ext') === EXT_KEY; } catch (e) {}
-  var guest = /^\/(test-)?(techno|dolomit)(\.html)?\/?$/.test(location.pathname);
-  var EXT = NY && IL && hasKey && !guest;
+  var EXT = NY && IL && hasKey;
   if (!SALE_SKIN_ON && !NY) return;
   var CLOCK_END = EXT ? EXT_END : SALE_END;
   // Store pages read this: sale price in the Buy panel + SALE50 sent to Stripe (EUR and ILS)
