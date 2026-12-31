@@ -96,7 +96,7 @@
       var svg = badge && badge.querySelector('svg');
       if (!bar || !svg || !svg.getAttribute('width')) return; // not built yet, try on the next tick
       var s = document.createElement('style'); s.id = 'ntClockCss';
-      s.textContent = '@font-face{font-family:"Safra Sans Condensed Clock";src:url("/fonts/SafraSansCondensed-clock.woff2?v=2") format("woff2");font-display:block}' +
+      s.textContent = '@font-face{font-family:"Safra Sans Condensed Clock";src:url("/fonts/SafraSansCondensed-clock.woff2?v=3") format("woff2");font-display:block}' +
         '.nt-cd .ntys-track,.nt-cd .nt-sale-track,.nt-cd svg g{display:none!important}' +
         '.nt-cd-row{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 27px}' +
         '.nt-cd .nt-cd-row span,.nt-cd .nt-cd-mid span{font-family:"Safra Sans Condensed Clock",sans-serif!important;color:#000!important;letter-spacing:.02em;white-space:pre;line-height:1;position:relative;top:-.04em;flex:none;width:auto!important;max-width:none!important}' +
@@ -145,7 +145,7 @@
   function addBar() {
     var Y = '#E8FF3A';
     var css =
-      '@font-face{font-family:"Safra Sans Condensed";src:url("/fonts/SafraSansCondensed-clock.woff2?v=2") format("woff2");font-display:block}' +
+      '@font-face{font-family:"Safra Sans Condensed";src:url("/fonts/SafraSansCondensed-clock.woff2?v=3") format("woff2");font-display:block}' +
       'body.nt-ysale{--nt-sale-h:66px;padding-bottom:var(--nt-sale-h)}' +
       '.ntys-bar{position:fixed;left:0;right:0;bottom:0;height:var(--nt-sale-h);z-index:1001;background:' + Y + ';overflow:hidden}' +
       '@supports (color: color(display-p3 1 1 1)){.ntys-bar{background:color(display-p3 0.9098 1 0.2275)}}' +
