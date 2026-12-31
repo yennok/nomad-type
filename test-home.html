@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script src="/sale-next.js?v=6"></script>
+<script src="/sale-next.js?v=7"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FPE1JV10R"></script>
   <script>
@@ -754,6 +754,11 @@ ease;
   }
   .nt-badge svg { display: block; overflow: visible; }
   .nt-badge .nt-badge-disc { fill: #E8FF3A; }
+  /* Nir 12-31: bar and badge glow like the yellow tiles (wide-gamut screens) */
+  @supports (color: color(display-p3 1 1 1)) {
+    a.nt-sale-bar { background: color(display-p3 0.9098 1 0.2275); }
+    .nt-badge .nt-badge-disc { fill: color(display-p3 0.9098 1 0.2275); }
+  }
   /* Nir 12-03: Instagram / Facebook in-app browsers have no bottom toolbar, so bottom: 0 put the badge on the
      screen edge (home bar). There only, lift it by the home-bar area, at least the 27px of its right margin. */
   html.nt-inapp .nt-badge { bottom: max(27px, env(safe-area-inset-bottom, 0px)); }

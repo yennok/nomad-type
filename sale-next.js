@@ -65,8 +65,10 @@
       if (skq && /^[0-9a-f]{6}(\.[0-9a-f]{6}){1,2}$/i.test(skq)) P = skq.split('.').map(function (h) { return '#' + h; });
       var lum = function (h) { var r = parseInt(h.substr(1, 2), 16), g = parseInt(h.substr(3, 2), 16), bl = parseInt(h.substr(5, 2), 16); return 0.2126 * r + 0.7152 * g + 0.0722 * bl; };
       var accent = P[2] || (lum(P[0]) <= lum(P[1]) ? P[0] : P[1]);
-      b.style.setProperty('--sale-bg', P[0]);
-      b.style.setProperty('--sale-ink', P[1]);
+      // One yellow everywhere (Nir 12-31): the wide-gamut yellow of the homepage tiles, not its paler sRGB version.
+      var glow = function (c) { return c.toUpperCase() === '#E8FF3A' && window.CSS && CSS.supports('color', 'color(display-p3 1 1 1)') ? 'color(display-p3 0.9098 1 0.2275)' : c; };
+      b.style.setProperty('--sale-bg', glow(P[0]));
+      b.style.setProperty('--sale-ink', glow(P[1]));
       b.style.setProperty('--primary-color', accent);
       if (!document.getElementById('ntSaleSkinCss')) {
         var s = document.createElement('style'); s.id = 'ntSaleSkinCss';
@@ -110,7 +112,7 @@
         '.nt-cd .nt-clock{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}';
       document.head.appendChild(s);
       var row = document.createElement('div'); row.className = 'nt-cd-row';
-      row.innerHTML = (EXT ? '<span>50% OFF</span><span>ENDS IN ' : '<span>50% OFF ALL FONTS</span><span>SALE ENDS IN ') + '<b class="nt-clock"></b></span>';
+      row.innerHTML = (EXT ? '<span>50% OFF ALL FONTS</span><span>ENDS IN ' : '<span>50% OFF ALL FONTS</span><span>SALE ENDS IN ') + '<b class="nt-clock"></b></span>';
       bar.classList.add('nt-cd'); bar.appendChild(row);
       var mid = document.createElement('div'); mid.className = 'nt-cd-mid';
       mid.innerHTML = '<span>50% OFF</span><span class="nt-clock"></span>';
