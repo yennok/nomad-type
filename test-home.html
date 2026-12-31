@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script src="/sale-next.js?v=4"></script>
+<script src="/sale-next.js?v=5"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FPE1JV10R"></script>
   <script>
@@ -1577,8 +1577,8 @@ ease;
   <div class="nt-sale-track"><span id="ntSaleText"></span><span id="ntSaleText2"></span></div>
 </a>
 <script>
-  // Auto-end (Nir 12-16): bar and badge go away on 1.1.2027 at 01:00 Swiss time (= 00:00 UTC). ?now=... previews it.
-  const SALE_END = Date.UTC(2027, 0, 1, 0, 0, 0);
+  // Auto-end (Nir 12-16): bar and badge go away at midnight in Israel, 31.12 to 1.1 (= 22:00 UTC; Nir 12-31). ?now=... previews it.
+  const SALE_END = Date.UTC(2026, 11, 31, 22, 0, 0);
   const SALE_NOW = (function () { const t = Date.parse(new URLSearchParams(location.search).get('now') || ''); return isNaN(t) ? Date.now() : t; })();
   const SALE = { on: SALE_NOW < SALE_END, percent: 50, label: 'NEW!', barLabel: 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com', badgeText: 'END OF YEAR \u2192 SALE 50% OFF \u2192 ', /* Nir 12-16: no web address on the badge */ endsOn: '', gap: 10, ilLive: true,
     // Before launch the bar teases instead of selling, and nothing on this page

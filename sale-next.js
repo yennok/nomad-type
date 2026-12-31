@@ -8,9 +8,9 @@
   if (window.__ntSaleLoaded) return; window.__ntSaleLoaded = true;
   var SALE_SKIN_ON = true; // ON since 16.12.2026 (Nir). Set false to end the sale.
   var q = new URLSearchParams(location.search).get('sale');
-  // Auto-end (Nir 12-16): the sale stops on 1.1.2027 at 01:00 Swiss time (= 00:00 UTC), whatever the switch says.
+  // Auto-end (Nir 12-16): the sale stops at midnight in Israel, 31.12 to 1.1 (= 22:00 UTC, 23:00 Swiss; Nir 12-31), whatever the switch says.
   // ?now=2027-01-01T00:00:01Z previews the end; ?sale=1 still forces it on for testing.
-  var SALE_END = Date.UTC(2027, 0, 1, 0, 0, 0);
+  var SALE_END = Date.UTC(2026, 11, 31, 22, 0, 0);
   var nowQ = Date.parse(new URLSearchParams(location.search).get('now') || '');
   if ((isNaN(nowQ) ? Date.now() : nowQ) >= SALE_END) SALE_SKIN_ON = false;
   if (q === '1') SALE_SKIN_ON = true;
