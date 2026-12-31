@@ -1,5 +1,6 @@
 # Ends the year-end sale in two steps (changed 31.12.2026 for Nir):
-#  1. 31.12 22:02 UTC (just after midnight in Israel): the sale share image goes back to the normal one.
+#  1. 31.12 22:02 UTC: no longer does anything. The share image is featured_image-new-year.png (HAPPY NEW YEAR strip, Nir 12-31)
+#     until step 2 puts the normal one back.
 #  2. 2.1.2027 22:02 UTC (Sunday 00:02 in Israel), after the HAPPY NEW YEAR weekend: old black and white homepage back,
 #     switch off, then this job deletes itself. The later times are spares in case GitHub skips one.
 # The prices, the bar and the clock change by themselves on the pages; this only cleans up the files.
@@ -49,7 +50,7 @@ jobs:
           sed -i 's#const SALE_BASE = { on: TECHNO_NOW < TECHNO_END,#const SALE_BASE = { on: false,#' techno.html
           grep -q "const SALE = { on: false" index.html
           sed -i 's#^  var SALE_SKIN_ON = true;.*#  var SALE_SKIN_ON = false; // year-end sale ended 1.1.2027#' sale.js
-          for f in $(git grep -l 'featured_image-sale.png' -- '*.html'); do sed -i 's#featured_image-sale\.png#featured_image.png#g' "$f"; done
+          for f in $(git grep -l -e 'featured_image-sale.png' -e 'featured_image-new-year.png' -- '*.html'); do sed -i -E 's#featured_image-(sale|new-year)\.png#featured_image.png#g' "$f"; done
           git rm -q .github/workflows/end-year-end-sale.yml
       - name: Commit and push
         run: |
