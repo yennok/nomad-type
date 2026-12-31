@@ -15,20 +15,24 @@
   if ((isNaN(nowQ) ? Date.now() : nowQ) >= SALE_END) SALE_SKIN_ON = false;
   if (q === '1') SALE_SKIN_ON = true;
   if (q === '0') SALE_SKIN_ON = false;
+  // New year weekend (Nir 12-31): for 48 hours after the sale the colors stay and the bar says HAPPY NEW YEAR, regular
+  // prices. On Sunday 3.1.2027 00:00 in Israel (= 2.1 22:00 UTC) the site goes back to black and white by itself.
+  var NY_END = Date.UTC(2027, 0, 2, 22, 0, 0), T0 = isNaN(nowQ) ? Date.now() : nowQ;
+  var NY = !SALE_SKIN_ON && q !== '0' && T0 >= SALE_END && T0 < NY_END;
   // Private extension for people who asked for trials (Nir 12-30). One shared link: nomad-type.com/?trial=extra
-  // The browser remembers it; after the public sale ends it keeps 50% until 4.1.2027 midnight in Israel.
+  // The browser remembers it; after the public sale ends it keeps 50% for the same 48 hours.
   // Israeli prices only (Stripe is not touched), never on the guest fonts. The checkout worker has the same key and date.
-  var EXT_KEY = 'extra', EXT_END = Date.UTC(2027, 0, 4, 22, 0, 0);
+  var EXT_KEY = 'extra', EXT_END = NY_END;
   var P0 = new URLSearchParams(location.search), shift = isNaN(nowQ) ? 0 : nowQ - Date.now();
   var IL = P0.get('il') === '1' || (P0.get('il') !== '0' && (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Jerusalem'; } catch (e) { return false; } })());
   var hasKey = P0.get('trial') === EXT_KEY;
   try { if (hasKey) localStorage.setItem('nt_trial_ext', EXT_KEY); else hasKey = localStorage.getItem('nt_trial_ext') === EXT_KEY; } catch (e) {}
   var guest = /^\/(test-)?(techno|dolomit)(\.html)?\/?$/.test(location.pathname);
-  var EXT = !SALE_SKIN_ON && q !== '0' && IL && hasKey && !guest && Date.now() + shift < EXT_END;
-  if (!SALE_SKIN_ON && !EXT) return;
+  var EXT = NY && IL && hasKey && !guest;
+  if (!SALE_SKIN_ON && !NY) return;
   var CLOCK_END = EXT ? EXT_END : SALE_END;
   // Store pages read this: sale price in the Buy panel + SALE50 sent to Stripe (EUR and ILS)
-  window.NT_SALE = { on: true, percent: 50, promoCode: 'SALE50', ilLive: true, ilKey: EXT ? EXT_KEY : '' }; // ilLive: Israeli checkout worker has the fonts in SALE_FONTS
+  if (SALE_SKIN_ON || EXT) window.NT_SALE = { on: true, percent: 50, promoCode: 'SALE50', ilLive: true, ilKey: EXT ? EXT_KEY : '' }; // ilLive: Israeli checkout worker has the fonts in SALE_FONTS
   // body class -> [cover background, cover letters, accent]. Nir's picks from the sale-colors page, 16.12.2026
   // (the sale homepage keeps its own tile colors; these are the font pages only)
   var PAIRS = {
@@ -48,8 +52,7 @@
   };
   function apply() {
     var b = document.body; if (!b) return;
-    startClock();
-    if (EXT) { addBar(); return; } // the extension brings the bar and the prices, not the sale colors
+    if (SALE_SKIN_ON || EXT) startClock();
     // Techno keeps its own colors, but takes the shared sale bar and badge (Nir 12-16)
     if (b.classList.contains('techno-page')) { addBar(); return; }
     for (var k in PAIRS) {
@@ -195,12 +198,12 @@
       var own = document.getElementById('ntSaleBar'), bc = document.body.classList;
       if (document.getElementById('ntysBar') || (own && !bc.contains('techno-page') && !bc.contains('dolomit-page'))) return;
       var bar = document.createElement('div'); bar.className = 'ntys-bar'; bar.id = 'ntysBar'; bar.setAttribute('translate', 'no');
-      bar.setAttribute('role', 'note'); bar.setAttribute('aria-label', 'End of year sale, 50% off');
+      bar.setAttribute('role', 'note'); bar.setAttribute('aria-label', NY && !EXT ? 'Happy new year' : 'End of year sale, 50% off');
       var track = document.createElement('div'); track.className = 'ntys-track';
       var a = document.createElement('span'), b = document.createElement('span');
       track.appendChild(a); track.appendChild(b); bar.appendChild(track); document.body.appendChild(bar);
       document.body.classList.add('nt-ysale');
-      var unit = 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com \u2192 ';
+      var unit = NY ? 'HAPPY NEW YEAR \u2192 ' : 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com \u2192 ';
       function fill() {
         a.textContent = unit; var g = 0;
         while (a.scrollWidth < window.innerWidth && g++ < 60) a.textContent += unit;
@@ -225,7 +228,7 @@
       var svg = document.createElementNS(NS, 'svg'), disc = document.createElementNS(NS, 'circle'), g = document.createElementNS(NS, 'g');
       var path = document.createElementNS(NS, 'path'), text = document.createElementNS(NS, 'text'), tp = document.createElementNS(NS, 'textPath');
       g.setAttribute('class', 'ntys-spin'); path.setAttribute('id', 'ntysPath'); path.setAttribute('fill', 'none');
-      var badgeUnit = 'END OF YEAR \u2192 SALE 50% OFF \u2192 '; // Nir 12-16: no web address on the badge
+      var badgeUnit = NY ? 'HAPPY NEW YEAR \u2192 HAPPY NEW YEAR \u2192 ' : 'END OF YEAR \u2192 SALE 50% OFF \u2192 '; // Nir 12-16: no web address on the badge
       tp.setAttribute('href', '#ntysPath'); tp.textContent = badgeUnit; text.setAttribute('xml:space', 'preserve');
       text.appendChild(tp); g.appendChild(path); g.appendChild(text); svg.appendChild(disc); svg.appendChild(g); box.appendChild(svg);
       document.body.appendChild(box);

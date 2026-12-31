@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<script src="/sale-next.js?v=5"></script>
+<script src="/sale-next.js?v=6"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-4FPE1JV10R"></script>
   <script>
@@ -1580,7 +1580,9 @@ ease;
   // Auto-end (Nir 12-16): bar and badge go away at midnight in Israel, 31.12 to 1.1 (= 22:00 UTC; Nir 12-31). ?now=... previews it.
   const SALE_END = Date.UTC(2026, 11, 31, 22, 0, 0);
   const SALE_NOW = (function () { const t = Date.parse(new URLSearchParams(location.search).get('now') || ''); return isNaN(t) ? Date.now() : t; })();
-  const SALE = { on: SALE_NOW < SALE_END, percent: 50, label: 'NEW!', barLabel: 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com', badgeText: 'END OF YEAR \u2192 SALE 50% OFF \u2192 ', /* Nir 12-16: no web address on the badge */ endsOn: '', gap: 10, ilLive: true,
+  // Nir 12-31: 48 more hours of color with HAPPY NEW YEAR, then black and white (Sunday 3.1 00:00 Israel)
+  const NY_END = Date.UTC(2027, 0, 2, 22, 0, 0), NY = SALE_NOW >= SALE_END && SALE_NOW < NY_END;
+  const SALE = { on: SALE_NOW < NY_END, percent: 50, label: 'NEW!', barLabel: 'END OF YEAR SALE \u2192 50% OFF \u2192 nomad-type.com', badgeText: 'END OF YEAR \u2192 SALE 50% OFF \u2192 ', /* Nir 12-16: no web address on the badge */ endsOn: '', gap: 10, ilLive: true,
     // Before launch the bar teases instead of selling, and nothing on this page
     // links through to /dolomit. Set teaser:false on launch day and the offer wording
     // and the links all come back.
@@ -1615,6 +1617,7 @@ ease;
     let sentence = SALE.teaser
       ? SALE.teaserText
       : (SALE.barLabel.indexOf('%') >= 0 ? SALE.barLabel : SALE.barLabel + ' \u2013 ' + SALE.percent + '% off');
+    if (NY) { sentence = 'HAPPY NEW YEAR'; ['ntSaleBar', 'ntBadge'].forEach(function (id) { document.getElementById(id).setAttribute('aria-label', 'Happy new year'); }); }
     if (!SALE.teaser && SALE.endsOn) sentence += ' \u2013 ' + SALE.endsOn;
 
     // Before launch nothing leads to the font page. The bar and the badge lead to the
@@ -1650,7 +1653,7 @@ ease;
       const path = document.getElementById('ntBadgePath');
       const tp = document.getElementById('ntBadgeTextPath');
 
-      const words = SALE.teaser ? (SALE.teaserText + ' ') : (SALE.badgeText || sentence);
+      const words = SALE.teaser ? (SALE.teaserText + ' ') : (NY ? 'HAPPY NEW YEAR \u2192 HAPPY NEW YEAR \u2192 ' : (SALE.badgeText || sentence));
       tp.textContent = words;
 
       const ruler = document.createElement('span');
