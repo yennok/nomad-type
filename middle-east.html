@@ -1966,7 +1966,7 @@ The Carmel range is approximately 6.5 to 8 kilometres (4.0 to 5.0 miles) wide, s
         e.preventDefault();
         Object.keys(ilFields).forEach(k => { ilTouched[k] = true; });
         if (!ilValidate()) return;
-        window.location.href = ilForm.dataset.checkoutUrl;
+        window.location.href = ilForm.dataset.checkoutUrl + (window.NT_SALE && window.NT_SALE.ilKey ? '&ext=' + window.NT_SALE.ilKey : ''); // 48-hour link (Nir 12-31)
       });
 
       // When the drawer closes, come back to the configurator next time.

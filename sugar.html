@@ -1702,7 +1702,7 @@
         e.preventDefault();
         Object.keys(ilFields).forEach(k => { ilTouched[k] = true; });
         if (!ilValidate()) return;
-        window.location.href = ilForm.dataset.checkoutUrl;
+        window.location.href = ilForm.dataset.checkoutUrl + (window.NT_SALE && window.NT_SALE.ilKey ? '&ext=' + window.NT_SALE.ilKey : ''); // 48-hour link (Nir 12-31)
       });
 
       // When the drawer closes, come back to the configurator next time.
