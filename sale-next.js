@@ -74,6 +74,7 @@
         document.head.appendChild(s);
       }
       addBar();
+      if (P[0].toUpperCase() === '#E8FF3A') whiteBadge();
       addNote(k);
       return;
     }
@@ -119,6 +120,20 @@
       if (on) { var t = txt(); document.querySelectorAll('.nt-clock').forEach(function (e) { if (e.textContent !== t) e.textContent = t; }); }
     }
     var iv = setInterval(tick, 200);
+  }
+  // Yellow cover (Nir 12-31): the phone badge is white while it sits on the cover, so it doesn't sink into the yellow.
+  // Below the cover the page itself is white, so there it goes back to yellow.
+  function whiteBadge() {
+    var s = document.createElement('style'); s.id = 'ntWhiteBadgeCss';
+    s.textContent = 'body.nt-white-badge .ntys-badge circle{fill:#fff!important}';
+    document.head.appendChild(s);
+    function put() {
+      var h = document.querySelector('.cover-header'), g = document.querySelector('.ntys-badge'); if (!h || !g) return;
+      var r = g.getBoundingClientRect();
+      document.body.classList.toggle('nt-white-badge', h.getBoundingClientRect().bottom > r.top + r.height / 2);
+    }
+    document.body.classList.add('nt-white-badge');
+    window.addEventListener('scroll', put, { passive: true }); window.addEventListener('resize', put);
   }
   // Update notes (Nir 12-16, Figma section 'Update stickers'): a white circle with black condensed type,
   // bottom-left corner of the cover. Same size as the phone sale badge (its diameter is copied into --ntys-d), same type size.
