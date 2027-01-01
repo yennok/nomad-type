@@ -16,7 +16,7 @@
   document.body.appendChild(cv);
   var g = cv.getContext('2d'), W = 0, H = 0, D = 1;
   function size() {
-    var d = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    var d = Math.min(window.devicePixelRatio || 1, 3), w = cv.clientWidth, h = cv.clientHeight;
     if (d === D && w === W && h === H) return;
     D = d; W = w; H = h; cv.width = W * D; cv.height = H * D;
   }
@@ -58,10 +58,10 @@
   function draw(o, t) {
     if (!o.parts) { // on its way up
       var e = 1 - Math.pow(1 - Math.min(1, t / o.life), 2.2), y = o.y0 + (o.y - o.y0) * e;
-      if (y < o.y0 - 4) square(o.x0 + (o.x - o.x0) * e, y, phone() ? 5 : 4);
+      if (y < o.y0 - 4) square(o.x0 + (o.x - o.x0) * e, y, phone() ? 2.5 : 4);
       return;
     }
-    var out = 1 - Math.exp(-3.2 * t), z = phone() ? 4.5 : 4;
+    var out = 1 - Math.exp(-3.2 * t), z = phone() ? 2.25 : 4; // phones: half size (Nir 01-01)
     o.parts.forEach(function (p) {
       var u = t / (o.life * p.life); if (u > 1) return;
       var sc = Math.min(1, t / 0.14) * (u < 0.55 ? 1 : Math.pow(1 - (u - 0.55) / 0.45, 0.8)); // no fading, they shrink away
